@@ -18,7 +18,9 @@ import {
   useHealthCheck,
   ListProjectsStatus,
   GovernanceDocumentType,
-  CreateProjectBodyStatus
+  CreateProjectBodyStatus,
+  GovernanceDocument,
+  setAuthTokenGetter
 } from "@workspace/api-client-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -43,6 +45,7 @@ export default function Admin() {
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
     if (username === "admin" && password === "ertikaz2024") {
+      setAuthTokenGetter(() => "ertikaz-admin-2024");
       setIsAuthenticated(true);
       setLoginError("");
     } else {
@@ -281,8 +284,8 @@ function ProjectsAdmin() {
   };
 
   const toggleStatus = (id: number, currentStatus: string) => {
-    const nextStatus = currentStatus === "active" ? "completed" : "active";
-    updateMutation.mutate({ id, data: { status: nextStatus as any } });
+    const nextStatus: "active" | "completed" | "upcoming" = currentStatus === "active" ? "completed" : "active";
+    updateMutation.mutate({ id, data: { status: nextStatus } });
   };
 
   return (
@@ -490,7 +493,8 @@ function NewsAdmin() {
 }
 
 function GovernanceAdmin() {
-  const { data: docs } = useListGovernanceDocuments();
+  const { data: docsRaw } = useListGovernanceDocuments();
+  const docs: GovernanceDocument[] = Array.isArray(docsRaw) ? docsRaw : [];
   const queryClient = useQueryClient();
   const { toast } = useToast();
   
@@ -574,7 +578,7 @@ function GovernanceAdmin() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {docs?.items.map((doc) => (
+            {docs.map((doc) => (
               <TableRow key={doc.id}>
                 <TableCell className="font-medium">{doc.title}</TableCell>
                 <TableCell>{doc.type}</TableCell>

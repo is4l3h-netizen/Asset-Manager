@@ -10,6 +10,7 @@ import {
   DeleteNewsParams,
   GetRecentActivityQueryParams,
 } from "@workspace/api-zod";
+import { requireAdminAuth } from "../middleware/adminAuth";
 
 const router: IRouter = Router();
 
@@ -65,7 +66,7 @@ router.get("/news", async (req, res): Promise<void> => {
   });
 });
 
-router.post("/news", async (req, res): Promise<void> => {
+router.post("/news", requireAdminAuth, async (req, res): Promise<void> => {
   const parsed = CreateNewsBody.safeParse(req.body);
   if (!parsed.success) {
     res.status(400).json({ error: parsed.error.message });
@@ -92,7 +93,7 @@ router.get("/news/:id", async (req, res): Promise<void> => {
   res.json(article);
 });
 
-router.patch("/news/:id", async (req, res): Promise<void> => {
+router.patch("/news/:id", requireAdminAuth, async (req, res): Promise<void> => {
   const params = UpdateNewsParams.safeParse(req.params);
   if (!params.success) {
     res.status(400).json({ error: params.error.message });
@@ -119,7 +120,7 @@ router.patch("/news/:id", async (req, res): Promise<void> => {
   res.json(article);
 });
 
-router.delete("/news/:id", async (req, res): Promise<void> => {
+router.delete("/news/:id", requireAdminAuth, async (req, res): Promise<void> => {
   const params = DeleteNewsParams.safeParse(req.params);
   if (!params.success) {
     res.status(400).json({ error: params.error.message });

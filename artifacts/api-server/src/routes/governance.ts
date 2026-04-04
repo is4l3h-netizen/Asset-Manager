@@ -8,6 +8,7 @@ import {
   UpdateGovernanceDocumentBody,
   DeleteGovernanceDocumentParams,
 } from "@workspace/api-zod";
+import { requireAdminAuth } from "../middleware/adminAuth";
 
 const router: IRouter = Router();
 
@@ -36,7 +37,7 @@ router.get("/governance", async (req, res): Promise<void> => {
   res.json(docs);
 });
 
-router.post("/governance", async (req, res): Promise<void> => {
+router.post("/governance", requireAdminAuth, async (req, res): Promise<void> => {
   const parsed = CreateGovernanceDocumentBody.safeParse(req.body);
   if (!parsed.success) {
     res.status(400).json({ error: parsed.error.message });
@@ -47,7 +48,7 @@ router.post("/governance", async (req, res): Promise<void> => {
   res.status(201).json(doc);
 });
 
-router.patch("/governance/:id", async (req, res): Promise<void> => {
+router.patch("/governance/:id", requireAdminAuth, async (req, res): Promise<void> => {
   const params = UpdateGovernanceDocumentParams.safeParse(req.params);
   if (!params.success) {
     res.status(400).json({ error: params.error.message });
@@ -74,7 +75,7 @@ router.patch("/governance/:id", async (req, res): Promise<void> => {
   res.json(doc);
 });
 
-router.delete("/governance/:id", async (req, res): Promise<void> => {
+router.delete("/governance/:id", requireAdminAuth, async (req, res): Promise<void> => {
   const params = DeleteGovernanceDocumentParams.safeParse(req.params);
   if (!params.success) {
     res.status(400).json({ error: params.error.message });

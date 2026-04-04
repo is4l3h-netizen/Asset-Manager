@@ -9,6 +9,7 @@ import {
   UpdateProjectBody,
   DeleteProjectParams,
 } from "@workspace/api-zod";
+import { requireAdminAuth } from "../middleware/adminAuth";
 
 const router: IRouter = Router();
 
@@ -61,7 +62,7 @@ router.get("/projects", async (req, res): Promise<void> => {
   });
 });
 
-router.post("/projects", async (req, res): Promise<void> => {
+router.post("/projects", requireAdminAuth, async (req, res): Promise<void> => {
   const parsed = CreateProjectBody.safeParse(req.body);
   if (!parsed.success) {
     res.status(400).json({ error: parsed.error.message });
@@ -88,7 +89,7 @@ router.get("/projects/:id", async (req, res): Promise<void> => {
   res.json(project);
 });
 
-router.patch("/projects/:id", async (req, res): Promise<void> => {
+router.patch("/projects/:id", requireAdminAuth, async (req, res): Promise<void> => {
   const params = UpdateProjectParams.safeParse(req.params);
   if (!params.success) {
     res.status(400).json({ error: params.error.message });
@@ -115,7 +116,7 @@ router.patch("/projects/:id", async (req, res): Promise<void> => {
   res.json(project);
 });
 
-router.delete("/projects/:id", async (req, res): Promise<void> => {
+router.delete("/projects/:id", requireAdminAuth, async (req, res): Promise<void> => {
   const params = DeleteProjectParams.safeParse(req.params);
   if (!params.success) {
     res.status(400).json({ error: params.error.message });
