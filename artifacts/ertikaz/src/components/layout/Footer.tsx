@@ -1,7 +1,13 @@
 import { Link } from "wouter";
 import { Phone, Mail, MapPin, Twitter, Linkedin, Facebook, Youtube, ExternalLink } from "lucide-react";
+import { useSiteSettings } from "@/hooks/useSiteSettings";
 
 export function Footer() {
+  const { settings } = useSiteSettings();
+  const regNumber = settings["registration_number"] || "";
+  const ncnpUrl = regNumber
+    ? `https://es.ncnp.gov.sa/v5/nonprofits?number=${regNumber}`
+    : "https://ncnp.gov.sa";
   return (
     <footer className="bg-[hsl(228_57%_14%)] text-white">
       {/* Gold top accent */}
@@ -45,11 +51,31 @@ export function Footer() {
               ))}
             </div>
 
-            {/* NCNP Badge */}
-            <div className="inline-flex items-center gap-2 border border-white/[0.12] bg-white/[0.04] rounded-lg px-4 py-2.5">
-              <span className="w-2 h-2 rounded-full bg-[hsl(37_66%_60%)]" />
-              <span className="text-white/60 text-xs">مسجلة بالمركز الوطني لتنمية القطاع غير الربحي</span>
-            </div>
+            {/* NCNP Badge — clickable */}
+            <a
+              href={ncnpUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="التحقق من تسجيل الجمعية بالمركز الوطني"
+              className="inline-flex items-center gap-3 border border-white/[0.12] bg-white/[0.04] hover:bg-white/[0.08] hover:border-white/25 rounded-xl px-4 py-3 transition-all group"
+            >
+              {/* NCNP logo */}
+              <img
+                src="https://ncnp.gov.sa/Portals/0/Images/Logo/logo-ar.png"
+                alt="المركز الوطني لتنمية القطاع غير الربحي"
+                className="h-8 w-auto object-contain opacity-80 group-hover:opacity-100 transition-opacity"
+                onError={e => { (e.currentTarget as HTMLImageElement).style.display = "none"; }}
+              />
+              <div className="flex flex-col text-right">
+                <span className="text-white/50 text-[10px] leading-tight">مسجلة لدى المركز الوطني</span>
+                {regNumber && (
+                  <span className="text-[hsl(37_66%_65%)] text-xs font-bold tracking-wide" dir="ltr">
+                    {regNumber}
+                  </span>
+                )}
+              </div>
+              <ExternalLink className="w-3 h-3 text-white/25 group-hover:text-[hsl(37_66%_60%)] transition-colors shrink-0" />
+            </a>
           </div>
 
           {/* Quick Links */}

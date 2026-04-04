@@ -4,13 +4,11 @@ import { Skeleton } from "@/components/ui/skeleton";
 import {
   Shield, Users, Briefcase, GraduationCap, ArrowLeft,
   Building2, BookOpen, AlertTriangle, FileSearch, HeartHandshake,
-  CheckCircle2, Search, ClipboardList, Siren, Brain, Award,
+  CheckCircle2, ClipboardList, Siren, Brain, Award,
   ChevronLeft, CalendarDays, Clock, Star
 } from "lucide-react";
 import { format } from "date-fns";
 import { arSA } from "date-fns/locale";
-import { useState } from "react";
-import { useLocation } from "wouter";
 
 const QUICK_SERVICES = [
   { icon: Shield, label: "تقييم المخاطر", color: "#0F3460" },
@@ -40,16 +38,9 @@ const PARTNERS = [
 ];
 
 export default function Home() {
-  const [searchQuery, setSearchQuery] = useState("");
-  const [, navigate] = useLocation();
   const { data: stats, isLoading: statsLoading } = useGetImpactStats();
   const { data: newsPage, isLoading: newsLoading } = useListNews({ limit: 4 });
   const { data: projectsPage, isLoading: projectsLoading } = useListProjects({ status: "active", limit: 6 });
-
-  const handleSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (searchQuery.trim()) navigate(`/projects`);
-  };
 
   const featuredNews = newsPage?.items[0];
   const sideNews = newsPage?.items.slice(1, 4) ?? [];
@@ -78,24 +69,6 @@ export default function Home() {
           <p className="text-base text-white/60 mb-8 max-w-xl mx-auto leading-relaxed">
             ابدأ برنامجك في تقييم المخاطر وإدارة الأزمات واستشر خبراءنا المعتمدين
           </p>
-
-          {/* Search Bar — business.sa style */}
-          <form onSubmit={handleSearch} className="flex max-w-2xl mx-auto bg-white rounded-xl overflow-hidden shadow-2xl shadow-black/30 mb-8">
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={e => setSearchQuery(e.target.value)}
-              placeholder="ابحث عن برنامج أو خدمة..."
-              className="flex-1 px-5 py-4 text-sm text-gray-800 outline-none font-medium bg-white"
-              dir="rtl"
-            />
-            <button
-              type="submit"
-              className="bg-[hsl(37_66%_47%)] hover:bg-[hsl(37_66%_40%)] px-6 flex items-center justify-center transition-colors"
-            >
-              <Search className="w-5 h-5 text-white" />
-            </button>
-          </form>
 
           {/* Quick CTAs */}
           <div className="flex flex-wrap justify-center gap-3">
