@@ -1,11 +1,14 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
-import { FolderOpen, Plus, Trash2, Edit, FileText, ChevronDown, ChevronUp, Upload } from "lucide-react";
+import {
+  FolderOpen, Plus, Trash2, Edit2, FileText, ChevronDown, ChevronUp,
+  Upload, Check, X, Loader2, Pencil, FilePlus
+} from "lucide-react";
 
 const API_BASE = import.meta.env.BASE_URL + "api";
 const ADMIN_TOKEN = "ertikaz-admin-2024";
@@ -28,6 +31,15 @@ interface GovernanceSection {
   files: GovernanceFile[];
 }
 
+interface UploadItem {
+  file: File;
+  title: string;
+  status: "pending" | "uploading" | "done" | "error";
+  progress: number;
+  fileUrl?: string;
+  fileType?: string;
+}
+
 async function fetchSections(): Promise<GovernanceSection[]> {
   const r = await fetch(`${API_BASE}/governance/sections`);
   return r.json();
@@ -38,14 +50,24 @@ export default function AdminGovernance() {
   const [sections, setSections] = useState<GovernanceSection[]>([]);
   const [loading, setLoading] = useState(true);
   const [expandedId, setExpandedId] = useState<number | null>(null);
+
+  // Section dialog
   const [showSectionDialog, setShowSectionDialog] = useState(false);
   const [editSection, setEditSection] = useState<GovernanceSection | null>(null);
   const [sectionForm, setSectionForm] = useState({ year: new Date().getFullYear(), name: "", description: "" });
+  const [savingSection, setSavingSection] = useState(false);
+
+  // Bulk file upload dialog
   const [showFileDialog, setShowFileDialog] = useState(false);
   const [fileSectionId, setFileSectionId] = useState<number | null>(null);
-  const [fileForm, setFileForm] = useState({ title: "", fileUrl: "", fileType: "pdf" });
-  const [uploading, setUploading] = useState(false);
-  const [saving, setSaving] = useState(false);
+  const [uploadItems, setUploadItems] = useState<UploadItem[]>([]);
+  const [savingFiles, setSavingFiles] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  // Inline rename
+  const [renamingFileId, setRenamingFileId] = useState<number | null>(null);
+  const [renameValue, setRenameValue] = useState("");
+  const [renamingSaving, setRenamingSaving] = useState(false);
 
   const load = async () => {
     setLoading(true);
@@ -55,6 +77,8 @@ export default function AdminGovernance() {
   };
 
   useEffect(() => { load(); }, []);
+
+  // ─── Section CRUD ───────────────────────────────────────────────
 
   const openCreateSection = () => {
     setEditSection(null);
@@ -69,7 +93,7 @@ export default function AdminGovernance() {
   };
 
   const saveSection = async () => {
-    setSaving(true);
+    setSavingSection(true);
     try {
       if (editSection) {
         await fetch(`${API_BASE}/governance/sections/${editSection.id}`, {
@@ -91,7 +115,7 @@ export default function AdminGovernance() {
     } catch {
       toast({ title: "حدث خطأ", variant: "destructive" });
     } finally {
-      setSaving(false);
+      setSavingSection(false);
     }
   };
 
@@ -102,51 +126,140 @@ export default function AdminGovernance() {
       headers: { "Authorization": `Bearer ${ADMIN_TOKEN}` },
     });
     setSections(prev => prev.filter(s => s.id !== id));
-    toast({ title: "تم الحذف" });
+    toast({ title: "تم حذف القسم" });
   };
 
-  const openAddFile = (sectionId: number) => {
+  // ─── Bulk File Upload ────────────────────────────────────────────
+
+  const openAddFiles = (sectionId: number) => {
     setFileSectionId(sectionId);
-    setFileForm({ title: "", fileUrl: "", fileType: "pdf" });
+    setUploadItems([]);
     setShowFileDialog(true);
   };
 
-  const uploadFile = async (file: File) => {
-    setUploading(true);
+  const handleFilesSelected = (files: FileList | null) => {
+    if (!files) return;
+    const newItems: UploadItem[] = Array.from(files).map(file => ({
+      file,
+      title: file.name.replace(/\.[^.]+$/, ""),
+      status: "pending",
+      progress: 0,
+    }));
+    setUploadItems(prev => [...prev, ...newItems]);
+  };
+
+  const uploadSingleItem = async (idx: number): Promise<UploadItem> => {
+    setUploadItems(prev =>
+      prev.map((it, i) => i === idx ? { ...it, status: "uploading", progress: 10 } : it)
+    );
+    const item = uploadItems[idx];
     try {
       const resp = await fetch(`${API_BASE}/storage/uploads/request-url`, {
         method: "POST",
         headers: { "Content-Type": "application/json", "Authorization": `Bearer ${ADMIN_TOKEN}` },
-        body: JSON.stringify({ name: file.name, size: file.size, contentType: file.type, isPublic: true }),
+        body: JSON.stringify({ name: item.file.name, size: item.file.size, contentType: item.file.type, isPublic: true }),
       });
       const { uploadURL, objectPath } = await resp.json();
-      await fetch(uploadURL, { method: "PUT", headers: { "Content-Type": file.type }, body: file });
+
+      await fetch(uploadURL, { method: "PUT", headers: { "Content-Type": item.file.type }, body: item.file });
+
       const fileUrl = `${API_BASE}/storage/public-objects/${objectPath}`;
-      const ext = file.name.split(".").pop()?.toLowerCase() || "pdf";
-      setFileForm(prev => ({ ...prev, fileUrl, fileType: ext, title: prev.title || file.name.replace(`.${ext}`, "") }));
+      const ext = item.file.name.split(".").pop()?.toLowerCase() || "pdf";
+
+      const updated: UploadItem = { ...item, status: "done", progress: 100, fileUrl, fileType: ext };
+      setUploadItems(prev => prev.map((it, i) => i === idx ? updated : it));
+      return updated;
     } catch {
-      toast({ title: "فشل رفع الملف", variant: "destructive" });
-    } finally {
-      setUploading(false);
+      setUploadItems(prev =>
+        prev.map((it, i) => i === idx ? { ...it, status: "error", progress: 0 } : it)
+      );
+      throw new Error("upload failed");
     }
   };
 
-  const saveFile = async () => {
-    if (!fileSectionId || !fileForm.title || !fileForm.fileUrl) return;
-    setSaving(true);
+  const uploadAllAndSave = async () => {
+    if (!fileSectionId) return;
+    setSavingFiles(true);
     try {
+      const results: UploadItem[] = [];
+      for (let i = 0; i < uploadItems.length; i++) {
+        if (uploadItems[i].status === "done" && uploadItems[i].fileUrl) {
+          results.push(uploadItems[i]);
+        } else {
+          try {
+            const res = await uploadSingleItem(i);
+            results.push(res);
+          } catch {
+            /* continue with others */
+          }
+        }
+      }
+
+      const files = results
+        .filter(r => r.fileUrl)
+        .map((r, idx) => ({
+          title: r.title,
+          fileUrl: r.fileUrl!,
+          fileType: r.fileType || "pdf",
+          sortOrder: idx,
+        }));
+
+      if (files.length === 0) {
+        toast({ title: "لم ترفع أي ملف بنجاح", variant: "destructive" });
+        return;
+      }
+
       await fetch(`${API_BASE}/governance/sections/${fileSectionId}/files`, {
         method: "POST",
         headers: { "Content-Type": "application/json", "Authorization": `Bearer ${ADMIN_TOKEN}` },
-        body: JSON.stringify(fileForm),
+        body: JSON.stringify({ files }),
       });
-      toast({ title: "تم إضافة الملف" });
+
+      toast({ title: `تم رفع وحفظ ${files.length} ملف` });
       setShowFileDialog(false);
+      setExpandedId(fileSectionId);
       load();
     } catch {
       toast({ title: "حدث خطأ", variant: "destructive" });
     } finally {
-      setSaving(false);
+      setSavingFiles(false);
+    }
+  };
+
+  const removeUploadItem = (idx: number) => {
+    setUploadItems(prev => prev.filter((_, i) => i !== idx));
+  };
+
+  const updateItemTitle = (idx: number, title: string) => {
+    setUploadItems(prev => prev.map((it, i) => i === idx ? { ...it, title } : it));
+  };
+
+  // ─── Inline File Rename ──────────────────────────────────────────
+
+  const startRename = (file: GovernanceFile) => {
+    setRenamingFileId(file.id);
+    setRenameValue(file.title);
+  };
+
+  const saveRename = async (sectionId: number, fileId: number) => {
+    if (!renameValue.trim()) return;
+    setRenamingSaving(true);
+    try {
+      await fetch(`${API_BASE}/governance/sections/${sectionId}/files/${fileId}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${ADMIN_TOKEN}` },
+        body: JSON.stringify({ title: renameValue.trim() }),
+      });
+      setSections(prev => prev.map(s =>
+        s.id === sectionId
+          ? { ...s, files: s.files.map(f => f.id === fileId ? { ...f, title: renameValue.trim() } : f) }
+          : s
+      ));
+      setRenamingFileId(null);
+    } catch {
+      toast({ title: "فشل التعديل", variant: "destructive" });
+    } finally {
+      setRenamingSaving(false);
     }
   };
 
@@ -156,97 +269,194 @@ export default function AdminGovernance() {
       method: "DELETE",
       headers: { "Authorization": `Bearer ${ADMIN_TOKEN}` },
     });
-    setSections(prev => prev.map(s => s.id === sectionId
-      ? { ...s, files: s.files.filter(f => f.id !== fileId) }
-      : s
+    setSections(prev => prev.map(s =>
+      s.id === sectionId ? { ...s, files: s.files.filter(f => f.id !== fileId) } : s
     ));
     toast({ title: "تم حذف الملف" });
   };
 
   const years = [...new Set(sections.map(s => s.year))].sort((a, b) => b - a);
 
+  const statusIcon = (status: UploadItem["status"]) => {
+    if (status === "uploading") return <Loader2 size={14} className="animate-spin text-blue-500" />;
+    if (status === "done") return <Check size={14} className="text-green-500" />;
+    if (status === "error") return <X size={14} className="text-red-500" />;
+    return <FileText size={14} className="text-muted-foreground" />;
+  };
+
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       <div className="flex items-center justify-between">
         <h2 className="text-xl font-bold flex items-center gap-2">
-          <FolderOpen size={20} /> إدارة الحوكمة
+          <FolderOpen size={20} /> إدارة الحوكمة والشفافية
         </h2>
-        <Button onClick={openCreateSection}><Plus size={16} className="ml-1" /> إضافة قسم</Button>
+        <Button onClick={openCreateSection} size="sm">
+          <Plus size={15} className="ml-1" /> إضافة قسم
+        </Button>
       </div>
 
       {loading ? (
-        <div className="text-center py-8 text-muted-foreground">جاري التحميل...</div>
+        <div className="text-center py-10 text-muted-foreground">جاري التحميل...</div>
       ) : sections.length === 0 ? (
         <Card>
-          <CardContent className="py-12 text-center text-muted-foreground">
-            <FolderOpen size={40} className="mx-auto mb-3 opacity-30" />
+          <CardContent className="py-14 text-center text-muted-foreground">
+            <FolderOpen size={40} className="mx-auto mb-3 opacity-25" />
             <p>لا توجد أقسام. ابدأ بإضافة قسم جديد.</p>
           </CardContent>
         </Card>
-      ) : years.map(year => (
-        <div key={year}>
-          <h3 className="text-lg font-bold text-primary mb-2 flex items-center gap-2">
-            <span className="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center text-sm">{year}</span>
-            السنة {year}
-          </h3>
-          <div className="space-y-2 mr-4">
-            {sections.filter(s => s.year === year).map(section => (
-              <Card key={section.id}>
-                <CardHeader className="py-3 px-4">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2 cursor-pointer" onClick={() => setExpandedId(expandedId === section.id ? null : section.id)}>
-                      {expandedId === section.id ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
-                      <CardTitle className="text-base">{section.name}</CardTitle>
-                      <span className="text-xs text-muted-foreground">({section.files.length} ملف)</span>
-                    </div>
-                    <div className="flex gap-1">
-                      <Button variant="ghost" size="sm" onClick={() => openAddFile(section.id)}>
-                        <Plus size={14} className="ml-1" /> ملف
-                      </Button>
-                      <Button variant="ghost" size="sm" onClick={() => openEditSection(section)}>
-                        <Edit size={14} />
-                      </Button>
-                      <Button variant="ghost" size="sm" onClick={() => deleteSection(section.id)}>
-                        <Trash2 size={14} className="text-red-500" />
-                      </Button>
-                    </div>
-                  </div>
-                </CardHeader>
-                {expandedId === section.id && (
-                  <CardContent className="pt-0 pb-3">
-                    {section.description && (
-                      <p className="text-sm text-muted-foreground mb-3">{section.description}</p>
-                    )}
-                    {section.files.length === 0 ? (
-                      <p className="text-sm text-muted-foreground text-center py-3">لا توجد ملفات</p>
-                    ) : (
-                      <div className="space-y-2">
-                        {section.files.map(file => (
-                          <div key={file.id} className="flex items-center justify-between p-2 bg-muted/40 rounded-lg">
-                            <div className="flex items-center gap-2">
-                              <FileText size={14} className="text-primary" />
-                              <a href={file.fileUrl} target="_blank" rel="noopener" className="text-sm hover:underline hover:text-primary">
-                                {file.title}
-                              </a>
-                              <span className="text-xs uppercase text-muted-foreground bg-muted px-1.5 py-0.5 rounded">
-                                {file.fileType}
-                              </span>
-                            </div>
-                            <Button variant="ghost" size="sm" onClick={() => deleteFile(section.id, file.id)}>
-                              <Trash2 size={12} className="text-red-500" />
-                            </Button>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </CardContent>
-                )}
-              </Card>
-            ))}
-          </div>
-        </div>
-      ))}
+      ) : (
+        years.map(year => (
+          <div key={year} className="space-y-2">
+            {/* Year Header */}
+            <div className="flex items-center gap-3 border-b border-border pb-2">
+              <div className="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center text-sm font-black shrink-0">
+                {String(year).slice(2)}
+              </div>
+              <h3 className="text-base font-bold text-primary">{year}</h3>
+              <span className="text-xs text-muted-foreground">
+                ({sections.filter(s => s.year === year).length} قسم ·{" "}
+                {sections.filter(s => s.year === year).reduce((a, s) => a + s.files.length, 0)} ملف)
+              </span>
+            </div>
 
+            {/* Sections for this year */}
+            <div className="space-y-2 pr-4">
+              {sections.filter(s => s.year === year).map(section => (
+                <Card key={section.id} className="overflow-hidden">
+                  <CardHeader className="py-0 px-0">
+                    <div className="flex items-center justify-between px-4 py-3">
+                      {/* Expand toggle */}
+                      <button
+                        className="flex items-center gap-2 text-right flex-1 min-w-0"
+                        onClick={() => setExpandedId(expandedId === section.id ? null : section.id)}
+                      >
+                        {expandedId === section.id
+                          ? <ChevronUp size={15} className="shrink-0 text-muted-foreground" />
+                          : <ChevronDown size={15} className="shrink-0 text-muted-foreground" />}
+                        <span className="font-semibold text-sm truncate">{section.name}</span>
+                        <span className="text-xs text-muted-foreground shrink-0">({section.files.length} ملف)</span>
+                      </button>
+
+                      {/* Actions */}
+                      <div className="flex items-center gap-1 shrink-0">
+                        <Button
+                          variant="ghost" size="sm"
+                          className="h-8 px-2 text-xs gap-1"
+                          onClick={() => openAddFiles(section.id)}
+                          title="رفع ملفات"
+                        >
+                          <FilePlus size={14} /> رفع
+                        </Button>
+                        <Button
+                          variant="ghost" size="sm" className="h-8 w-8 p-0"
+                          onClick={() => openEditSection(section)}
+                          title="تعديل القسم"
+                        >
+                          <Edit2 size={13} />
+                        </Button>
+                        <Button
+                          variant="ghost" size="sm" className="h-8 w-8 p-0"
+                          onClick={() => deleteSection(section.id)}
+                          title="حذف القسم"
+                        >
+                          <Trash2 size={13} className="text-red-500" />
+                        </Button>
+                      </div>
+                    </div>
+                  </CardHeader>
+
+                  {/* Files list */}
+                  {expandedId === section.id && (
+                    <CardContent className="pt-0 pb-3 px-4 border-t border-border/50 bg-muted/20">
+                      {section.description && (
+                        <p className="text-xs text-muted-foreground py-2">{section.description}</p>
+                      )}
+                      {section.files.length === 0 ? (
+                        <div className="text-center py-6 text-sm text-muted-foreground">
+                          <FileText size={28} className="mx-auto mb-2 opacity-20" />
+                          لا توجد ملفات — انقر «رفع» لإضافة ملفات
+                        </div>
+                      ) : (
+                        <div className="space-y-1.5 mt-2">
+                          {section.files.map(file => (
+                            <div
+                              key={file.id}
+                              className="flex items-center gap-2 p-2 bg-white rounded-lg border border-border/50 group"
+                            >
+                              <FileText size={14} className="text-primary shrink-0" />
+
+                              {/* Inline rename */}
+                              {renamingFileId === file.id ? (
+                                <div className="flex-1 flex items-center gap-2">
+                                  <Input
+                                    value={renameValue}
+                                    onChange={e => setRenameValue(e.target.value)}
+                                    className="h-7 text-sm py-0 flex-1"
+                                    onKeyDown={e => {
+                                      if (e.key === "Enter") saveRename(section.id, file.id);
+                                      if (e.key === "Escape") setRenamingFileId(null);
+                                    }}
+                                    autoFocus
+                                  />
+                                  <Button
+                                    size="sm" className="h-7 px-2"
+                                    onClick={() => saveRename(section.id, file.id)}
+                                    disabled={renamingSaving}
+                                  >
+                                    {renamingSaving ? <Loader2 size={12} className="animate-spin" /> : <Check size={12} />}
+                                  </Button>
+                                  <Button
+                                    size="sm" variant="ghost" className="h-7 px-2"
+                                    onClick={() => setRenamingFileId(null)}
+                                  >
+                                    <X size={12} />
+                                  </Button>
+                                </div>
+                              ) : (
+                                <>
+                                  <a
+                                    href={file.fileUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="flex-1 text-sm hover:underline hover:text-primary truncate"
+                                  >
+                                    {file.title}
+                                  </a>
+                                  <span className="text-[10px] uppercase text-muted-foreground bg-muted px-1.5 py-0.5 rounded shrink-0">
+                                    {file.fileType}
+                                  </span>
+                                  <div className="flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
+                                    <Button
+                                      variant="ghost" size="sm" className="h-7 w-7 p-0"
+                                      onClick={() => startRename(file)}
+                                      title="تغيير الاسم"
+                                    >
+                                      <Pencil size={11} />
+                                    </Button>
+                                    <Button
+                                      variant="ghost" size="sm" className="h-7 w-7 p-0"
+                                      onClick={() => deleteFile(section.id, file.id)}
+                                      title="حذف"
+                                    >
+                                      <Trash2 size={11} className="text-red-500" />
+                                    </Button>
+                                  </div>
+                                </>
+                              )}
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </CardContent>
+                  )}
+                </Card>
+              ))}
+            </div>
+          </div>
+        ))
+      )}
+
+      {/* ── Section Dialog ── */}
       <Dialog open={showSectionDialog} onOpenChange={setShowSectionDialog}>
         <DialogContent dir="rtl" className="max-w-md">
           <DialogHeader>
@@ -259,66 +469,105 @@ export default function AdminGovernance() {
                 type="number"
                 value={sectionForm.year}
                 onChange={e => setSectionForm(p => ({ ...p, year: parseInt(e.target.value) || p.year }))}
-                min={2000}
-                max={2100}
-                dir="ltr"
+                min={2000} max={2100} dir="ltr"
               />
             </div>
             <div className="space-y-1">
-              <Label>اسم القسم</Label>
-              <Input value={sectionForm.name} onChange={e => setSectionForm(p => ({ ...p, name: e.target.value }))} />
+              <Label>اسم القسم الرئيسي</Label>
+              <Input
+                value={sectionForm.name}
+                onChange={e => setSectionForm(p => ({ ...p, name: e.target.value }))}
+                placeholder="مثال: التقارير المالية، السياسات واللوائح"
+              />
             </div>
             <div className="space-y-1">
               <Label>الوصف (اختياري)</Label>
-              <Input value={sectionForm.description} onChange={e => setSectionForm(p => ({ ...p, description: e.target.value }))} />
+              <Input
+                value={sectionForm.description}
+                onChange={e => setSectionForm(p => ({ ...p, description: e.target.value }))}
+              />
             </div>
             <div className="flex justify-end gap-2 pt-2">
               <Button variant="outline" onClick={() => setShowSectionDialog(false)}>إلغاء</Button>
-              <Button onClick={saveSection} disabled={saving}>{saving ? "جاري الحفظ..." : "حفظ"}</Button>
+              <Button onClick={saveSection} disabled={savingSection || !sectionForm.name.trim()}>
+                {savingSection ? <><Loader2 size={14} className="animate-spin ml-1" />جاري الحفظ...</> : "حفظ"}
+              </Button>
             </div>
           </div>
         </DialogContent>
       </Dialog>
 
-      <Dialog open={showFileDialog} onOpenChange={setShowFileDialog}>
-        <DialogContent dir="rtl" className="max-w-md">
+      {/* ── Bulk File Upload Dialog ── */}
+      <Dialog open={showFileDialog} onOpenChange={open => { setShowFileDialog(open); if (!open) setUploadItems([]); }}>
+        <DialogContent dir="rtl" className="max-w-xl">
           <DialogHeader>
-            <DialogTitle>إضافة ملف</DialogTitle>
+            <DialogTitle className="flex items-center gap-2">
+              <Upload size={18} /> رفع ملفات — {sections.find(s => s.id === fileSectionId)?.name}
+            </DialogTitle>
           </DialogHeader>
-          <div className="space-y-3">
-            <div className="space-y-1">
-              <Label>اسم الملف</Label>
-              <Input value={fileForm.title} onChange={e => setFileForm(p => ({ ...p, title: e.target.value }))} />
+
+          <div className="space-y-4">
+            {/* Drop zone */}
+            <div
+              className="border-2 border-dashed border-border rounded-xl p-8 text-center cursor-pointer hover:border-primary/50 hover:bg-muted/30 transition-colors"
+              onClick={() => fileInputRef.current?.click()}
+              onDragOver={e => e.preventDefault()}
+              onDrop={e => { e.preventDefault(); handleFilesSelected(e.dataTransfer.files); }}
+            >
+              <Upload size={32} className="mx-auto mb-2 text-muted-foreground" />
+              <p className="font-semibold text-sm">اسحب الملفات هنا أو انقر للاختيار</p>
+              <p className="text-xs text-muted-foreground mt-1">PDF, Word, Excel, PowerPoint, صور</p>
+              <input
+                ref={fileInputRef}
+                type="file"
+                multiple
+                className="hidden"
+                accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png"
+                onChange={e => handleFilesSelected(e.target.files)}
+              />
             </div>
-            <div className="space-y-1">
-              <Label>رفع الملف</Label>
-              <div className="flex gap-2">
-                <Button
-                  type="button"
-                  variant="outline"
-                  disabled={uploading}
-                  onClick={() => {
-                    const input = document.createElement("input");
-                    input.type = "file";
-                    input.accept = ".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.png,.jpeg";
-                    input.onchange = () => { const f = input.files?.[0]; if (f) uploadFile(f); };
-                    input.click();
-                  }}
-                >
-                  <Upload size={14} className="ml-1" />
-                  {uploading ? "جاري الرفع..." : "اختر ملف"}
-                </Button>
-                {fileForm.fileUrl && <span className="text-green-600 text-sm flex items-center">✓ تم الرفع</span>}
+
+            {/* Upload queue */}
+            {uploadItems.length > 0 && (
+              <div className="space-y-2 max-h-72 overflow-y-auto">
+                <p className="text-xs font-semibold text-muted-foreground">{uploadItems.length} ملف محدد — يمكنك تعديل الأسماء قبل الرفع:</p>
+                {uploadItems.map((item, idx) => (
+                  <div key={idx} className="flex items-center gap-2 p-2 bg-muted/40 rounded-lg">
+                    {statusIcon(item.status)}
+                    <Input
+                      value={item.title}
+                      onChange={e => updateItemTitle(idx, e.target.value)}
+                      className="h-7 text-sm py-0 flex-1"
+                      disabled={item.status === "uploading" || item.status === "done"}
+                      placeholder="اسم الملف"
+                    />
+                    <span className="text-[10px] uppercase text-muted-foreground bg-muted px-1.5 py-0.5 rounded shrink-0">
+                      {item.file.name.split(".").pop()}
+                    </span>
+                    <Button
+                      variant="ghost" size="sm" className="h-7 w-7 p-0 shrink-0"
+                      onClick={() => removeUploadItem(idx)}
+                      disabled={item.status === "uploading"}
+                    >
+                      <X size={12} className="text-red-500" />
+                    </Button>
+                  </div>
+                ))}
               </div>
-            </div>
-            <div className="space-y-1">
-              <Label>أو أدخل رابط الملف مباشرة</Label>
-              <Input value={fileForm.fileUrl} onChange={e => setFileForm(p => ({ ...p, fileUrl: e.target.value }))} dir="ltr" placeholder="https://..." />
-            </div>
-            <div className="flex justify-end gap-2 pt-2">
-              <Button variant="outline" onClick={() => setShowFileDialog(false)}>إلغاء</Button>
-              <Button onClick={saveFile} disabled={saving || uploading || !fileForm.title || !fileForm.fileUrl}>
-                {saving ? "جاري الحفظ..." : "إضافة"}
+            )}
+
+            <div className="flex justify-end gap-2 pt-1">
+              <Button variant="outline" onClick={() => setShowFileDialog(false)} disabled={savingFiles}>
+                إلغاء
+              </Button>
+              <Button
+                onClick={uploadAllAndSave}
+                disabled={savingFiles || uploadItems.length === 0}
+                className="gap-2"
+              >
+                {savingFiles
+                  ? <><Loader2 size={14} className="animate-spin" /> جاري الرفع والحفظ...</>
+                  : <><Upload size={14} /> رفع وحفظ {uploadItems.length} ملف</>}
               </Button>
             </div>
           </div>

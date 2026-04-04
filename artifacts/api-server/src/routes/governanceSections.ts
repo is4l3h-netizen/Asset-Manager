@@ -92,6 +92,15 @@ router.post("/governance/sections/:id/files", requireAdminAuth, async (req, res)
   res.status(201).json(files);
 });
 
+router.patch("/governance/sections/:sectionId/files/:fileId", requireAdminAuth, async (req, res): Promise<void> => {
+  const fileId = parseInt(req.params.fileId, 10);
+  const parsed = FileSchema.partial().safeParse(req.body);
+  if (!parsed.success) { res.status(400).json({ error: parsed.error.message }); return; }
+  const [file] = await db.update(governanceFilesTable).set(parsed.data).where(eq(governanceFilesTable.id, fileId)).returning();
+  if (!file) { res.status(404).json({ error: "Not found" }); return; }
+  res.json(file);
+});
+
 router.delete("/governance/sections/:sectionId/files/:fileId", requireAdminAuth, async (req, res): Promise<void> => {
   const fileId = parseInt(req.params.fileId, 10);
   await db.delete(governanceFilesTable).where(eq(governanceFilesTable.id, fileId));
