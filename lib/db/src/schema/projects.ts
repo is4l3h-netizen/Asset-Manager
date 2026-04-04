@@ -20,6 +20,7 @@ export const projectsTable = pgTable("projects", {
   endDate: text("end_date"),
   donationEnabled: boolean("donation_enabled").notNull().default(false),
   donationUrl: text("donation_url"),
+  donationAmount: integer("donation_amount"),
   metaTitle: text("meta_title"),
   metaDescription: text("meta_description"),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),

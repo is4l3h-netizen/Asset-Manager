@@ -289,13 +289,13 @@ function ProjectsAdmin() {
   const [formData, setFormData] = useState({
     title: "", description: "", content: "", category: "", targetAudience: "", goals: "",
     status: "active" as CreateProjectBodyStatus, imageUrl: "",
-    donationEnabled: false, donationUrl: "", metaTitle: "", metaDescription: "",
+    donationEnabled: false, donationUrl: "", donationAmount: 0, metaTitle: "", metaDescription: "",
     beneficiariesCount: 0, trainingSessionsCount: 0, completionPercentage: 0,
   });
 
   const reset = () => setFormData({
     title: "", description: "", content: "", category: "", targetAudience: "", goals: "",
-    status: "active", imageUrl: "", donationEnabled: false, donationUrl: "",
+    status: "active", imageUrl: "", donationEnabled: false, donationUrl: "", donationAmount: 0,
     metaTitle: "", metaDescription: "", beneficiariesCount: 0, trainingSessionsCount: 0, completionPercentage: 0,
   });
 
@@ -337,7 +337,7 @@ function ProjectsAdmin() {
       title: p.title || "", description: p.description || "", content: p.content || "",
       category: p.category || "", targetAudience: p.targetAudience || "", goals: p.goals || "",
       status: p.status || "active", imageUrl: p.imageUrl || "",
-      donationEnabled: p.donationEnabled || false, donationUrl: p.donationUrl || "",
+      donationEnabled: p.donationEnabled || false, donationUrl: p.donationUrl || "", donationAmount: p.donationAmount || 0,
       metaTitle: p.metaTitle || "", metaDescription: p.metaDescription || "",
       beneficiariesCount: p.beneficiariesCount || 0, trainingSessionsCount: p.trainingSessionsCount || 0,
       completionPercentage: p.completionPercentage || 0,
@@ -430,12 +430,25 @@ function ProjectsAdmin() {
                   onChange={e => setFormData(p => ({ ...p, donationEnabled: e.target.checked }))}
                   className="w-4 h-4"
                 />
-                <Label htmlFor="donation-enabled" className="font-semibold">تفعيل زر التبرع</Label>
+                <Label htmlFor="donation-enabled" className="font-semibold">تفعيل زر التبرع عبر ميسر</Label>
               </div>
               {formData.donationEnabled && (
-                <div className="space-y-1">
-                  <Label>رابط التبرع (Maysir أو غيره)</Label>
-                  <Input value={formData.donationUrl} onChange={e => setFormData(p => ({ ...p, donationUrl: e.target.value }))} dir="ltr" placeholder="https://maysir.com/donate/..." />
+                <div className="space-y-3">
+                  <div className="space-y-1">
+                    <Label>المبلغ الافتراضي للتبرع (ريال) — يمكن للمتبرع تغييره</Label>
+                    <Input
+                      type="number"
+                      min={0}
+                      value={formData.donationAmount || ""}
+                      onChange={e => setFormData(p => ({ ...p, donationAmount: parseInt(e.target.value) || 0 }))}
+                      dir="ltr"
+                      placeholder="100"
+                    />
+                    <p className="text-xs text-muted-foreground">اتركه فارغاً لاستخدام المبلغ الافتراضي من إعدادات ميسر</p>
+                  </div>
+                  <p className="text-xs text-green-700 bg-green-100 rounded p-2">
+                    ✓ سيُفتح نافذة دفع ميسر آمنة عند الضغط على زر التبرع. تأكد من إعداد مفاتيح API في تبويب الإعدادات &gt; ميسر.
+                  </p>
                 </div>
               )}
             </div>

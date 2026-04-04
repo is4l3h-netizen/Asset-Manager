@@ -1,9 +1,11 @@
+import { useState } from "react";
 import { useParams, Link } from "wouter";
 import { useGetProject, getGetProjectQueryKey } from "@workspace/api-client-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ArrowRight, Users, GraduationCap, Calendar, Target, ShieldCheck } from "lucide-react";
 import { format } from "date-fns";
 import { arSA } from "date-fns/locale";
+import DonationModal from "@/components/DonationModal";
 
 const statusLabels: Record<string, string> = {
   active: "جارٍ التنفيذ",
@@ -14,6 +16,7 @@ const statusLabels: Record<string, string> = {
 export default function ProjectDetail() {
   const params = useParams();
   const id = parseInt(params.id || "0", 10);
+  const [donationOpen, setDonationOpen] = useState(false);
   
   const { data: project, isLoading } = useGetProject(id, { 
     query: { enabled: !!id, queryKey: getGetProjectQueryKey(id) } 
@@ -210,30 +213,41 @@ export default function ProjectDetail() {
               </div>
             </div>
 
-            {/* Donation CTA — ميسور */}
-            {(project as any).donationUrl && (
-              <div className="rounded-xl overflow-hidden border border-[hsl(37_66%_47%/0.3)]">
-                <div className="bg-gradient-to-b from-[hsl(37_66%_47%)] to-[hsl(37_55%_38%)] p-6 text-center">
-                  <div className="w-14 h-14 rounded-full bg-white/15 flex items-center justify-center mx-auto mb-3">
-                    <span className="text-2xl">💛</span>
+            {/* Donation CTA — ميسر */}
+            {project.donationEnabled && (
+              <>
+                <div className="rounded-xl overflow-hidden border border-[hsl(37_66%_47%/0.3)]">
+                  <div className="bg-gradient-to-b from-[hsl(37_66%_47%)] to-[hsl(37_55%_38%)] p-6 text-center">
+                    <div className="w-14 h-14 rounded-full bg-white/15 flex items-center justify-center mx-auto mb-3">
+                      <span className="text-2xl">💛</span>
+                    </div>
+                    <h3 className="font-black text-white text-base mb-1">ادعم هذا المشروع</h3>
+                    <p className="text-xs text-white/80 mb-5 leading-relaxed">تبرعك يُحدث فرقاً حقيقياً في حياة المستفيدين. ادعمنا عبر منصة ميسر.</p>
+                    <button
+                      type="button"
+                      onClick={() => setDonationOpen(true)}
+                      className="flex items-center justify-center gap-2 w-full bg-white text-[hsl(37_55%_35%)] hover:bg-white/90 py-3 rounded-xl font-black text-sm transition-colors shadow-lg"
+                    >
+                      <span>تبرع الآن</span>
+                      <span className="bg-[hsl(37_66%_47%/0.15)] text-[hsl(37_55%_30%)] text-[10px] font-bold px-2 py-0.5 rounded-full">ميسر</span>
+                    </button>
                   </div>
-                  <h3 className="font-black text-white text-base mb-1">ادعم هذا المشروع</h3>
-                  <p className="text-xs text-white/80 mb-5 leading-relaxed">تبرعك يُحدث فرقاً حقيقياً في حياة المستفيدين. ادعمنا عبر منصة ميسور.</p>
-                  <a
-                    href={(project as any).donationUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2 w-full bg-white text-[hsl(37_55%_35%)] hover:bg-white/90 py-3 rounded-xl font-black text-sm transition-colors shadow-lg"
-                  >
-                    <span>تبرع الآن</span>
-                    <span className="bg-[hsl(37_66%_47%/0.15)] text-[hsl(37_55%_30%)] text-[10px] font-bold px-2 py-0.5 rounded-full">ميسور</span>
-                  </a>
+                  <div className="bg-[hsl(37_50%_97%)] px-4 py-2.5 flex items-center justify-center gap-2">
+                    <span className="text-[10px] text-[hsl(37_40%_45%)]">💳 دفع آمن عبر منصة</span>
+                    <span className="text-[10px] font-black text-[hsl(37_55%_35%)]">ميسر</span>
+                  </div>
                 </div>
-                <div className="bg-[hsl(37_50%_97%)] px-4 py-2.5 flex items-center justify-center gap-2">
-                  <span className="text-[10px] text-[hsl(37_40%_45%)]">💳 دفع آمن عبر منصة</span>
-                  <span className="text-[10px] font-black text-[hsl(37_55%_35%)]">ميسور</span>
-                </div>
-              </div>
+                <DonationModal
+                  open={donationOpen}
+                  onClose={() => setDonationOpen(false)}
+                  project={{
+                    id: project.id,
+                    title: project.title,
+                    description: project.description,
+                    donationAmount: (project as any).donationAmount,
+                  }}
+                />
+              </>
             )}
 
             {/* Partnership CTA */}

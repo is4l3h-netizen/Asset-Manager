@@ -6,7 +6,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/hooks/use-toast";
-import { Settings, Palette, Globe, Mail, BarChart3, Search, Code, MessageCircle } from "lucide-react";
+import { Settings, Palette, Globe, Mail, BarChart3, Search, Code, MessageCircle, CreditCard } from "lucide-react";
 
 const API_BASE = import.meta.env.BASE_URL + "api";
 const ADMIN_TOKEN = "ertikaz-admin-2024";
@@ -112,6 +112,7 @@ export default function AdminSettings() {
           <TabsTrigger value="whatsapp"><MessageCircle size={14} className="ml-1" /> واتساب</TabsTrigger>
           <TabsTrigger value="seo"><Search size={14} className="ml-1" /> SEO</TabsTrigger>
           <TabsTrigger value="analytics"><BarChart3 size={14} className="ml-1" /> تحليلات</TabsTrigger>
+          <TabsTrigger value="moyasar"><CreditCard size={14} className="ml-1" /> ميسر</TabsTrigger>
           <TabsTrigger value="advanced"><Code size={14} className="ml-1" /> متقدم</TabsTrigger>
         </TabsList>
 
@@ -269,6 +270,119 @@ export default function AdminSettings() {
               <SettingField label="Google Tag Manager ID (مثل: GTM-XXXXXXX)" keyName="google_tag_manager_id" settings={settings} onChange={update} />
               <SettingField label="Google Site Verification (رمز التحقق)" keyName="google_site_verification" settings={settings} onChange={update} />
               <SettingField label="Google Search Console URL" keyName="google_search_console" settings={settings} onChange={update} />
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="moyasar">
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <CreditCard size={16} />
+                إعدادات بوابة ميسر للدفع الإلكتروني
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-5">
+              <div className="p-3 bg-amber-50 border border-amber-200 rounded-lg text-sm text-amber-800">
+                أضف مفاتيح API الخاصة بك من لوحة تحكم{" "}
+                <a href="https://dashboard.moyasar.com" target="_blank" rel="noopener noreferrer" className="underline font-semibold">
+                  moyasar.com
+                </a>{" "}
+                لتفعيل نظام التبرع. استخدم مفاتيح الاختبار أولاً للتجربة.
+              </div>
+
+              {/* Test Mode */}
+              <div className="flex items-center gap-3 p-3 bg-blue-50 border border-blue-200 rounded-lg">
+                <input
+                  type="checkbox"
+                  id="moyasar-test"
+                  checked={settings["moyasar_test_mode"] === "true"}
+                  onChange={e => update("moyasar_test_mode", e.target.checked ? "true" : "false")}
+                  className="w-4 h-4"
+                />
+                <Label htmlFor="moyasar-test" className="text-blue-800 font-medium">
+                  وضع الاختبار (Test Mode) — استخدم pk_test / sk_test
+                </Label>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4">
+                <div className="space-y-1">
+                  <Label>المفتاح العام (Publishable Key)</Label>
+                  <Input
+                    value={settings["moyasar_publishable_key"] || ""}
+                    onChange={e => update("moyasar_publishable_key", e.target.value)}
+                    dir="ltr"
+                    placeholder="pk_test_xxxxxxxxxxxxxxxx"
+                    className="font-mono text-sm"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <Label>المفتاح السري (Secret Key)</Label>
+                  <Input
+                    type="password"
+                    value={settings["moyasar_secret_key"] || ""}
+                    onChange={e => update("moyasar_secret_key", e.target.value)}
+                    dir="ltr"
+                    placeholder="sk_test_xxxxxxxxxxxxxxxx"
+                    className="font-mono text-sm"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-1">
+                  <Label>المبلغ الافتراضي للتبرع (ريال)</Label>
+                  <Input
+                    type="number"
+                    min={1}
+                    value={settings["moyasar_default_amount"] || "100"}
+                    onChange={e => update("moyasar_default_amount", e.target.value)}
+                    dir="ltr"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <Label>العملة</Label>
+                  <Input
+                    value={settings["moyasar_currency"] || "SAR"}
+                    onChange={e => update("moyasar_currency", e.target.value)}
+                    dir="ltr"
+                    placeholder="SAR"
+                  />
+                </div>
+              </div>
+
+              {/* Payment Methods */}
+              <div className="border rounded-lg p-4 space-y-3">
+                <h4 className="font-semibold text-sm">طرق الدفع الإضافية</h4>
+                <div className="space-y-2">
+                  <div className="flex items-center gap-3">
+                    <input
+                      type="checkbox"
+                      id="apple-pay"
+                      checked={settings["moyasar_apple_pay"] === "true"}
+                      onChange={e => update("moyasar_apple_pay", e.target.checked ? "true" : "false")}
+                      className="w-4 h-4"
+                    />
+                    <Label htmlFor="apple-pay"> Apple Pay (يتطلب تحقق نطاق HTTPS)</Label>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <input
+                      type="checkbox"
+                      id="stc-pay"
+                      checked={settings["moyasar_stc_pay"] === "true"}
+                      onChange={e => update("moyasar_stc_pay", e.target.checked ? "true" : "false")}
+                      className="w-4 h-4"
+                    />
+                    <Label htmlFor="stc-pay">STC Pay</Label>
+                  </div>
+                </div>
+              </div>
+
+              {settings["moyasar_publishable_key"] && (
+                <div className="p-3 bg-green-50 border border-green-200 rounded-lg text-sm text-green-800">
+                  ✓ مفتاح API مُعدَّل — بوابة الدفع جاهزة للاستخدام
+                </div>
+              )}
             </CardContent>
           </Card>
         </TabsContent>

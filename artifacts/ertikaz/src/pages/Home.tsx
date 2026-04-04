@@ -1,5 +1,7 @@
+import { useState } from "react";
 import { Link } from "wouter";
 import { useGetImpactStats, useListNews, useListProjects } from "@workspace/api-client-react";
+import DonationModal from "@/components/DonationModal";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   Shield, Users, Briefcase, GraduationCap, ArrowLeft,
@@ -38,6 +40,7 @@ const PARTNERS = [
 ];
 
 export default function Home() {
+  const [donationProject, setDonationProject] = useState<any>(null);
   const { data: stats, isLoading: statsLoading } = useGetImpactStats();
   const { data: newsPage, isLoading: newsLoading } = useListNews({ limit: 4 });
   const { data: projectsPage, isLoading: projectsLoading } = useListProjects({ status: "active", limit: 6 });
@@ -265,16 +268,14 @@ export default function Home() {
                         اقرأ المزيد
                         <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
                       </div>
-                      {(project as any).donationUrl && (
-                        <a
-                          href={(project as any).donationUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={e => e.stopPropagation()}
+                      {(project as any).donationEnabled && (
+                        <button
+                          type="button"
+                          onClick={e => { e.preventDefault(); e.stopPropagation(); setDonationProject(project); }}
                           className="inline-flex items-center gap-1 bg-[hsl(37_66%_47%)] hover:bg-[hsl(37_55%_38%)] text-white text-[11px] font-bold px-3 py-1.5 rounded-lg transition-colors shadow-sm shrink-0"
                         >
-                          💛 تبرع — ميسور
-                        </a>
+                          💛 تبرع الآن
+                        </button>
                       )}
                     </div>
                   </Link>
@@ -442,6 +443,18 @@ export default function Home() {
         </div>
       </section>
 
+      {donationProject && (
+        <DonationModal
+          open={!!donationProject}
+          onClose={() => setDonationProject(null)}
+          project={{
+            id: donationProject.id,
+            title: donationProject.title,
+            description: donationProject.description,
+            donationAmount: donationProject.donationAmount,
+          }}
+        />
+      )}
     </div>
   );
 }

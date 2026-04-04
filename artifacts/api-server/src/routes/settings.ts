@@ -35,7 +35,14 @@ const DEFAULT_SETTINGS = [
   { key: "header_scripts", value: "", label: "كودات في رأس الصفحة", group: "advanced" },
   { key: "footer_scripts", value: "", label: "كودات في ذيل الصفحة", group: "advanced" },
   { key: "maintenance_mode", value: "false", label: "وضع الصيانة", group: "advanced" },
-  { key: "registration_number", value: "مسجلة بالمركز الوطني لتنمية القطاع غير الربحي", label: "رقم التسجيل", group: "general" },
+  { key: "registration_number", value: "", label: "رقم التسجيل", group: "general" },
+  { key: "moyasar_publishable_key", value: "", label: "مفتاح ميسر العام (pk_live_...)", group: "moyasar" },
+  { key: "moyasar_secret_key", value: "", label: "مفتاح ميسر السري (sk_live_...)", group: "moyasar" },
+  { key: "moyasar_test_mode", value: "true", label: "وضع الاختبار (Test Mode)", group: "moyasar" },
+  { key: "moyasar_apple_pay", value: "false", label: "تفعيل Apple Pay", group: "moyasar" },
+  { key: "moyasar_stc_pay", value: "false", label: "تفعيل STC Pay", group: "moyasar" },
+  { key: "moyasar_default_amount", value: "100", label: "المبلغ الافتراضي للتبرع (ريال)", group: "moyasar" },
+  { key: "moyasar_currency", value: "SAR", label: "العملة", group: "moyasar" },
 ];
 
 async function ensureDefaults() {
@@ -73,9 +80,9 @@ router.patch("/settings", requireAdminAuth, async (req, res): Promise<void> => {
 
   for (const [key, value] of Object.entries(updates)) {
     if (typeof value !== "string") continue;
-    await db.update(siteSettingsTable)
-      .set({ value })
-      .where(eq(siteSettingsTable.key, key));
+    await db.insert(siteSettingsTable)
+      .values({ key, value, label: key, group: "general" })
+      .onConflictDoUpdate({ target: siteSettingsTable.key, set: { value } });
   }
   
   res.json({ success: true });
