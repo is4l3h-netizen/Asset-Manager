@@ -1,7 +1,5 @@
 import { useState } from "react";
 import { useListGovernanceDocuments, ListGovernanceDocumentsType } from "@workspace/api-client-react";
-import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { FileText, Download, ShieldCheck, CheckCircle2 } from "lucide-react";
 import { format } from "date-fns";
@@ -23,98 +21,123 @@ export default function Governance() {
   });
   const documents = Array.isArray(documentsRaw) ? documentsRaw : [];
 
+  const typeIcons: Partial<Record<ListGovernanceDocumentsType, string>> = {
+    financial: "💰",
+    annual_report: "📊",
+    policy: "📋",
+    disclosure: "🔍",
+    bylaw: "⚖️",
+  };
+
   return (
-    <div className="container mx-auto px-4 py-12">
-      {/* Header */}
-      <div className="mb-16 text-center max-w-3xl mx-auto">
-        <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
-          <ShieldCheck className="w-10 h-10 text-primary" />
-        </div>
-        <h1 className="text-4xl font-bold mb-4 text-foreground">الحوكمة والشفافية</h1>
-        <p className="text-xl text-muted-foreground mb-8">
-          نلتزم في جمعية ارتكاز بأعلى معايير الحوكمة والشفافية في جميع أعمالنا ومبادراتنا، التزاماً بمتطلبات المركز الوطني لتنمية القطاع غير الربحي.
-        </p>
-        <div className="inline-flex items-center gap-2 bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400 px-4 py-2 rounded-full font-medium">
-          <CheckCircle2 className="w-5 h-5" />
-          <span>مسجلة ومصرحة من المركز الوطني لتنمية القطاع غير الربحي</span>
+    <div>
+      {/* Page Header */}
+      <div className="bg-[hsl(228_57%_18%)] gov-pattern">
+        <div className="container mx-auto px-6 py-14">
+          <p className="text-[hsl(37_66%_60%)] text-sm font-bold tracking-widest uppercase mb-3">الشفافية</p>
+          <h1 className="text-3xl md:text-4xl font-black text-white mb-3">الحوكمة والشفافية</h1>
+          <p className="text-white/60 max-w-xl">
+            نلتزم بأعلى معايير الحوكمة والشفافية في جميع أعمالنا، التزاماً بمتطلبات المركز الوطني لتنمية القطاع غير الربحي.
+          </p>
+          <div className="inline-flex items-center gap-2 mt-5 bg-white/[0.07] border border-white/[0.12] text-white/80 text-xs px-4 py-2 rounded-full">
+            <CheckCircle2 className="w-4 h-4 text-[hsl(37_66%_60%)]" />
+            مسجلة ومصرحة من المركز الوطني لتنمية القطاع غير الربحي
+          </div>
         </div>
       </div>
 
-      {/* Filters */}
-      <div className="flex flex-wrap justify-center gap-3 mb-12">
-        <Button 
-          variant={selectedType === "all" ? "default" : "outline"} 
-          onClick={() => setSelectedType("all")}
-          className="rounded-full"
-        >
-          الكل
-        </Button>
-        {(Object.keys(typeLabels) as ListGovernanceDocumentsType[]).map(type => (
-          <Button 
-            key={type}
-            variant={selectedType === type ? "default" : "outline"} 
-            onClick={() => setSelectedType(type)}
-            className="rounded-full"
+      <div className="container mx-auto px-6 py-12">
+        {/* Filters */}
+        <div className="flex flex-wrap gap-2 mb-10">
+          <button
+            onClick={() => setSelectedType("all")}
+            className={`px-5 py-2 rounded-lg text-sm font-semibold transition-all border ${
+              selectedType === "all"
+                ? "bg-[hsl(228_57%_22%)] text-white border-transparent shadow-sm"
+                : "bg-white text-[hsl(228_40%_30%)] border-[hsl(220_18%_88%)] hover:border-[hsl(228_57%_22%)]"
+            }`}
           >
-            {typeLabels[type]}
-          </Button>
-        ))}
-      </div>
+            الكل
+          </button>
+          {(Object.keys(typeLabels) as ListGovernanceDocumentsType[]).map(type => (
+            <button
+              key={type}
+              onClick={() => setSelectedType(type)}
+              className={`px-5 py-2 rounded-lg text-sm font-semibold transition-all border ${
+                selectedType === type
+                  ? "bg-[hsl(228_57%_22%)] text-white border-transparent shadow-sm"
+                  : "bg-white text-[hsl(228_40%_30%)] border-[hsl(220_18%_88%)] hover:border-[hsl(228_57%_22%)]"
+              }`}
+            >
+              {typeLabels[type]}
+            </button>
+          ))}
+        </div>
 
-      {/* Documents List */}
-      <div className="max-w-4xl mx-auto">
-        {isLoading ? (
-          <div className="space-y-4">
-            {Array(5).fill(0).map((_, i) => (
-              <Card key={i}>
-                <CardContent className="p-6 flex items-center gap-4">
-                  <Skeleton className="h-12 w-12 rounded-lg" />
+        {/* Documents List */}
+        <div className="max-w-4xl mx-auto">
+          {isLoading ? (
+            <div className="space-y-4">
+              {Array(5).fill(0).map((_, i) => (
+                <div key={i} className="bg-white rounded-xl border border-[hsl(220_18%_91%)] p-6 flex items-center gap-4">
+                  <Skeleton className="h-12 w-12 rounded-lg shrink-0" />
                   <div className="flex-1 space-y-2">
                     <Skeleton className="h-5 w-1/2" />
                     <Skeleton className="h-4 w-1/4" />
                   </div>
-                  <Skeleton className="h-10 w-24" />
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        ) : documents.length === 0 ? (
-          <div className="text-center py-16 bg-muted/30 rounded-xl border border-dashed border-border">
-            <FileText className="w-16 h-16 text-muted-foreground/30 mx-auto mb-4" />
-            <p className="text-xl text-muted-foreground">لا توجد مستندات تطابق الفلتر المحدد</p>
-          </div>
-        ) : (
-          <div className="space-y-4">
-            {documents.map(doc => (
-              <Card key={doc.id} className="hover-elevate transition-all group overflow-hidden border-border">
-                <div className="absolute left-0 top-0 bottom-0 w-1 bg-transparent group-hover:bg-primary transition-colors"></div>
-                <CardContent className="p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6">
-                  <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary shrink-0">
-                    <FileText className="w-6 h-6" />
+                  <Skeleton className="h-10 w-24 shrink-0" />
+                </div>
+              ))}
+            </div>
+          ) : documents.length === 0 ? (
+            <div className="text-center py-16 bg-[hsl(220_20%_97%)] rounded-xl border border-dashed border-[hsl(220_18%_88%)]">
+              <FileText className="w-14 h-14 text-[hsl(220_10%_78%)] mx-auto mb-4" />
+              <p className="text-[hsl(220_10%_55%)]">لا توجد مستندات تطابق الفلتر المحدد</p>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {documents.map(doc => (
+                <div
+                  key={doc.id}
+                  className="gov-card bg-white rounded-xl border border-[hsl(220_18%_91%)] p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 group"
+                >
+                  {/* Icon */}
+                  <div className="w-12 h-12 rounded-xl bg-[hsl(228_57%_22%/0.07)] flex items-center justify-center text-xl shrink-0">
+                    {typeIcons[doc.type as ListGovernanceDocumentsType] || "📄"}
                   </div>
-                  <div className="flex-1">
-                    <h3 className="text-lg font-bold text-foreground mb-1 group-hover:text-primary transition-colors">{doc.title}</h3>
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
-                      <span className="bg-muted px-2 py-0.5 rounded text-xs font-medium">
+
+                  {/* Info */}
+                  <div className="flex-1 min-w-0">
+                    <h3 className="text-base font-bold text-[hsl(228_57%_18%)] mb-1 group-hover:text-[hsl(37_66%_45%)] transition-colors">
+                      {doc.title}
+                    </h3>
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-[hsl(220_10%_55%)]">
+                      <span className="bg-[hsl(228_57%_22%/0.07)] text-[hsl(228_57%_22%)] font-semibold px-2.5 py-0.5 rounded-full">
                         {typeLabels[doc.type as ListGovernanceDocumentsType] || doc.type}
                       </span>
                       <span>تحديث: {format(new Date(doc.updatedAt), 'MMMM yyyy', { locale: arSA })}</span>
-                      {doc.year && <span>سنة التقرير: {doc.year}</span>}
+                      {doc.year && <span>سنة: {doc.year}</span>}
                     </div>
                     {doc.description && (
-                      <p className="text-sm mt-2 text-muted-foreground line-clamp-2">{doc.description}</p>
+                      <p className="text-sm mt-2 text-[hsl(220_10%_55%)] line-clamp-1">{doc.description}</p>
                     )}
                   </div>
-                  <Button variant="outline" className="w-full sm:w-auto mt-4 sm:mt-0 gap-2 shrink-0 group-hover:border-primary group-hover:text-primary" asChild>
-                    <a href={doc.fileUrl} target="_blank" rel="noopener noreferrer">
-                      <Download className="w-4 h-4" /> تحميل
-                    </a>
-                  </Button>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        )}
+
+                  {/* Download */}
+                  <a
+                    href={doc.fileUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="shrink-0 inline-flex items-center gap-2 bg-[hsl(228_57%_22%)] hover:bg-[hsl(228_57%_18%)] text-white text-sm font-bold px-5 py-2.5 rounded-lg transition-colors mt-2 sm:mt-0"
+                  >
+                    <Download className="w-4 h-4" />
+                    تحميل
+                  </a>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );

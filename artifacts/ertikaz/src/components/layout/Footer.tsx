@@ -1,66 +1,155 @@
 import { Link } from "wouter";
-import { Shield, Phone, Mail, MapPin, Twitter, Linkedin, Facebook } from "lucide-react";
+import { Phone, Mail, MapPin, Twitter, Linkedin, Facebook, Youtube, ExternalLink } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="bg-primary text-primary-foreground pt-16 pb-8 border-t border-primary-foreground/10">
-      <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
-          <div className="md:col-span-2">
-            <Link href="/" className="flex items-center gap-2 mb-4 group">
-              <Shield className="h-8 w-8 text-accent" />
-              <span className="font-bold text-xl">ارتكاز للمخاطر والأزمات</span>
+    <footer className="bg-[hsl(228_57%_14%)] text-white">
+      {/* Gold top accent */}
+      <div className="h-1 bg-gradient-to-l from-[hsl(37_66%_47%)] via-[hsl(37_66%_55%)] to-transparent" />
+
+      <div className="container mx-auto px-6 py-16">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
+
+          {/* Brand column */}
+          <div className="md:col-span-4">
+            <Link href="/" className="flex items-center gap-3 mb-5 group">
+              <div className="w-12 h-12">
+                <img src="/logo-nobg.png" alt="شعار ارتكاز" className="w-full h-full object-contain" />
+              </div>
+              <div className="flex flex-col">
+                <span className="font-black text-xl text-white">ارتكاز</span>
+                <span className="text-xs text-white/50 mt-0.5">للمخاطر والأزمات</span>
+              </div>
             </Link>
-            <p className="text-primary-foreground/70 max-w-md leading-relaxed mb-6">
-              جمعية سعودية غير ربحية رائدة في مجال إدارة المخاطر والأزمات، تهدف إلى تعزيز المرونة المجتمعية والمؤسسية من خلال برامج نوعية واستشارات تخصصية.
+            <p className="text-white/55 text-sm leading-relaxed mb-6 max-w-sm">
+              جمعية سعودية غير ربحية رائدة في مجال إدارة المخاطر والأزمات، تهدف إلى تعزيز المرونة
+              المجتمعية والمؤسسية من خلال برامج نوعية واستشارات متخصصة.
             </p>
-            <div className="flex items-center gap-4">
-              <a href="#" className="w-10 h-10 rounded-full bg-primary-foreground/10 flex items-center justify-center hover:bg-accent hover:text-white transition-colors">
-                <Twitter className="h-5 w-5" />
-              </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-primary-foreground/10 flex items-center justify-center hover:bg-accent hover:text-white transition-colors">
-                <Linkedin className="h-5 w-5" />
-              </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-primary-foreground/10 flex items-center justify-center hover:bg-accent hover:text-white transition-colors">
-                <Facebook className="h-5 w-5" />
-              </a>
+
+            {/* Social Icons */}
+            <div className="flex items-center gap-2 mb-8">
+              {[
+                { icon: Twitter, label: "X / Twitter" },
+                { icon: Linkedin, label: "LinkedIn" },
+                { icon: Facebook, label: "Facebook" },
+                { icon: Youtube, label: "YouTube" },
+              ].map(({ icon: Icon, label }) => (
+                <a
+                  key={label}
+                  href="#"
+                  aria-label={label}
+                  className="w-9 h-9 rounded-lg bg-white/[0.07] hover:bg-[hsl(37_66%_47%)] flex items-center justify-center text-white/60 hover:text-white transition-all duration-200"
+                >
+                  <Icon className="w-4 h-4" />
+                </a>
+              ))}
+            </div>
+
+            {/* NCNP Badge */}
+            <div className="inline-flex items-center gap-2 border border-white/[0.12] bg-white/[0.04] rounded-lg px-4 py-2.5">
+              <span className="w-2 h-2 rounded-full bg-[hsl(37_66%_60%)]" />
+              <span className="text-white/60 text-xs">مسجلة بالمركز الوطني لتنمية القطاع غير الربحي</span>
             </div>
           </div>
-          
-          <div>
-            <h3 className="font-bold text-lg mb-4 text-white">روابط سريعة</h3>
+
+          {/* Quick Links */}
+          <div className="md:col-span-3">
+            <h3 className="font-bold text-sm text-white mb-5 pb-3 border-b border-white/[0.10] flex items-center gap-2">
+              <span className="w-1 h-4 bg-[hsl(37_66%_47%)] rounded-full" />
+              روابط سريعة
+            </h3>
             <ul className="space-y-3">
-              <li><Link href="/" className="text-primary-foreground/70 hover:text-accent transition-colors">الرئيسية</Link></li>
-              <li><Link href="/projects" className="text-primary-foreground/70 hover:text-accent transition-colors">المشاريع والمبادرات</Link></li>
-              <li><Link href="/news" className="text-primary-foreground/70 hover:text-accent transition-colors">المركز الإعلامي</Link></li>
-              <li><Link href="/governance" className="text-primary-foreground/70 hover:text-accent transition-colors">الحوكمة والشفافية</Link></li>
+              {[
+                { href: "/", label: "الرئيسية" },
+                { href: "/projects", label: "المشاريع والمبادرات" },
+                { href: "/news", label: "المركز الإعلامي" },
+                { href: "/governance", label: "الحوكمة والشفافية" },
+                { href: "/admin", label: "لوحة التحكم" },
+              ].map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-white/55 hover:text-[hsl(37_66%_60%)] text-sm transition-colors flex items-center gap-2 group"
+                  >
+                    <span className="w-1 h-1 rounded-full bg-white/20 group-hover:bg-[hsl(37_66%_60%)] transition-colors" />
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
-          
-          <div>
-            <h3 className="font-bold text-lg mb-4 text-white">تواصل معنا</h3>
+
+          {/* External Links */}
+          <div className="md:col-span-2">
+            <h3 className="font-bold text-sm text-white mb-5 pb-3 border-b border-white/[0.10] flex items-center gap-2">
+              <span className="w-1 h-4 bg-[hsl(37_66%_47%)] rounded-full" />
+              روابط مفيدة
+            </h3>
+            <ul className="space-y-3">
+              {[
+                { label: "المركز الوطني للقطاع غير الربحي", href: "https://ncnp.gov.sa" },
+                { label: "الدفاع المدني السعودي", href: "#" },
+                { label: "هيئة الهلال الأحمر السعودي", href: "#" },
+              ].map((link) => (
+                <li key={link.label}>
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-white/55 hover:text-[hsl(37_66%_60%)] text-sm transition-colors flex items-start gap-2 group"
+                  >
+                    <ExternalLink className="w-3 h-3 mt-0.5 shrink-0 text-white/30 group-hover:text-[hsl(37_66%_60%)] transition-colors" />
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Contact */}
+          <div className="md:col-span-3">
+            <h3 className="font-bold text-sm text-white mb-5 pb-3 border-b border-white/[0.10] flex items-center gap-2">
+              <span className="w-1 h-4 bg-[hsl(37_66%_47%)] rounded-full" />
+              تواصل معنا
+            </h3>
             <ul className="space-y-4">
-              <li className="flex items-start gap-3 text-primary-foreground/70">
-                <MapPin className="h-5 w-5 text-accent shrink-0 mt-0.5" />
+              <li className="flex items-start gap-3 text-white/55 text-sm">
+                <MapPin className="w-4 h-4 text-[hsl(37_66%_55%)] shrink-0 mt-0.5" />
                 <span>الرياض، المملكة العربية السعودية</span>
               </li>
-              <li className="flex items-center gap-3 text-primary-foreground/70">
-                <Phone className="h-5 w-5 text-accent shrink-0" />
-                <span dir="ltr">+966 11 234 5678</span>
+              <li className="flex items-center gap-3 text-white/55 text-sm">
+                <Phone className="w-4 h-4 text-[hsl(37_66%_55%)] shrink-0" />
+                <a href="tel:+966112345678" className="hover:text-white transition-colors" dir="ltr">
+                  +966 11 234 5678
+                </a>
               </li>
-              <li className="flex items-center gap-3 text-primary-foreground/70">
-                <Mail className="h-5 w-5 text-accent shrink-0" />
-                <span>info@ertikaz.org.sa</span>
+              <li className="flex items-center gap-3 text-white/55 text-sm">
+                <Mail className="w-4 h-4 text-[hsl(37_66%_55%)] shrink-0" />
+                <a href="mailto:info@ertikaz.org.sa" className="hover:text-white transition-colors">
+                  info@ertikaz.org.sa
+                </a>
               </li>
             </ul>
+
+            {/* Working Hours */}
+            <div className="mt-6 p-4 bg-white/[0.04] rounded-lg border border-white/[0.08]">
+              <p className="text-white/70 text-xs font-semibold mb-1">ساعات العمل</p>
+              <p className="text-white/45 text-xs">الأحد – الخميس: ٨ص – ٥م</p>
+            </div>
           </div>
         </div>
-        
-        <div className="pt-8 border-t border-primary-foreground/10 text-center text-primary-foreground/50 text-sm flex flex-col md:flex-row justify-between items-center gap-4">
-          <p>جميع الحقوق محفوظة © {new Date().getFullYear()} جمعية ارتكاز للمخاطر والأزمات</p>
-          <div className="flex items-center gap-2 bg-primary-foreground/5 py-1 px-3 rounded-full">
-            <span className="w-2 h-2 rounded-full bg-green-500"></span>
-            <span>مسجلة بالمركز الوطني لتنمية القطاع غير الربحي</span>
+      </div>
+
+      {/* Bottom Bar */}
+      <div className="border-t border-white/[0.08]">
+        <div className="container mx-auto px-6 py-5 flex flex-col sm:flex-row justify-between items-center gap-3 text-white/35 text-xs">
+          <p>
+            جميع الحقوق محفوظة © {new Date().getFullYear()} جمعية ارتكاز للمخاطر والأزمات
+          </p>
+          <div className="flex items-center gap-4">
+            <a href="#" className="hover:text-white/60 transition-colors">سياسة الخصوصية</a>
+            <span>·</span>
+            <a href="#" className="hover:text-white/60 transition-colors">شروط الاستخدام</a>
           </div>
         </div>
       </div>

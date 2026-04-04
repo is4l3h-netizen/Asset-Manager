@@ -1,7 +1,5 @@
 import { useParams, Link } from "wouter";
 import { useGetProject, getGetProjectQueryKey } from "@workspace/api-client-react";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ArrowRight, Users, GraduationCap, Calendar, Target, ShieldCheck } from "lucide-react";
 import { format } from "date-fns";
@@ -52,98 +50,115 @@ export default function ProjectDetail() {
     );
   }
 
+  const statusColors: Record<string, string> = {
+    active: "bg-blue-500 text-white",
+    completed: "bg-green-600 text-white",
+    upcoming: "bg-[hsl(37_66%_47%)] text-white",
+  };
+
   return (
     <div className="pb-24">
-      {/* Header */}
-      <div className="bg-primary text-primary-foreground py-16">
-        <div className="container mx-auto px-4">
-          <Link href="/projects" className="inline-flex items-center text-primary-foreground/70 hover:text-white transition-colors mb-8">
-            <ArrowRight className="w-4 h-4 ml-2" /> العودة للمشاريع والمبادرات
+      {/* Hero Header */}
+      <div className="bg-[hsl(228_57%_18%)] gov-pattern">
+        <div className="container mx-auto px-6 py-16">
+          <Link href="/projects" className="inline-flex items-center text-white/60 hover:text-white transition-colors mb-8 text-sm gap-1.5">
+            <ArrowRight className="w-4 h-4" /> العودة للمشاريع والمبادرات
           </Link>
-          
-          <div className="flex flex-wrap items-center gap-3 mb-6">
-            <Badge className="bg-accent text-white hover:bg-accent/90 px-3 py-1 text-sm rounded-full">
+
+          <div className="flex flex-wrap items-center gap-2 mb-5">
+            <span className="bg-[hsl(37_66%_47%)] text-white text-xs font-bold px-3 py-1.5 rounded-full">
               {project.category}
-            </Badge>
-            <Badge 
-              className={
-                project.status === 'active' ? 'bg-blue-500 text-white hover:bg-blue-600' :
-                project.status === 'completed' ? 'bg-green-500 text-white hover:bg-green-600' :
-                'bg-orange-500 text-white hover:bg-orange-600'
-              }
-            >
+            </span>
+            <span className={`text-xs font-bold px-3 py-1.5 rounded-full ${statusColors[project.status] || "bg-gray-500 text-white"}`}>
               {statusLabels[project.status]}
-            </Badge>
+            </span>
           </div>
-          
-          <h1 className="text-3xl md:text-5xl font-bold leading-tight max-w-4xl mb-6">{project.title}</h1>
-          <p className="text-xl text-primary-foreground/80 max-w-3xl leading-relaxed">{project.description}</p>
+
+          <h1 className="text-3xl md:text-4xl font-black text-white leading-tight max-w-4xl mb-4">
+            {project.title}
+          </h1>
+          <p className="text-lg text-white/65 max-w-3xl leading-relaxed">{project.description}</p>
         </div>
       </div>
 
-      <div className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+      <div className="container mx-auto px-6 py-12">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
+
           {/* Main Content */}
           <div className="lg:col-span-2">
             {project.imageUrl && (
-              <img 
-                src={project.imageUrl} 
-                alt={project.title} 
-                className="w-full h-auto rounded-xl shadow-lg mb-12"
+              <img
+                src={project.imageUrl}
+                alt={project.title}
+                className="w-full h-auto rounded-xl shadow-md mb-10"
               />
             )}
-            
-            <div className="prose prose-lg dark:prose-invert max-w-none prose-headings:text-primary prose-a:text-accent">
-              <h2 className="flex items-center gap-3"><Target className="text-accent" /> أهداف المشروع</h2>
-              <div className="bg-muted/30 p-6 rounded-xl border border-border mb-8 whitespace-pre-wrap">
-                {project.goals}
-              </div>
 
-              <h2 className="flex items-center gap-3"><ShieldCheck className="text-accent" /> الفئة المستهدفة</h2>
-              <p className="mb-8">{project.targetAudience}</p>
-            </div>
-            
-            {/* Gallery placeholder - if we had a gallery array we'd map it here */}
+            {project.goals && (
+              <div className="mb-8">
+                <h2 className="text-xl font-black text-[hsl(228_57%_18%)] mb-4 flex items-center gap-2 section-title">
+                  <Target className="w-5 h-5 text-[hsl(37_66%_47%)]" />
+                  أهداف المشروع
+                </h2>
+                <div className="bg-[hsl(220_20%_97%)] border border-[hsl(220_18%_91%)] p-6 rounded-xl text-[hsl(220_10%_35%)] whitespace-pre-wrap leading-relaxed text-sm">
+                  {project.goals}
+                </div>
+              </div>
+            )}
+
+            {project.targetAudience && (
+              <div className="mb-8">
+                <h2 className="text-xl font-black text-[hsl(228_57%_18%)] mb-4 flex items-center gap-2 section-title">
+                  <ShieldCheck className="w-5 h-5 text-[hsl(37_66%_47%)]" />
+                  الفئة المستهدفة
+                </h2>
+                <p className="text-[hsl(220_10%_40%)] leading-relaxed">{project.targetAudience}</p>
+              </div>
+            )}
+
             {project.galleryImages && (
-              <div className="mt-12">
-                <h3 className="text-2xl font-bold mb-6">معرض الصور</h3>
-                <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                  {/* Fake gallery for now since galleryImages is just a string in the schema */}
+              <div className="mt-10">
+                <h3 className="text-xl font-black text-[hsl(228_57%_18%)] mb-5">معرض الصور</h3>
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                   <div className="aspect-square bg-muted rounded-lg overflow-hidden">
-                    <img src={project.galleryImages} alt="Gallery" className="w-full h-full object-cover" />
+                    <img src={project.galleryImages} alt="معرض" className="w-full h-full object-cover" />
                   </div>
                 </div>
               </div>
             )}
           </div>
-          
+
           {/* Sidebar */}
-          <div className="space-y-8">
+          <div className="space-y-5">
             {/* Impact Card */}
-            <div className="bg-card border border-border rounded-xl shadow-sm p-6">
-              <h3 className="font-bold text-lg mb-6 border-b border-border pb-4">أثر المشروع</h3>
-              
-              <div className="space-y-6">
+            <div className="bg-white border border-[hsl(220_18%_91%)] rounded-xl p-6">
+              <h3 className="font-black text-[hsl(228_57%_18%)] text-base mb-5 pb-4 border-b border-[hsl(220_18%_91%)]">
+                أثر المشروع
+              </h3>
+              <div className="space-y-5">
                 {project.beneficiariesCount != null && (
                   <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-blue-600 shrink-0">
-                      <Users className="w-6 h-6" />
+                    <div className="w-11 h-11 rounded-xl bg-[hsl(228_57%_22%/0.07)] flex items-center justify-center shrink-0">
+                      <Users className="w-5 h-5 text-[hsl(228_57%_22%)]" />
                     </div>
                     <div>
-                      <div className="text-sm text-muted-foreground">عدد المستفيدين</div>
-                      <div className="text-2xl font-bold">{project.beneficiariesCount.toLocaleString('ar-SA')}</div>
+                      <div className="text-xs text-[hsl(220_10%_55%)]">عدد المستفيدين</div>
+                      <div className="text-xl font-black text-[hsl(228_57%_22%)]">
+                        {project.beneficiariesCount.toLocaleString('ar-SA')}
+                      </div>
                     </div>
                   </div>
                 )}
-                
                 {project.trainingSessionsCount != null && (
                   <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center text-green-600 shrink-0">
-                      <GraduationCap className="w-6 h-6" />
+                    <div className="w-11 h-11 rounded-xl bg-[hsl(37_66%_47%/0.07)] flex items-center justify-center shrink-0">
+                      <GraduationCap className="w-5 h-5 text-[hsl(37_66%_47%)]" />
                     </div>
                     <div>
-                      <div className="text-sm text-muted-foreground">جلسات تدريبية</div>
-                      <div className="text-2xl font-bold">{project.trainingSessionsCount.toLocaleString('ar-SA')}</div>
+                      <div className="text-xs text-[hsl(220_10%_55%)]">جلسات تدريبية</div>
+                      <div className="text-xl font-black text-[hsl(37_66%_47%)]">
+                        {project.trainingSessionsCount.toLocaleString('ar-SA')}
+                      </div>
                     </div>
                   </div>
                 )}
@@ -151,50 +166,61 @@ export default function ProjectDetail() {
             </div>
 
             {/* Details Card */}
-            <div className="bg-card border border-border rounded-xl shadow-sm p-6">
-              <h3 className="font-bold text-lg mb-6 border-b border-border pb-4">تفاصيل إضافية</h3>
-              
+            <div className="bg-white border border-[hsl(220_18%_91%)] rounded-xl p-6">
+              <h3 className="font-black text-[hsl(228_57%_18%)] text-base mb-5 pb-4 border-b border-[hsl(220_18%_91%)]">
+                تفاصيل المشروع
+              </h3>
               <div className="space-y-4">
                 {project.startDate && (
                   <div className="flex items-start gap-3">
-                    <Calendar className="w-5 h-5 text-muted-foreground shrink-0 mt-0.5" />
+                    <Calendar className="w-4 h-4 text-[hsl(220_10%_55%)] shrink-0 mt-0.5" />
                     <div>
-                      <div className="text-sm text-muted-foreground">تاريخ البدء</div>
-                      <div className="font-medium">{format(new Date(project.startDate), 'd MMMM yyyy', { locale: arSA })}</div>
+                      <div className="text-xs text-[hsl(220_10%_55%)]">تاريخ البدء</div>
+                      <div className="font-semibold text-sm text-[hsl(228_57%_18%)]">
+                        {format(new Date(project.startDate), 'd MMMM yyyy', { locale: arSA })}
+                      </div>
                     </div>
                   </div>
                 )}
-                
                 {project.endDate && (
                   <div className="flex items-start gap-3">
-                    <Calendar className="w-5 h-5 text-muted-foreground shrink-0 mt-0.5" />
+                    <Calendar className="w-4 h-4 text-[hsl(220_10%_55%)] shrink-0 mt-0.5" />
                     <div>
-                      <div className="text-sm text-muted-foreground">تاريخ الانتهاء المتوقع</div>
-                      <div className="font-medium">{format(new Date(project.endDate), 'd MMMM yyyy', { locale: arSA })}</div>
+                      <div className="text-xs text-[hsl(220_10%_55%)]">تاريخ الانتهاء</div>
+                      <div className="font-semibold text-sm text-[hsl(228_57%_18%)]">
+                        {format(new Date(project.endDate), 'd MMMM yyyy', { locale: arSA })}
+                      </div>
                     </div>
                   </div>
                 )}
-
                 {project.completionPercentage != null && (
-                  <div className="pt-4 mt-2 border-t border-border">
-                    <div className="flex justify-between text-sm mb-2 font-medium">
-                      <span className="text-muted-foreground">نسبة الإنجاز</span>
-                      <span className="text-primary">{project.completionPercentage}%</span>
+                  <div className="pt-3 mt-1 border-t border-[hsl(220_18%_91%)]">
+                    <div className="flex justify-between text-xs font-semibold mb-2">
+                      <span className="text-[hsl(220_10%_55%)]">نسبة الإنجاز</span>
+                      <span className="text-[hsl(37_66%_45%)]">{project.completionPercentage}%</span>
                     </div>
-                    <div className="w-full bg-muted rounded-full h-2.5 overflow-hidden">
-                      <div className="bg-accent h-full rounded-full" style={{ width: `${project.completionPercentage}%` }}></div>
+                    <div className="w-full bg-[hsl(220_18%_93%)] rounded-full h-2 overflow-hidden">
+                      <div
+                        className="bg-[hsl(37_66%_47%)] h-full rounded-full"
+                        style={{ width: `${project.completionPercentage}%` }}
+                      />
                     </div>
                   </div>
                 )}
               </div>
             </div>
-            
-            {/* Share or Action Card */}
-            <div className="bg-primary text-primary-foreground rounded-xl shadow-sm p-6 text-center">
-              <ShieldCheck className="w-12 h-12 mx-auto mb-4 text-accent" />
-              <h3 className="font-bold text-lg mb-2">ساهم في هذا المشروع</h3>
-              <p className="text-sm text-primary-foreground/80 mb-6">ندعو كافة الجهات لتعزيز شراكاتها ودعم مبادراتنا.</p>
-              <Button variant="secondary" className="w-full font-bold">تواصل معنا للشراكة</Button>
+
+            {/* Partnership CTA */}
+            <div className="bg-[hsl(228_57%_18%)] rounded-xl p-6 text-center gov-pattern">
+              <ShieldCheck className="w-10 h-10 mx-auto mb-3 text-[hsl(37_66%_60%)]" />
+              <h3 className="font-black text-white text-base mb-2">ساهم في هذا المشروع</h3>
+              <p className="text-xs text-white/60 mb-5 leading-relaxed">ندعو كافة الجهات لتعزيز شراكاتها ودعم مبادراتنا.</p>
+              <a
+                href="mailto:info@ertikaz.org.sa"
+                className="block w-full bg-[hsl(37_66%_47%)] hover:bg-[hsl(37_66%_40%)] text-white py-2.5 rounded-lg font-bold text-sm transition-colors"
+              >
+                تواصل معنا للشراكة
+              </a>
             </div>
           </div>
         </div>
