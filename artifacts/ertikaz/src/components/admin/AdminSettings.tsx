@@ -1,4 +1,6 @@
 import { useState, useEffect } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { SETTINGS_QUERY_KEY } from "@/hooks/useSiteSettings";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -27,14 +29,16 @@ async function saveSettings(updates: SettingsMap): Promise<void> {
   });
 }
 
-function SettingField({ label, keyName, settings, onChange, type = "text", multiline = false }: {
+function SettingField({ label, keyName, settings, onChange, type = "text", multiline = false, placeholder }: {
   label: string;
   keyName: string;
   settings: SettingsMap;
   onChange: (key: string, val: string) => void;
   type?: string;
   multiline?: boolean;
+  placeholder?: string;
 }) {
+  const isLtr = keyName.startsWith("color_") || keyName.includes("url") || keyName.includes("id") || keyName.includes("phone") || keyName.includes("number");
   return (
     <div className="space-y-1">
       <Label className="text-sm font-medium">{label}</Label>
@@ -45,13 +49,15 @@ function SettingField({ label, keyName, settings, onChange, type = "text", multi
           className="font-mono text-xs"
           rows={4}
           dir="ltr"
+          placeholder={placeholder}
         />
       ) : (
         <Input
           type={type}
           value={settings[keyName] || ""}
           onChange={e => onChange(keyName, e.target.value)}
-          dir={keyName.startsWith("color_") || keyName.includes("url") || keyName.includes("id") ? "ltr" : "rtl"}
+          dir={isLtr ? "ltr" : "rtl"}
+          placeholder={placeholder}
         />
       )}
     </div>
@@ -60,6 +66,7 @@ function SettingField({ label, keyName, settings, onChange, type = "text", multi
 
 export default function AdminSettings() {
   const { toast } = useToast();
+  const queryClient = useQueryClient();
   const [settings, setSettings] = useState<SettingsMap>({});
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -80,6 +87,7 @@ export default function AdminSettings() {
     try {
       await saveSettings(dirty);
       setDirty({});
+      await queryClient.invalidateQueries({ queryKey: SETTINGS_QUERY_KEY });
       toast({ title: "تم الحفظ بنجاح ✓" });
     } catch {
       toast({ title: "فشل الحفظ", variant: "destructive" });
@@ -188,6 +196,7 @@ export default function AdminSettings() {
               <SettingField label="رقم الهاتف" keyName="contact_phone" settings={settings} onChange={update} />
               <SettingField label="البريد الإلكتروني" keyName="contact_email" settings={settings} onChange={update} />
               <SettingField label="العنوان" keyName="contact_address" settings={settings} onChange={update} />
+              <SettingField label="ساعات العمل" keyName="working_hours" settings={settings} onChange={update} placeholder="الأحد – الخميس: ٨ص – ٥م" />
               <div className="pt-4 border-t">
                 <h3 className="font-semibold mb-3">وسائل التواصل الاجتماعي</h3>
                 <div className="space-y-3">

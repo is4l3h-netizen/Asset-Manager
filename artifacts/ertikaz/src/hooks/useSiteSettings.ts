@@ -1,34 +1,25 @@
-import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 
 export type SiteSettings = Record<string, string>;
 
+export const SETTINGS_QUERY_KEY = ["/api/settings"];
+
 const API_BASE = import.meta.env.BASE_URL + "api";
 
-let cachedSettings: SiteSettings | null = null;
-let fetchPromise: Promise<SiteSettings> | null = null;
-
 async function fetchSettings(): Promise<SiteSettings> {
-  if (cachedSettings) return cachedSettings;
-  if (fetchPromise) return fetchPromise;
-  fetchPromise = fetch(`${API_BASE}/settings`)
-    .then(r => r.json())
-    .then(d => {
-      cachedSettings = d.settings as SiteSettings;
-      return cachedSettings;
-    })
-    .catch(() => ({} as SiteSettings));
-  return fetchPromise;
+  const r = await fetch(`${API_BASE}/settings`);
+  if (!r.ok) return {};
+  const d = await r.json();
+  return d.settings as SiteSettings;
 }
 
 export function useSiteSettings() {
-  const [settings, setSettings] = useState<SiteSettings>(cachedSettings || {});
-  const [loaded, setLoaded] = useState(!!cachedSettings);
+  const { data, isLoading } = useQuery<SiteSettings>({
+    queryKey: SETTINGS_QUERY_KEY,
+    queryFn: fetchSettings,
+    staleTime: 30_000,
+    refetchOnWindowFocus: true,
+  });
 
-  useEffect(() => {
-    if (!cachedSettings) {
-      fetchSettings().then(s => { setSettings(s); setLoaded(true); });
-    }
-  }, []);
-
-  return { settings, loaded };
+  return { settings: data ?? {}, loaded: !isLoading };
 }
