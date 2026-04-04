@@ -286,10 +286,23 @@ export default function Home() {
                       </div>
                     )}
 
-                    {/* CTA link */}
-                    <div className="flex items-center gap-1 text-[hsl(228_57%_22%)] font-bold text-sm group-hover:text-[hsl(37_66%_45%)] transition-colors mt-auto">
-                      اقرأ المزيد
-                      <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+                    {/* Bottom: read more + donate */}
+                    <div className="flex items-center justify-between mt-auto">
+                      <div className="flex items-center gap-1 text-[hsl(228_57%_22%)] font-bold text-sm group-hover:text-[hsl(37_66%_45%)] transition-colors">
+                        اقرأ المزيد
+                        <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+                      </div>
+                      {(project as any).donationUrl && (
+                        <a
+                          href={(project as any).donationUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={e => e.stopPropagation()}
+                          className="inline-flex items-center gap-1 bg-[hsl(37_66%_47%)] hover:bg-[hsl(37_55%_38%)] text-white text-[11px] font-bold px-3 py-1.5 rounded-lg transition-colors shadow-sm shrink-0"
+                        >
+                          💛 تبرع — ميسور
+                        </a>
+                      )}
                     </div>
                   </Link>
                 ))}

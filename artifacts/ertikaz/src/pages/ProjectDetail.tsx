@@ -210,20 +210,29 @@ export default function ProjectDetail() {
               </div>
             </div>
 
-            {/* Donation CTA */}
-            {(project as any).donationEnabled && (project as any).donationUrl && (
-              <div className="bg-[hsl(37_66%_47%)] rounded-xl p-6 text-center">
-                <div className="text-4xl mb-3">🤝</div>
-                <h3 className="font-black text-white text-base mb-2">ادعم هذا المشروع</h3>
-                <p className="text-xs text-white/80 mb-5 leading-relaxed">تبرعك يُحدث فرقاً حقيقياً في حياة المستفيدين.</p>
-                <a
-                  href={(project as any).donationUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block w-full bg-white text-[hsl(37_66%_40%)] hover:bg-white/90 py-3 rounded-lg font-black text-sm transition-colors shadow-md"
-                >
-                  تبرع الآن
-                </a>
+            {/* Donation CTA — ميسور */}
+            {(project as any).donationUrl && (
+              <div className="rounded-xl overflow-hidden border border-[hsl(37_66%_47%/0.3)]">
+                <div className="bg-gradient-to-b from-[hsl(37_66%_47%)] to-[hsl(37_55%_38%)] p-6 text-center">
+                  <div className="w-14 h-14 rounded-full bg-white/15 flex items-center justify-center mx-auto mb-3">
+                    <span className="text-2xl">💛</span>
+                  </div>
+                  <h3 className="font-black text-white text-base mb-1">ادعم هذا المشروع</h3>
+                  <p className="text-xs text-white/80 mb-5 leading-relaxed">تبرعك يُحدث فرقاً حقيقياً في حياة المستفيدين. ادعمنا عبر منصة ميسور.</p>
+                  <a
+                    href={(project as any).donationUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-2 w-full bg-white text-[hsl(37_55%_35%)] hover:bg-white/90 py-3 rounded-xl font-black text-sm transition-colors shadow-lg"
+                  >
+                    <span>تبرع الآن</span>
+                    <span className="bg-[hsl(37_66%_47%/0.15)] text-[hsl(37_55%_30%)] text-[10px] font-bold px-2 py-0.5 rounded-full">ميسور</span>
+                  </a>
+                </div>
+                <div className="bg-[hsl(37_50%_97%)] px-4 py-2.5 flex items-center justify-center gap-2">
+                  <span className="text-[10px] text-[hsl(37_40%_45%)]">💳 دفع آمن عبر منصة</span>
+                  <span className="text-[10px] font-black text-[hsl(37_55%_35%)]">ميسور</span>
+                </div>
               </div>
             )}
 
@@ -232,12 +241,12 @@ export default function ProjectDetail() {
               <ShieldCheck className="w-10 h-10 mx-auto mb-3 text-[hsl(37_66%_60%)]" />
               <h3 className="font-black text-white text-base mb-2">ساهم في هذا المشروع</h3>
               <p className="text-xs text-white/60 mb-5 leading-relaxed">ندعو كافة الجهات لتعزيز شراكاتها ودعم مبادراتنا.</p>
-              <a
-                href="mailto:info@ertikaz.org.sa"
+              <Link
+                href="/contact"
                 className="block w-full bg-[hsl(37_66%_47%)] hover:bg-[hsl(37_66%_40%)] text-white py-2.5 rounded-lg font-bold text-sm transition-colors"
               >
-                تواصل معنا للشراكة
-              </a>
+                تواصل معنا
+              </Link>
             </div>
           </div>
         </div>
