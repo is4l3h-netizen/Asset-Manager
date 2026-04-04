@@ -23,32 +23,18 @@ router.get("/projects", async (req, res): Promise<void> => {
   const { status, category, page = 1, limit = 12 } = params.data;
   const offset = (page - 1) * limit;
 
-  let query = db.select().from(projectsTable);
   const conditions: ReturnType<typeof eq>[] = [];
+  if (status) conditions.push(eq(projectsTable.status, status));
+  if (category) conditions.push(eq(projectsTable.category, category));
 
-  if (status) {
-    conditions.push(eq(projectsTable.status, status));
-  }
-  if (category) {
-    conditions.push(eq(projectsTable.category, category));
-  }
-
-  const filtered = conditions.length > 0
-    ? db.select().from(projectsTable).where(sql`${conditions.reduce((acc, c) => sql`${acc} AND ${c}`, sql`1=1`)}`)
-    : db.select().from(projectsTable);
+  const whereClause = conditions.length > 0
+    ? sql`${conditions.reduce((acc, c) => sql`${acc} AND ${c}`, sql`1=1`)}`
+    : undefined;
 
   const [totalResult, items] = await Promise.all([
-    db.select({ count: count() }).from(projectsTable).where(
-      conditions.length > 0
-        ? sql`${conditions.reduce((acc, c) => sql`${acc} AND ${c}`, sql`1=1`)}`
-        : undefined
-    ),
+    db.select({ count: count() }).from(projectsTable).where(whereClause),
     db.select().from(projectsTable)
-      .where(
-        conditions.length > 0
-          ? sql`${conditions.reduce((acc, c) => sql`${acc} AND ${c}`, sql`1=1`)}`
-          : undefined
-      )
+      .where(whereClause)
       .orderBy(desc(projectsTable.createdAt))
       .limit(limit)
       .offset(offset),
