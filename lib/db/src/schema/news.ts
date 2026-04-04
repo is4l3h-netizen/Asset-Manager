@@ -12,6 +12,8 @@ export const newsTable = pgTable("news", {
   galleryImages: text("gallery_images"),
   publishedAt: text("published_at").notNull(),
   featured: boolean("featured").notNull().default(false),
+  metaTitle: text("meta_title"),
+  metaDescription: text("meta_description"),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow().$onUpdate(() => new Date()),
 });

@@ -7,6 +7,7 @@ const navLinks = [
   { href: "/projects", label: "المشاريع والمبادرات" },
   { href: "/news", label: "المركز الإعلامي" },
   { href: "/governance", label: "الحوكمة والشفافية" },
+  { href: "/contact", label: "تواصل معنا" },
 ];
 
 export function Navbar() {

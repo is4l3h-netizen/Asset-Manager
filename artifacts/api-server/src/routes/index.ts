@@ -4,6 +4,12 @@ import projectsRouter from "./projects";
 import newsRouter from "./news";
 import governanceRouter from "./governance";
 import statsRouter from "./stats";
+import settingsRouter from "./settings";
+import contactRouter from "./contact";
+import usersRouter from "./users";
+import governanceSectionsRouter from "./governanceSections";
+import sitemapRouter from "./sitemap";
+import storageRouter from "./storage";
 
 const router: IRouter = Router();
 
@@ -12,5 +18,11 @@ router.use(projectsRouter);
 router.use(newsRouter);
 router.use(governanceRouter);
 router.use(statsRouter);
+router.use(settingsRouter);
+router.use(contactRouter);
+router.use(usersRouter);
+router.use(governanceSectionsRouter);
+router.use(sitemapRouter);
+router.use(storageRouter);
 
 export default router;

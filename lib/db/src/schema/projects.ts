@@ -1,4 +1,4 @@
-import { pgTable, text, serial, integer, timestamp } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, integer, timestamp, boolean } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod/v4";
 
@@ -6,6 +6,7 @@ export const projectsTable = pgTable("projects", {
   id: serial("id").primaryKey(),
   title: text("title").notNull(),
   description: text("description").notNull(),
+  content: text("content"),
   status: text("status").notNull().default("active"),
   category: text("category").notNull(),
   targetAudience: text("target_audience").notNull(),
@@ -17,6 +18,10 @@ export const projectsTable = pgTable("projects", {
   galleryImages: text("gallery_images"),
   startDate: text("start_date"),
   endDate: text("end_date"),
+  donationEnabled: boolean("donation_enabled").notNull().default(false),
+  donationUrl: text("donation_url"),
+  metaTitle: text("meta_title"),
+  metaDescription: text("meta_description"),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow().$onUpdate(() => new Date()),
 });

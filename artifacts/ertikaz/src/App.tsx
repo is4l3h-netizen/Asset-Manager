@@ -9,8 +9,10 @@ import ProjectDetail from "@/pages/ProjectDetail";
 import News from "@/pages/News";
 import NewsDetail from "@/pages/NewsDetail";
 import Governance from "@/pages/Governance";
+import Contact from "@/pages/Contact";
 import Admin from "@/pages/Admin";
 import NotFound from "@/pages/not-found";
+import CmsInjector from "@/components/CmsInjector";
 
 const queryClient = new QueryClient();
 
@@ -23,6 +25,7 @@ function Router() {
       <Route path="/news" component={News} />
       <Route path="/news/:id" component={NewsDetail} />
       <Route path="/governance" component={Governance} />
+      <Route path="/contact" component={Contact} />
       <Route path="/admin" component={Admin} />
       <Route component={NotFound} />
     </Switch>
@@ -38,6 +41,7 @@ function App() {
             <Router />
           </Layout>
         </WouterRouter>
+        <CmsInjector />
         <Toaster />
       </TooltipProvider>
     </QueryClientProvider>

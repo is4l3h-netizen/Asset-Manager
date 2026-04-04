@@ -210,6 +210,23 @@ export default function ProjectDetail() {
               </div>
             </div>
 
+            {/* Donation CTA */}
+            {(project as any).donationEnabled && (project as any).donationUrl && (
+              <div className="bg-[hsl(37_66%_47%)] rounded-xl p-6 text-center">
+                <div className="text-4xl mb-3">🤝</div>
+                <h3 className="font-black text-white text-base mb-2">ادعم هذا المشروع</h3>
+                <p className="text-xs text-white/80 mb-5 leading-relaxed">تبرعك يُحدث فرقاً حقيقياً في حياة المستفيدين.</p>
+                <a
+                  href={(project as any).donationUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block w-full bg-white text-[hsl(37_66%_40%)] hover:bg-white/90 py-3 rounded-lg font-black text-sm transition-colors shadow-md"
+                >
+                  تبرع الآن
+                </a>
+              </div>
+            )}
+
             {/* Partnership CTA */}
             <div className="bg-[hsl(228_57%_18%)] rounded-xl p-6 text-center gov-pattern">
               <ShieldCheck className="w-10 h-10 mx-auto mb-3 text-[hsl(37_66%_60%)]" />

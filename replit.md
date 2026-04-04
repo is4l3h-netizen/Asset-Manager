@@ -2,7 +2,7 @@
 
 ## Overview
 
-pnpm workspace monorepo using TypeScript. Contains the Ertikaz Risk & Crisis Association digital platform — a comprehensive Arabic-language institutional website for a Saudi nonprofit organization.
+pnpm workspace monorepo using TypeScript. Contains the Ertikaz Risk & Crisis Association digital platform — a comprehensive Arabic-language institutional CMS for a Saudi nonprofit organization.
 
 ## Stack
 
@@ -12,47 +12,78 @@ pnpm workspace monorepo using TypeScript. Contains the Ertikaz Risk & Crisis Ass
 - **TypeScript version**: 5.9
 - **API framework**: Express 5
 - **Database**: PostgreSQL + Drizzle ORM
-- **Validation**: Zod (`zod/v4`), `drizzle-zod`
+- **Validation**: Zod, `drizzle-zod`
 - **API codegen**: Orval (from OpenAPI spec)
-- **Build**: esbuild (CJS bundle)
-- **Frontend**: React + Vite (Arabic RTL, Tajawal font)
+- **Build**: esbuild (ESM bundle)
+- **Frontend**: React + Vite (Arabic RTL, Tajawal + IBM Plex Sans Arabic fonts)
+- **Rich Text**: Tiptap editor with image upload
+- **Object Storage**: Google Cloud Storage (presigned URL upload flow)
+- **Auth**: bcryptjs password hashing
 
 ## Ertikaz Platform
 
-The main artifact is a full-stack institutional web platform for "ارتكاز للمخاطر والأزمات":
+Full-stack CMS institutional web platform for "ارتكاز للمخاطر والأزمات":
 
 ### Frontend Pages
 - `/` — Home page with hero, impact stats, featured news, projects grid
 - `/projects` — Projects grid with status filter (active/completed/upcoming)
-- `/projects/:id` — Project detail with goals, impact metrics, progress
+- `/projects/:id` — Project detail with goals, impact metrics, progress, donation button
 - `/news` — Media center with category/year/search filters
 - `/news/:id` — News article detail with related articles
 - `/governance` — Governance & transparency documents (NCNP compliance)
-- `/admin` — Admin dashboard (credentials: admin/ertikaz2024)
+- `/contact` — Contact form with subject, phone, email; sends to DB inbox
+- `/admin` — Full CMS admin panel (credentials: admin/ertikaz2024)
 
-### Admin Dashboard Features
-- Impact statistics overview
-- Projects CRUD management
-- News articles CRUD management
-- Governance documents CRUD management
+### Admin Panel (7 sections)
+- **Dashboard** — Stats, project status, activity feed
+- **Projects** — CRUD with Tiptap rich editor, image upload, donation URL (Maysir), SEO
+- **News** — CRUD with rich editor, image upload, featured toggle, SEO
+- **Governance** — Year/Section/File hierarchy with file upload to object storage
+- **Contact Inbox** — Read/reply/delete messages from contact form
+- **Users** — CRUD users with roles (admin/editor/viewer), bcrypt passwords
+- **Settings** — 7 groups: General, Appearance/Colors (HSL), Contact/Social, WhatsApp, SEO, Analytics, Advanced
+
+### CMS Features (Settings-driven)
+- Dynamic CSS variables (primary/accent colors) from site_settings
+- Custom CSS injection per-site
+- Google Analytics GA4 dynamic injection
+- Google Tag Manager (GTM) dynamic injection
+- Google Site Verification meta tag
+- Custom header/footer script injection
+- WhatsApp floating button (configurable number + default message)
+- IBM Plex Sans Arabic + Tajawal fonts
+- Sitemap.xml and robots.txt endpoints
+- Per-project donation button (external link)
 
 ### Design
 - Full Arabic RTL layout
-- Dark navy blue (#0D2137), gray, orange/red (#E05A2B) palette
-- Tajawal Arabic font (Google Fonts)
+- Navy primary `HSL(228 57% 22%)`, Gold accent `HSL(37 66% 47%)`
+- Real Ertikaz logo (logo-nobg.png)
+- Saudi government-grade design (ncnp.gov.sa inspired)
 - Responsive for mobile and desktop
+
+## Database Tables
+- `projects` — Projects with donation fields, content, SEO
+- `news` — News articles with SEO
+- `governance_documents` — Legacy governance docs
+- `governance_sections` — Year-based section hierarchy
+- `governance_files` — Files per section
+- `site_settings` — All CMS configuration key-value pairs
+- `cms_users` — CMS users with bcrypt hashed passwords and roles
+- `contact_messages` — Contact form inbox
 
 ## Key Commands
 
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from OpenAPI spec
+- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks from OpenAPI spec
 - `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- `pnpm --filter @workspace/api-server run dev` — run API server locally
 
-## Database Tables
-- `projects` — Organization projects and initiatives
-- `news` — News articles and press releases
-- `governance_documents` — Governance and transparency documents
+## Admin Credentials
+- Username: `admin` / Password: `ertikaz2024`
+- API Token: `ertikaz-admin-2024` (Bearer or X-Admin-Token header)
 
-See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details.
+## Object Storage
+- Provider: Google Cloud Storage
+- Upload flow: POST /api/storage/uploads/request-url → PUT presigned URL → serve via GET /api/storage/public-objects/{path}
+- Env vars: DEFAULT_OBJECT_STORAGE_BUCKET_ID, PUBLIC_OBJECT_SEARCH_PATHS, PRIVATE_OBJECT_DIR
