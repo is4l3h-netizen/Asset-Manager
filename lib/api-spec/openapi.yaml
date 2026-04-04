@@ -3,20 +3,28 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Ertikaz Risk & Crisis Association API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: projects
+    description: Projects and initiatives
+  - name: news
+    description: News articles and media center
+  - name: governance
+    description: Governance and transparency documents
+  - name: stats
+    description: Statistics and dashboard data
+
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +32,388 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  # ─── Projects ───────────────────────────────────────────────────────────────
+  /projects:
+    get:
+      operationId: listProjects
+      tags: [projects]
+      summary: List projects
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [active, completed, upcoming]
+        - name: category
+          in: query
+          schema:
+            type: string
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 12
+      responses:
+        "200":
+          description: List of projects
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProjectsPage"
+    post:
+      operationId: createProject
+      tags: [projects]
+      summary: Create a project
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateProjectBody"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Project"
+        "400":
+          description: Bad request
+
+  /projects/{id}:
+    get:
+      operationId: getProject
+      tags: [projects]
+      summary: Get project by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Project detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Project"
+        "404":
+          description: Not found
+    patch:
+      operationId: updateProject
+      tags: [projects]
+      summary: Update a project
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateProjectBody"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Project"
+        "404":
+          description: Not found
+    delete:
+      operationId: deleteProject
+      tags: [projects]
+      summary: Delete a project
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Not found
+
+  # ─── News ───────────────────────────────────────────────────────────────────
+  /news:
+    get:
+      operationId: listNews
+      tags: [news]
+      summary: List news articles
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: string
+        - name: year
+          in: query
+          schema:
+            type: integer
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 10
+      responses:
+        "200":
+          description: List of news articles
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NewsPage"
+    post:
+      operationId: createNews
+      tags: [news]
+      summary: Create a news article
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateNewsBody"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NewsArticle"
+        "400":
+          description: Bad request
+
+  /news/{id}:
+    get:
+      operationId: getNewsArticle
+      tags: [news]
+      summary: Get news article by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: News article detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NewsArticle"
+        "404":
+          description: Not found
+    patch:
+      operationId: updateNews
+      tags: [news]
+      summary: Update a news article
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateNewsBody"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NewsArticle"
+        "404":
+          description: Not found
+    delete:
+      operationId: deleteNews
+      tags: [news]
+      summary: Delete a news article
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Not found
+
+  # ─── Governance ─────────────────────────────────────────────────────────────
+  /governance:
+    get:
+      operationId: listGovernanceDocuments
+      tags: [governance]
+      summary: List governance documents
+      parameters:
+        - name: type
+          in: query
+          schema:
+            type: string
+            enum: [policy, financial, annual_report, disclosure, bylaw]
+        - name: year
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of governance documents
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/GovernanceDocument"
+    post:
+      operationId: createGovernanceDocument
+      tags: [governance]
+      summary: Create a governance document
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateGovernanceDocumentBody"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GovernanceDocument"
+        "400":
+          description: Bad request
+
+  /governance/{id}:
+    patch:
+      operationId: updateGovernanceDocument
+      tags: [governance]
+      summary: Update a governance document
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateGovernanceDocumentBody"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GovernanceDocument"
+        "404":
+          description: Not found
+    delete:
+      operationId: deleteGovernanceDocument
+      tags: [governance]
+      summary: Delete a governance document
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Not found
+
+  # ─── Stats (wow endpoints) ───────────────────────────────────────────────────
+  /stats/impact:
+    get:
+      operationId: getImpactStats
+      tags: [stats]
+      summary: Get overall impact statistics
+      responses:
+        "200":
+          description: Impact stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ImpactStats"
+
+  /stats/projects-by-status:
+    get:
+      operationId: getProjectsByStatus
+      tags: [stats]
+      summary: Get project counts grouped by status
+      responses:
+        "200":
+          description: Projects by status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProjectsByStatus"
+
+  /stats/recent-activity:
+    get:
+      operationId: getRecentActivity
+      tags: [stats]
+      summary: Get recent activity feed
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 5
+      responses:
+        "200":
+          description: Recent activity items
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ActivityItem"
+
+  /news/categories:
+    get:
+      operationId: getNewsCategories
+      tags: [news]
+      summary: Get distinct news categories
+      responses:
+        "200":
+          description: List of categories
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +424,364 @@ components:
       required:
         - status
 
+    # ─── Project schemas ────────────────────────────────────────────────────
+    Project:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+        status:
+          type: string
+          enum: [active, completed, upcoming]
+        category:
+          type: string
+        targetAudience:
+          type: string
+        goals:
+          type: string
+        beneficiariesCount:
+          type: ["integer", "null"]
+        trainingSessionsCount:
+          type: ["integer", "null"]
+        completionPercentage:
+          type: ["integer", "null"]
+        imageUrl:
+          type: ["string", "null"]
+        galleryImages:
+          type: ["string", "null"]
+        startDate:
+          type: ["string", "null"]
+        endDate:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+      required:
+        - id
+        - title
+        - description
+        - status
+        - category
+        - targetAudience
+        - goals
+        - createdAt
+        - updatedAt
+
+    CreateProjectBody:
+      type: object
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        status:
+          type: string
+          enum: [active, completed, upcoming]
+        category:
+          type: string
+        targetAudience:
+          type: string
+        goals:
+          type: string
+        beneficiariesCount:
+          type: ["integer", "null"]
+        trainingSessionsCount:
+          type: ["integer", "null"]
+        completionPercentage:
+          type: ["integer", "null"]
+        imageUrl:
+          type: ["string", "null"]
+        galleryImages:
+          type: ["string", "null"]
+        startDate:
+          type: ["string", "null"]
+        endDate:
+          type: ["string", "null"]
+      required:
+        - title
+        - description
+        - status
+        - category
+        - targetAudience
+        - goals
+
+    UpdateProjectBody:
+      type: object
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        status:
+          type: string
+          enum: [active, completed, upcoming]
+        category:
+          type: string
+        targetAudience:
+          type: string
+        goals:
+          type: string
+        beneficiariesCount:
+          type: ["integer", "null"]
+        trainingSessionsCount:
+          type: ["integer", "null"]
+        completionPercentage:
+          type: ["integer", "null"]
+        imageUrl:
+          type: ["string", "null"]
+        galleryImages:
+          type: ["string", "null"]
+        startDate:
+          type: ["string", "null"]
+        endDate:
+          type: ["string", "null"]
+
+    ProjectsPage:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/Project"
+        total:
+          type: integer
+        page:
+          type: integer
+        limit:
+          type: integer
+      required:
+        - items
+        - total
+        - page
+        - limit
+
+    # ─── News schemas ────────────────────────────────────────────────────────
+    NewsArticle:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        content:
+          type: string
+        summary:
+          type: string
+        category:
+          type: string
+        imageUrl:
+          type: ["string", "null"]
+        galleryImages:
+          type: ["string", "null"]
+        publishedAt:
+          type: string
+        featured:
+          type: boolean
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+      required:
+        - id
+        - title
+        - content
+        - summary
+        - category
+        - publishedAt
+        - featured
+        - createdAt
+        - updatedAt
+
+    CreateNewsBody:
+      type: object
+      properties:
+        title:
+          type: string
+        content:
+          type: string
+        summary:
+          type: string
+        category:
+          type: string
+        imageUrl:
+          type: ["string", "null"]
+        galleryImages:
+          type: ["string", "null"]
+        publishedAt:
+          type: string
+        featured:
+          type: boolean
+      required:
+        - title
+        - content
+        - summary
+        - category
+        - publishedAt
+
+    UpdateNewsBody:
+      type: object
+      properties:
+        title:
+          type: string
+        content:
+          type: string
+        summary:
+          type: string
+        category:
+          type: string
+        imageUrl:
+          type: ["string", "null"]
+        galleryImages:
+          type: ["string", "null"]
+        publishedAt:
+          type: string
+        featured:
+          type: boolean
+
+    NewsPage:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/NewsArticle"
+        total:
+          type: integer
+        page:
+          type: integer
+        limit:
+          type: integer
+      required:
+        - items
+        - total
+        - page
+        - limit
+
+    # ─── Governance schemas ─────────────────────────────────────────────────
+    GovernanceDocument:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        type:
+          type: string
+          enum: [policy, financial, annual_report, disclosure, bylaw]
+        description:
+          type: ["string", "null"]
+        fileUrl:
+          type: string
+        year:
+          type: integer
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+      required:
+        - id
+        - title
+        - type
+        - fileUrl
+        - year
+        - createdAt
+        - updatedAt
+
+    CreateGovernanceDocumentBody:
+      type: object
+      properties:
+        title:
+          type: string
+        type:
+          type: string
+          enum: [policy, financial, annual_report, disclosure, bylaw]
+        description:
+          type: ["string", "null"]
+        fileUrl:
+          type: string
+        year:
+          type: integer
+      required:
+        - title
+        - type
+        - fileUrl
+        - year
+
+    UpdateGovernanceDocumentBody:
+      type: object
+      properties:
+        title:
+          type: string
+        type:
+          type: string
+          enum: [policy, financial, annual_report, disclosure, bylaw]
+        description:
+          type: ["string", "null"]
+        fileUrl:
+          type: string
+        year:
+          type: integer
+
+    # ─── Stats schemas ──────────────────────────────────────────────────────
+    ImpactStats:
+      type: object
+      properties:
+        totalBeneficiaries:
+          type: integer
+        totalProjects:
+          type: integer
+        totalTrainingSessions:
+          type: integer
+        activeProjects:
+          type: integer
+        completedProjects:
+          type: integer
+        totalNewsArticles:
+          type: integer
+      required:
+        - totalBeneficiaries
+        - totalProjects
+        - totalTrainingSessions
+        - activeProjects
+        - completedProjects
+        - totalNewsArticles
+
+    ProjectsByStatus:
+      type: object
+      properties:
+        active:
+          type: integer
+        completed:
+          type: integer
+        upcoming:
+          type: integer
+      required:
+        - active
+        - completed
+        - upcoming
+
+    ActivityItem:
+      type: object
+      properties:
+        id:
+          type: string
+        type:
+          type: string
+          enum: [project, news, governance]
+        title:
+          type: string
+        description:
+          type: string
+        createdAt:
+          type: string
+      required:
+        - id
+        - type
+        - title
+        - description
+        - createdAt
