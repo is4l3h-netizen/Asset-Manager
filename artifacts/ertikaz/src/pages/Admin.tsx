@@ -501,7 +501,7 @@ function GovernanceAdmin() {
   const deleteMutation = useDeleteGovernanceDocument({
     mutation: {
       onSuccess: () => {
-        queryClient.invalidateQueries({ queryKey: ["/api/governance-documents"] });
+        queryClient.invalidateQueries({ queryKey: ["/api/governance"] });
         toast({ title: "تم الحذف بنجاح", description: "تم حذف المستند من النظام" });
       }
     }
@@ -510,7 +510,7 @@ function GovernanceAdmin() {
   const createMutation = useCreateGovernanceDocument({
     mutation: {
       onSuccess: () => {
-        queryClient.invalidateQueries({ queryKey: ["/api/governance-documents"] });
+        queryClient.invalidateQueries({ queryKey: ["/api/governance"] });
         toast({ title: "تمت الإضافة بنجاح", description: "تم إضافة المستند للنظام" });
         setIsOpen(false);
       }
@@ -520,7 +520,7 @@ function GovernanceAdmin() {
   const updateMutation = useUpdateGovernanceDocument({
     mutation: {
       onSuccess: () => {
-        queryClient.invalidateQueries({ queryKey: ["/api/governance-documents"] });
+        queryClient.invalidateQueries({ queryKey: ["/api/governance"] });
         toast({ title: "تم التحديث بنجاح", description: "تم التحديث" });
       }
     }
