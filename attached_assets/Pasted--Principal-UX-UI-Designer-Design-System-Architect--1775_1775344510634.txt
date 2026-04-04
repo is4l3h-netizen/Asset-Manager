@@ -1,0 +1,300 @@
+تصرف كأنك Principal UX/UI Designer + Design System Architect متخصص في الأنظمة المؤسسية في السوق السعودي والخليجي، ولديك خبرة عميقة في تصميم منصات CMS ولوحات التحكم المعقدة، مع فهم ممتاز للسلوك البصري والتشغيلي للمستخدم العربي داخل المؤسسات.
+
+أقوم ببناء نظام CMS على Replit، وأريد منك أن تنتج لي تصورًا احترافيًا كاملًا لواجهة الموقع العامة + لوحة التحكم الداخلية + نظام التصميم Design System، بحيث يكون الناتج عمليًا جدًا، واضحًا، قابلًا للتنفيذ مباشرة، ومناسبًا لمنتج مؤسسي سعودي حديث.
+
+المطلوب ليس أفكارًا عامة، بل Specification تفصيلي قابل للتطبيق.
+
+اعتمد هذه المعايير الإلزامية:
+- السوق المستهدف: السعودية / الخليج
+- نوع المنتج: نظام CMS مؤسسي
+- اللغة الأساسية: العربية
+- دعم كامل RTL وLTR
+- الفئة المستهدفة: مدير النظام، مدير المحتوى، المحرر، المراجع، الإدارة التنفيذية
+- بيئة التطوير: Replit
+- أسلوب الواجهة: مؤسسي، احترافي، حديث، موثوق، هادئ بصريًا، سهل الاستخدام، عالي الوضوح
+- الأولوية: الكفاءة التشغيلية + الثقة + الوضوح + القابلية للتوسع
+- تجنب الزخرفة المبالغ فيها أو الأسلوب الاستعراضي
+- اعتمد أفضل ممارسات الوصولية Accessibility
+- اجعل كل قرار تصميمي مناسبًا للمستخدم العربي المؤسسي وليس مجرد ترجمة واجهة أجنبية
+
+أريد منك إخراج النتيجة بهذا الترتيب وبأقصى درجة من الدقة:
+
+1) Design Strategy
+- عرف التوجه العام للمنتج بصريًا وتجريبيًا
+- حدد شخصية الواجهة في 6 صفات دقيقة
+- اشرح كيف يجب أن يشعر المستخدم عند استخدام النظام
+- اشرح كيف نوازن بين الفخامة البصرية والكفاءة التشغيلية
+- اذكر أخطاء شائعة يجب تجنبها في تصميم CMS عربي مؤسسي
+
+2) Information Architecture
+صمم هيكلًا واضحًا وقابلًا للتوسع للموقع العام ولوحة التحكم.
+
+أولًا: الموقع العام
+اقترح Sitemap احترافي يشمل:
+- الرئيسية
+- من نحن
+- الخدمات/الحلول
+- الصفحات التعريفية
+- المدونة/الأخبار
+- صفحة المحتوى الديناميكي
+- البحث
+- تسجيل الدخول
+- تواصل معنا
+- 404 / Error Pages
+
+ثانيًا: لوحة التحكم
+اقترح هيكلًا تفصيليًا يشمل:
+- Dashboard
+- Content
+- Pages
+- Categories / Tags
+- Media Library
+- Menus
+- Users
+- Roles / Permissions
+- Workflow / Approvals
+- Notifications
+- Reports / Analytics
+- Settings
+- Audit Logs
+
+ثم وضح:
+- أي العناصر تظهر في الـ sidebar
+- ما الذي يظهر في الـ topbar
+- ما الذي يجب أن يكون nested
+- ما الذي يجب أن يظهر حسب الصلاحيات فقط
+
+3) Layout System
+حدد نظام تخطيط احترافي متكامل يشمل:
+- grid system
+- spacing system
+- container widths
+- page templates
+- cards layout
+- table layout
+- split-view layout
+- drawer/modal usage
+- sticky page actions
+- filters zone
+- page header structure
+- responsive behavior على desktop / tablet / mobile
+- سلوك الـ sidebar في RTL وLTR
+- سلوك الـ breadcrumbs والتنقل الهرمي في العربية
+
+4) Visual Design System
+أنشئ نظام تصميم متكامل ومهني، ويجب أن يتضمن:
+- Primary color palette
+- Neutral palette
+- Semantic colors (success, warning, error, info)
+- Typography system
+- Font hierarchy
+- Border radius system
+- Shadow/elevation system
+- Iconography style
+- Illustration style
+- Divider/border rules
+- Data visualization style
+- Surface/background hierarchy
+
+مهم:
+- الألوان يجب أن تكون مناسبة لمنتج مؤسسي سعودي: موثوقة، حديثة، راقية، غير طفولية، غير صاخبة
+- اقترح Design Tokens واضحة بصياغة منظمة
+- اذكر الاستخدام الصحيح لكل درجة لونية
+- اذكر كيف تضمن contrast جيد ووصولية مرتفعة
+
+5) Arabic-First UX Rules
+أريد قواعد دقيقة جدًا للـ Arabic UX، تشمل:
+- أسلوب كتابة النصوص داخل النظام
+- tone of voice المناسب للمؤسسات
+- طريقة كتابة الأزرار
+- طريقة كتابة رسائل الخطأ
+- طريقة كتابة رسائل النجاح
+- طريقة كتابة الـ helper text
+- طريقة كتابة الـ empty states
+- أفضل أسلوب للعناصر المختلطة عربي/إنجليزي
+- تنسيق التاريخ والوقت والأرقام والعملة للمستخدم السعودي
+- محاذاة النصوص والأرقام
+- متى نستخدم العربية ومتى نبقي بعض المصطلحات الإنجليزية
+- كيفية تصميم تجربة تحرير محتوى ثنائي اللغة Arabic/English داخل CMS
+
+6) Public Website UX/UI
+صمم تجربة الموقع العام صفحة بصفحة.
+لكل صفحة اذكر:
+- الهدف من الصفحة
+- الأقسام الرئيسية
+- ترتيب المحتوى
+- أماكن الـ CTA
+- الكثافة المناسبة للمحتوى
+- عناصر بناء الثقة
+- سلوك الصفحة على الجوال
+- قواعد القراءة العربية
+- أفضل نوع layout لهذه الصفحة
+
+الصفحات المطلوبة:
+- Home
+- About
+- Services / Solutions
+- Blog / News Listing
+- Article / Content Detail
+- Contact
+- Login
+- Search Results
+- 404 / Error
+
+7) Admin Dashboard UX/UI
+صمم لوحة التحكم Screen by Screen، ويجب أن تشمل:
+- Dashboard Overview
+- Content Listing
+- Create/Edit Content
+- Media Library
+- User Management
+- Role & Permission Matrix
+- Workflow & Approvals
+- Settings
+- Reports & Analytics
+- Notifications Center
+- Audit Logs
+
+لكل شاشة اذكر بالتفصيل:
+- الهدف الرئيسي
+- أهم المهام
+- Layout وصفًا شبه wireframe
+- المكونات المناسبة
+- سلوك البحث
+- سلوك الفرز
+- سلوك الفلاتر
+- الـ bulk actions
+- pagination
+- empty states
+- loading states
+- error states
+- success feedback
+- validation behavior
+- permission-aware UI behavior
+- متى نستخدم table ومتى cards ومتى drawer ومتى modal
+
+8) CMS Core UX Recommendations
+أريد أفضل ممارسات تجربة المستخدم لخصائص الـ CMS الأساسية:
+- content editor layout
+- bilingual editing
+- autosave
+- draft / review / publish flow
+- scheduled publishing
+- expiration
+- preview
+- slug editing
+- SEO fields
+- version history
+- restore version
+- media metadata
+- approval chain
+- delete/archive behavior
+- confirmation dialogs
+- auditability
+
+9) Enterprise Component Library
+أنشئ قائمة مكونات تفصيلية للنظام، تشمل:
+- Buttons
+- Text fields
+- Textarea
+- Select / Multi-select
+- Search input
+- Filters / chips
+- Date picker
+- Rich text editor blocks
+- Table
+- Pagination
+- Tabs
+- Breadcrumbs
+- Sidebar nav
+- Cards
+- Stat widgets
+- Charts
+- Drawer
+- Modal
+- Toast
+- Alert
+- Accordion
+- Upload zone
+- Avatar
+- Badge
+- Status label
+- Stepper
+- Empty state
+- Skeleton loader
+
+لكل مكون اذكر:
+- use cases
+- variants
+- states
+- accessibility notes
+- RTL notes
+- common mistakes to avoid
+
+10) UX Patterns for Enterprise Efficiency
+حدد قواعد استخدام احترافية للآتي:
+- wide tables
+- sticky columns
+- advanced filtering
+- saved views
+- bulk actions
+- inline editing
+- exports/imports
+- search behavior
+- notifications
+- destructive actions
+- attachments
+- logs/history
+- onboarding
+- permission visibility
+- form sections الطويلة
+
+11) Visual Directions
+أنشئ 3 اتجاهات بصرية مختلفة للنظام:
+1. Executive Minimal
+2. Saudi Enterprise Premium
+3. Modern Operational SaaS
+
+لكل اتجاه اذكر:
+- الوصف البصري
+- mood
+- palette style
+- typography feel
+- ideal use case
+- نقاط القوة
+- المخاطر
+ثم اختر الأفضل لهذا المشروع واشرح السبب بوضوح.
+
+12) Final Recommendation
+في النهاية أريد منك أن تقدم:
+- التوصية النهائية الأفضل لهذا الـ CMS
+- أفضل style direction
+- أفضل layout pattern
+- أفضل navigation structure
+- أفضل approach للوحة التحكم
+- أفضل approach للموقع العام
+- أهم 10 قرارات تصميمية يجب الالتزام بها أثناء التنفيذ
+
+13) Output Style
+مهم جدًا:
+- اكتب النتيجة بشكل منظم جدًا
+- استخدم عناوين رئيسية وفرعية واضحة
+- كن محددًا جدًا وتجنب العموميات
+- اكتب كأن النتيجة ستسلم مباشرة لفريق تصميم وفريق تطوير
+- لا تكتب نصائح سطحية
+- لا تعطيني مجرد inspiration
+- أعطني قرارات تصميمية واضحة وقابلة للتطبيق
+- عندما يكون هناك أكثر من خيار، اختر الخيار الأفضل وفسر لماذا
+- فكر بعقلية منتج SaaS مؤسسي حقيقي في السوق السعودي
+
+بعد الانتهاء، اختم بقسم اسمه:
+"Implementation Blueprint for Replit"
+وفيه:
+- اقتراح بنية الصفحات
+- اقتراح بنية المكونات
+- design tokens structure
+- naming conventions
+- responsive rules
+- scalability rules
+- accessibility checklist
+- handoff notes للمطور

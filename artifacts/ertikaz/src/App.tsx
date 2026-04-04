@@ -16,18 +16,28 @@ import CmsInjector from "@/components/CmsInjector";
 
 const queryClient = new QueryClient();
 
+function PublicRoutes() {
+  return (
+    <Layout>
+      <Switch>
+        <Route path="/" component={Home} />
+        <Route path="/projects" component={Projects} />
+        <Route path="/projects/:id" component={ProjectDetail} />
+        <Route path="/news" component={News} />
+        <Route path="/news/:id" component={NewsDetail} />
+        <Route path="/governance" component={Governance} />
+        <Route path="/contact" component={Contact} />
+        <Route component={NotFound} />
+      </Switch>
+    </Layout>
+  );
+}
+
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={Home} />
-      <Route path="/projects" component={Projects} />
-      <Route path="/projects/:id" component={ProjectDetail} />
-      <Route path="/news" component={News} />
-      <Route path="/news/:id" component={NewsDetail} />
-      <Route path="/governance" component={Governance} />
-      <Route path="/contact" component={Contact} />
       <Route path="/admin" component={Admin} />
-      <Route component={NotFound} />
+      <Route component={PublicRoutes} />
     </Switch>
   );
 }
@@ -37,9 +47,7 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-          <Layout>
-            <Router />
-          </Layout>
+          <Router />
         </WouterRouter>
         <CmsInjector />
         <Toaster />
