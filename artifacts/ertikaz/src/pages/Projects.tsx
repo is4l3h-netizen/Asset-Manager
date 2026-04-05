@@ -39,9 +39,9 @@ export default function Projects() {
         <div className="absolute inset-0 gov-pattern opacity-20 pointer-events-none" />
         <div className="container mx-auto px-6 py-16 relative z-10">
           <p className="text-[hsl(37_66%_60%)] text-xs font-bold tracking-widest uppercase mb-3">برامجنا</p>
-          <h1 className="text-3xl md:text-4xl font-black text-white mb-3">المشاريع والمبادرات</h1>
+          <h1 className="text-3xl md:text-4xl font-black text-white mb-3">البرامج والمبادرات المجتمعية</h1>
           <p className="text-white/55 max-w-xl text-sm leading-relaxed">
-            نعمل على تطوير وتنفيذ مشاريع نوعية لتعزيز المرونة وبناء القدرات في مجال إدارة المخاطر والأزمات.
+            نُطلق مبادرات نوعية وبرامج مجتمعية لتعزيز ثقافة السلامة وبناء القدرات الوطنية في مجال إدارة المخاطر والأزمات.
           </p>
         </div>
       </div>
@@ -88,7 +88,7 @@ export default function Projects() {
           {/* Count */}
           {!isLoading && (
             <span className="text-xs text-[hsl(220_10%_55%)] mr-auto">
-              {items.length} مشروع
+              {items.length} مبادرة
             </span>
           )}
         </div>
@@ -196,7 +196,7 @@ export default function Projects() {
                         onClick={e => { e.preventDefault(); e.stopPropagation(); setDonationProject(project); }}
                         className="inline-flex items-center gap-1 bg-[hsl(37_66%_47%)] hover:bg-[hsl(37_55%_38%)] text-white text-[11px] font-bold px-3 py-1.5 rounded-lg transition-colors shadow-sm shrink-0"
                       >
-                        💛 تبرع الآن
+                        💛 ادعم المبادرة
                       </button>
                     )}
                   </div>

@@ -98,10 +98,10 @@ export function Navbar() {
             {/* CTA Button */}
             <div className="hidden md:block">
               <Link
-                href="/admin"
-                className="inline-flex items-center bg-[hsl(228_57%_22%)] hover:bg-[hsl(228_57%_18%)] text-white text-[13px] font-bold px-5 py-2.5 rounded-lg transition-colors shadow-sm gap-2"
+                href="/contact"
+                className="inline-flex items-center bg-[hsl(37_66%_47%)] hover:bg-[hsl(37_66%_40%)] text-white text-[13px] font-bold px-5 py-2.5 rounded-lg transition-colors shadow-sm gap-2"
               >
-                لوحة التحكم
+                انضم إلينا
               </Link>
             </div>
 
@@ -138,11 +138,11 @@ export function Navbar() {
                 );
               })}
               <Link
-                href="/admin"
+                href="/contact"
                 onClick={() => setMobileOpen(false)}
-                className="mt-3 flex items-center justify-center bg-[hsl(228_57%_22%)] text-white py-3 px-4 rounded-lg font-bold text-sm"
+                className="mt-3 flex items-center justify-center bg-[hsl(37_66%_47%)] text-white py-3 px-4 rounded-lg font-bold text-sm"
               >
-                لوحة التحكم
+                انضم إلينا
               </Link>
             </nav>
           </div>
