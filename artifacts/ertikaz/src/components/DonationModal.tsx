@@ -116,7 +116,7 @@ export default function DonationModal({ open, onClose, project }: DonationModalP
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-[hsl(228_57%_22%)]">
             <Heart className="w-5 h-5 text-[hsl(37_66%_47%)]" />
-            التبرع للمشروع
+            {project.title || "ادعم مشاريعنا"}
           </DialogTitle>
         </DialogHeader>
 

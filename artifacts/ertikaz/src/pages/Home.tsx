@@ -7,7 +7,7 @@ import { useSiteSettings } from "@/hooks/useSiteSettings";
 import {
   Shield, Users, GraduationCap, ArrowLeft, BookOpen,
   HeartHandshake, ClipboardList, Siren, Brain, Award,
-  FileSearch, CalendarDays, Clock, UserPlus, Heart, Handshake, Play,
+  FileSearch, CalendarDays, Clock, Play,
 } from "lucide-react";
 import { format } from "date-fns";
 import { arSA } from "date-fns/locale";
@@ -93,40 +93,6 @@ const STATIC_PARTNERS = [
   { id: -3, name: "وزارة الداخلية",                           nameEn: "MOI",  logoUrl: null, websiteUrl: null, active: true },
   { id: -4, name: "هيئة الهلال الأحمر السعودي",              nameEn: "SRCA", logoUrl: null, websiteUrl: null, active: true },
   { id: -5, name: "الشبكة الخليجية لإدارة الأزمات",           nameEn: "GNCM", logoUrl: null, websiteUrl: null, active: true },
-];
-
-/* ── Contribution ways ─────────────────────────────────────────────── */
-const JOIN_WAYS = [
-  {
-    CustomIcon: UserPlus,
-    title: "العضوية",
-    desc: "انضم لنخبة الخبراء والممارسين في مجال إدارة المخاطر واستفد من مزايا حصرية.",
-    cta: "سجّل عضويتك",
-    href: "/contact",
-    border: "#1B2B6B",
-    btnBg: "#1B2B6B",
-    btnText: "white",
-  },
-  {
-    CustomIcon: Heart,
-    title: "التطوع",
-    desc: "كن جزءاً من فرقنا الميدانية وساهم بمهاراتك في نشر الوعي المجتمعي.",
-    cta: "بادر بالتطوع",
-    href: "/volunteer",
-    border: "#C8973B",
-    btnBg: "#C8973B",
-    btnText: "white",
-  },
-  {
-    CustomIcon: Handshake,
-    title: "التبرع",
-    desc: "دعمك المادي يساهم في استدامة المشاريع البحثية والتوعوية للجمعية.",
-    cta: "ساهم بالتبرع",
-    href: "/contact",
-    border: "#e2e8f0",
-    btnBg: "transparent",
-    btnText: "#1B2B6B",
-  },
 ];
 
 const PROJECT_FALLBACK_IMAGES = [
@@ -292,30 +258,27 @@ export default function Home() {
             </div>
             <h2 className="text-3xl font-black text-[#1B2B6B]">{programsTitle}</h2>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-4">
-            {PROGRAM_AREAS.map((area) => {
-              const IconCmp = area.CustomIcon || area.icon;
-              return (
-                <Link
-                  key={area.label}
-                  href="/projects"
-                  className="bg-white p-5 rounded-2xl text-center shadow-[0_2px_20px_rgba(27,43,107,0.06)] hover:shadow-[0_6px_32px_rgba(27,43,107,0.14)] hover:-translate-y-1.5 transition-all duration-300 group cursor-pointer border border-transparent hover:border-[#C8973B]/20"
+          <div className="flex flex-wrap justify-center gap-4">
+            {PROGRAM_AREAS.map((area) => (
+              <Link
+                key={area.label}
+                href="/projects"
+                className="bg-white p-5 rounded-2xl text-center shadow-[0_2px_20px_rgba(27,43,107,0.06)] hover:shadow-[0_6px_32px_rgba(27,43,107,0.14)] hover:-translate-y-1.5 transition-all duration-300 group cursor-pointer border border-transparent hover:border-[#C8973B]/20 w-36 shrink-0"
+              >
+                <div
+                  className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-3 group-hover:bg-[#C8973B] transition-all duration-300"
+                  style={{ background: area.bg }}
                 >
-                  <div
-                    className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-3 group-hover:bg-[#C8973B] transition-all duration-300"
-                    style={{ background: area.bg }}
-                  >
-                    {area.CustomIcon
-                      ? <area.CustomIcon className="w-7 h-7 group-hover:text-white transition-colors duration-300" style={{ color: area.color }} />
-                      : <area.icon className="w-7 h-7 group-hover:text-white transition-colors duration-300" style={{ color: area.color }} />
-                    }
-                  </div>
-                  <span className="text-xs font-bold text-[#1B2B6B] block leading-snug group-hover:text-[#C8973B] transition-colors">
-                    {area.label}
-                  </span>
-                </Link>
-              );
-            })}
+                  {area.CustomIcon
+                    ? <area.CustomIcon className="w-7 h-7 group-hover:text-white transition-colors duration-300" style={{ color: area.color }} />
+                    : <area.icon className="w-7 h-7 group-hover:text-white transition-colors duration-300" style={{ color: area.color }} />
+                  }
+                </div>
+                <span className="text-xs font-bold text-[#1B2B6B] block leading-snug group-hover:text-[#C8973B] transition-colors">
+                  {area.label}
+                </span>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
@@ -492,51 +455,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ═══ CONTRIBUTION SECTION ═══════════════════════════════════ */}
-      <section className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-8">
-          <div className="text-center mb-16">
-            <div className="flex items-center justify-center gap-3 mb-3">
-              <div className="h-px flex-1 bg-[#C8973B]/30 max-w-20" />
-              <p className="text-[#C8973B] text-xs font-black tracking-widest uppercase">شارك في الأثر</p>
-              <div className="h-px flex-1 bg-[#C8973B]/30 max-w-20" />
-            </div>
-            <h2 className="text-4xl font-black text-[#1B2B6B] mb-4">ساهم معنا في بناء المجتمع</h2>
-            <p className="text-slate-500 max-w-2xl mx-auto leading-relaxed">
-              نُرحّب بجميع أشكال المشاركة المجتمعية في مسيرة بناء وطن أكثر أماناً وجاهزية
-            </p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {JOIN_WAYS.map(({ CustomIcon, title, desc, cta, href, border, btnBg, btnText }) => (
-              <div
-                key={title}
-                className="bg-white p-10 rounded-2xl text-center shadow-[0_2px_20px_rgba(27,43,107,0.06)] hover:-translate-y-2 transition-all duration-300 flex flex-col"
-                style={{ borderTop: `4px solid ${border}` }}
-              >
-                <div
-                  className="w-16 h-16 mx-auto mb-6 rounded-2xl flex items-center justify-center"
-                  style={{ background: border === "#e2e8f0" ? "#F2F3F6" : border + "15" }}
-                >
-                  <CustomIcon className="w-8 h-8" style={{ color: border === "#e2e8f0" ? "#94a3b8" : border }} />
-                </div>
-                <h3 className="text-2xl font-black text-[#1B2B6B] mb-4">{title}</h3>
-                <p className="text-slate-500 mb-8 leading-relaxed flex-1 text-sm">{desc}</p>
-                <Link
-                  href={href}
-                  className="w-full py-3 rounded-xl font-bold text-sm transition-all hover:opacity-90 inline-block"
-                  style={{
-                    background: btnBg === "transparent" ? "transparent" : btnBg,
-                    color: btnText,
-                    border: btnBg === "transparent" ? `2px solid #1B2B6B` : "none",
-                  }}
-                >
-                  {cta}
-                </Link>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* ═══ NEWS SECTION ════════════════════════════════════════════ */}
       <section className="py-24 bg-white border-t border-slate-100">
@@ -621,47 +539,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ═══ FINAL CTA ═══════════════════════════════════════════════ */}
-      <section className="py-24 bg-[#1B2B6B] relative overflow-hidden">
-        {/* Islamic pattern bg */}
-        <div className="absolute inset-0 opacity-[0.05] pointer-events-none"
-          style={{ backgroundImage: `url(${BASE}images/pattern-islamic.png)`, backgroundSize: "280px 280px" }} />
-        {/* Riyadh skyline silhouette */}
-        <div className="absolute bottom-0 left-0 right-0 h-48 opacity-10 pointer-events-none overflow-hidden">
-          <img src={`${BASE}images/hero-riyadh.png`} alt="" className="w-full h-full object-cover object-bottom" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#1B2B6B] to-transparent" />
-        </div>
-        {/* Gold diagonal stripe */}
-        <div className="absolute top-0 left-0 w-1/3 h-full bg-[#C8973B] opacity-[0.04] -skew-x-12 -translate-x-1/4 pointer-events-none" />
-
-        <div className="max-w-7xl mx-auto px-8 text-center relative z-10">
-          <div className="flex items-center justify-center gap-3 mb-6">
-            <div className="h-px w-20 bg-[#C8973B]/40" />
-            <IconPalm className="w-8 h-8 text-[#C8973B]" />
-            <div className="h-px w-20 bg-[#C8973B]/40" />
-          </div>
-          <h2 className="text-4xl md:text-5xl font-black text-white mb-6">
-            هل أنت مستعد لتكون<br />جزءاً من التغيير؟
-          </h2>
-          <p className="text-slate-300 text-lg max-w-2xl mx-auto mb-12 leading-relaxed">
-            انضم إلينا اليوم وساهم في بناء مجتمع أكثر أماناً ومرونة وقدرة على مواجهة التحديات المستقبلية.
-          </p>
-          <div className="flex flex-wrap justify-center gap-5">
-            <Link href="/contact"
-              className="bg-[#C8973B] text-[#1B2B6B] px-10 py-4 rounded-xl font-black text-base hover:bg-white transition-all shadow-lg">
-              انضم إلينا الآن
-            </Link>
-            <Link href="/projects"
-              className="border border-white/30 text-white px-10 py-4 rounded-xl font-bold text-base hover:bg-white/10 transition-all">
-              التحق بالبرامج
-            </Link>
-            <Link href="/contact"
-              className="bg-white text-[#1B2B6B] px-10 py-4 rounded-xl font-bold text-base hover:bg-[#C8973B] hover:text-white transition-all">
-              تواصل معنا
-            </Link>
-          </div>
-        </div>
-      </section>
 
       {donationProject && (
         <DonationModal

@@ -163,7 +163,8 @@ export default function AdminGovernance() {
 
       await fetch(uploadURL, { method: "PUT", headers: { "Content-Type": item.file.type }, body: item.file });
 
-      const fileUrl = `${API_BASE}/storage/public-objects/${objectPath}`;
+      const cleanPath = objectPath.replace(/^\/objects\//, "");
+      const fileUrl = `${API_BASE}/storage/objects/${cleanPath}`;
       const ext = item.file.name.split(".").pop()?.toLowerCase() || "pdf";
 
       const updated: UploadItem = { ...item, status: "done", progress: 100, fileUrl, fileType: ext };

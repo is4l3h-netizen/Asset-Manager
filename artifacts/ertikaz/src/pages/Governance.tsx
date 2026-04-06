@@ -8,6 +8,15 @@ import { useQuery } from "@tanstack/react-query";
 
 const API_BASE = import.meta.env.BASE_URL + "api";
 
+function normalizeFileUrl(url: string): string {
+  if (!url) return url;
+  const publicObjectsPattern = /\/storage\/public-objects\/objects\//;
+  if (publicObjectsPattern.test(url)) {
+    return url.replace("/storage/public-objects/objects/", "/storage/objects/");
+  }
+  return url;
+}
+
 interface GovernanceFile {
   id: number;
   sectionId: number;
@@ -236,9 +245,10 @@ export default function Governance() {
 
                                     {/* Download */}
                                     <a
-                                      href={file.fileUrl}
+                                      href={normalizeFileUrl(file.fileUrl)}
                                       target="_blank"
                                       rel="noopener noreferrer"
+                                      download
                                       className="shrink-0 inline-flex items-center gap-2 bg-[hsl(228_57%_18%)] group-hover:bg-[hsl(37_66%_47%)] text-white text-xs font-bold px-4 py-2 rounded-lg transition-colors"
                                       onClick={e => e.stopPropagation()}
                                     >
