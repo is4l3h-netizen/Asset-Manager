@@ -51,7 +51,7 @@ export function Footer() {
   return (
     <footer
       dir="rtl"
-      style={{ fontFamily: "'IBM Plex Sans Arabic', sans-serif", background: "#1e2435" }}
+      style={{ background: "#1e2435" }}
       className="text-gray-400 w-full border-t border-white/5"
     >
       <div className="max-w-7xl mx-auto px-8 lg:px-16">

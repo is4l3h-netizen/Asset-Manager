@@ -138,17 +138,8 @@ export default function Home() {
   const sideNews = newsPage?.items.slice(1, 4) ?? [];
 
   return (
-    <div className="flex flex-col w-full" dir="rtl" style={{ fontFamily: "'IBM Plex Sans Arabic', sans-serif" }}>
+    <div className="flex flex-col w-full" dir="rtl">
 
-      {/* ── Vision 2030 Affiliation Strip ── */}
-      <div className="bg-[#006C35] text-white py-2.5 text-center text-xs font-bold tracking-wider hidden md:flex items-center justify-center gap-8">
-        <span className="flex items-center gap-2 text-white/80">
-          <IconPalm className="w-3.5 h-3.5 text-white" />
-          نحقق مستهدفات رؤية المملكة ٢٠٣٠ في تعزيز التطوع والمرونة الوطنية
-        </span>
-        <span className="w-px h-4 bg-white/20" />
-        <span className="text-[#ffdeaa]">جمعية مرخصة لدى المركز الوطني لتنمية القطاع غير الربحي</span>
-      </div>
 
       {/* ═══════════════════════════════════════════════════════════
           HERO — "The Sovereign Monolith" full-bleed treatment
@@ -251,7 +242,7 @@ export default function Home() {
                 {statsLoading
                   ? <Skeleton className="h-12 w-36 mb-1" />
                   : <h3 className="text-5xl font-extrabold text-[#1B2B6B]">
-                      {s.value.toLocaleString("ar-SA")}{s.suffix}
+                      {s.value.toLocaleString("en-US")}{s.suffix}
                     </h3>
                 }
               </div>
@@ -372,7 +363,7 @@ export default function Home() {
                         <div className="mb-5">
                           <div className="flex justify-between text-xs mb-1.5">
                             <span className="text-slate-400">نسبة الإنجاز</span>
-                            <span className="font-bold text-[#1B2B6B]">{project.completionPercentage}٪</span>
+                            <span className="font-bold text-[#1B2B6B]">{project.completionPercentage}%</span>
                           </div>
                           <div className="w-full h-1.5 bg-slate-100 overflow-hidden" style={{ borderRadius: "0.25rem" }}>
                             <div className="h-full bg-[#C8973B]" style={{ width: `${project.completionPercentage}%`, borderRadius: "0.25rem" }} />
@@ -384,7 +375,7 @@ export default function Home() {
                         {project.beneficiariesCount != null ? (
                           <div className="flex items-center gap-2 text-slate-400 text-xs">
                             <Users className="w-3.5 h-3.5" />
-                            <span>{project.beneficiariesCount.toLocaleString("ar-SA")} مستفيد</span>
+                            <span>{project.beneficiariesCount.toLocaleString("en-US")} مستفيد</span>
                           </div>
                         ) : <div />}
                         <span className="text-[#C8973B] font-bold text-xs flex items-center gap-1">

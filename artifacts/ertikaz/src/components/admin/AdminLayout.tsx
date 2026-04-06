@@ -4,7 +4,7 @@ import {
   Mail, Users, Settings,
   Shield, ExternalLink, Menu, X, LogOut,
   HeartHandshake, HandCoins, Bell,
-  Search, Anchor, Building2, Plus
+  Search, Anchor, LifeBuoy, Building2
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
@@ -217,11 +217,15 @@ export function AdminLayout({
               <span className="text-sm font-bold text-[#1B2B6B]">{currentLabel}</span>
             </div>
 
-            {/* Branch selector — desktop */}
-            <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 bg-[#f2f3f6] rounded-lg cursor-pointer hover:bg-[#e7e8eb] transition-colors">
-              <Building2 className="w-4 h-4 text-slate-500" />
-              <span className="text-sm font-medium text-slate-600">الفرع الرئيسي</span>
-            </div>
+            {/* Support button — desktop */}
+            <a
+              href="mailto:info@goc.sa"
+              className="hidden sm:flex items-center gap-2 px-3 py-1.5 bg-[#f2f3f6] rounded-lg hover:bg-[#1B2B6B] hover:text-white text-slate-600 transition-all group"
+              title="تواصل مع فريق الدعم الفني"
+            >
+              <LifeBuoy className="w-4 h-4 text-slate-400 group-hover:text-white transition-colors" />
+              <span className="text-sm font-medium">الدعم الفني</span>
+            </a>
 
             {/* Bell */}
             <button className="relative w-9 h-9 flex items-center justify-center hover:bg-[#f2f3f6] rounded-lg transition-all text-[#1B2B6B]">

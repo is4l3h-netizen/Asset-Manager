@@ -29,8 +29,7 @@ export function Navbar() {
   return (
     <>
       {/* ── Top Utility Bar ─────────────────────────────────── */}
-      <div className="bg-[#1B2B6B] text-white py-2.5 px-8 hidden md:block"
-        style={{ fontFamily: "'IBM Plex Sans Arabic', sans-serif" }}>
+      <div className="bg-[#1B2B6B] text-white py-2.5 px-8 hidden md:block">
         <div className="max-w-7xl mx-auto flex justify-between items-center text-xs">
           <div className="flex items-center gap-6">
             <a href={`mailto:${contactEmail}`} className="flex items-center gap-2 text-white/70 hover:text-white transition-colors">
@@ -69,7 +68,6 @@ export function Navbar() {
       <header
         className="sticky top-0 z-50 w-full bg-white/92 backdrop-blur-md"
         style={{
-          fontFamily: "'IBM Plex Sans Arabic', sans-serif",
           boxShadow: "0 32px 64px -15px rgba(26,37,79,0.08)",
           borderBottom: "1px solid rgba(26,37,79,0.06)",
         }}
