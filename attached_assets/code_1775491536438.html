@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&amp;family=Public+Sans:wght@400;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed-variant": "#334283",
+                    "surface-container-low": "#f2f3f6",
+                    "on-tertiary-fixed": "#011551",
+                    "surface-tint": "#7d5700",
+                    "on-background": "#191c1e",
+                    "inverse-surface": "#2e3133",
+                    "surface-container-high": "#e7e8eb",
+                    "primary-fixed-dim": "#f3be5e",
+                    "on-surface-variant": "#4f4537",
+                    "primary-container": "#c8973b",
+                    "surface-container": "#edeef1",
+                    "surface-container-highest": "#e1e2e5",
+                    "primary": "#1B2B6B",
+                    "secondary-fixed-dim": "#b8c3ff",
+                    "primary-fixed": "#ffdeaa",
+                    "error": "#ba1a1a",
+                    "tertiary-container": "#8d9cdd",
+                    "surface-variant": "#e1e2e5",
+                    "tertiary": "#4c5b98",
+                    "surface-dim": "#d9dadd",
+                    "on-primary": "#ffffff",
+                    "secondary-fixed": "#dde1ff",
+                    "surface-bright": "#f8f9fc",
+                    "on-tertiary": "#ffffff",
+                    "background": "#f8f9fc",
+                    "on-primary-container": "#4a3200",
+                    "on-secondary-container": "#364585",
+                    "inverse-on-surface": "#f0f1f4",
+                    "on-tertiary-fixed-variant": "#34437e",
+                    "surface": "#f8f9fc",
+                    "surface-container-lowest": "#ffffff",
+                    "outline": "#817565",
+                    "on-tertiary-container": "#22326c",
+                    "on-error-container": "#93000a",
+                    "on-secondary-fixed": "#001355",
+                    "tertiary-fixed": "#dde1ff",
+                    "secondary-container": "#a6b5fe",
+                    "inverse-primary": "#f3be5e",
+                    "on-primary-fixed": "#271900",
+                    "secondary": "#4b5a9c",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed-variant": "#5f4100",
+                    "outline-variant": "#d3c4b1",
+                    "on-secondary": "#ffffff",
+                    "on-surface": "#191c1e",
+                    "tertiary-fixed-dim": "#b7c4ff",
+                    "error-container": "#ffdad6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "16px",
+                    "xl": "24px",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["IBM Plex Sans Arabic", "Public Sans"],
+                    "body": ["IBM Plex Sans Arabic", "Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'IBM Plex Sans Arabic', sans-serif; background-color: #F4F5F8; }
+        .glass-nav { backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .tonal-layering-no-borders { border: none !important; }
+    </style>
+</head>
+<body class="text-on-surface">
+<!-- 1. Top Utility Bar -->
+<div class="bg-[#1B2B6B] text-white py-2 px-8 hidden md:block">
+<div class="max-w-7xl mx-auto flex justify-between items-center text-sm">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">mail</span>
+<span>info@ertikaz.org.sa</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">call</span>
+<span>+966 11 000 0000</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-lg">share</span>
+<span class="material-symbols-outlined text-lg">public</span>
+</div>
+</div>
+</div>
+<!-- 2. Sticky Header (Shared Component: TopNavBar) -->
+<header class="fixed top-0 md:top-10 w-full z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md shadow-sm dark:shadow-none tonal-layering-no-borders">
+<div class="flex justify-between items-center h-20 px-8 max-w-7xl mx-auto font-['Public_Sans','IBM_Plex_Sans_Arabic'] font-bold text-lg">
+<div class="flex items-center gap-4">
+<span class="text-2xl font-black text-[#1B2B6B] dark:text-white">ارْتِكـاز</span>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-[#C8973B] border-b-2 border-[#C8973B] pb-1 transition-colors duration-300" href="#">الرئيسية</a>
+<a class="text-[#1B2B6B] dark:text-slate-300 hover:text-[#C8973B] transition-colors duration-300" href="#">عن الجمعية</a>
+<a class="text-[#1B2B6B] dark:text-slate-300 hover:text-[#C8973B] transition-colors duration-300" href="#">المبادرات</a>
+<a class="text-[#1B2B6B] dark:text-slate-300 hover:text-[#C8973B] transition-colors duration-300" href="#">الشركاء</a>
+<a class="text-[#1B2B6B] dark:text-slate-300 hover:text-[#C8973B] transition-colors duration-300" href="#">المركز الإعلامي</a>
+<a class="text-[#1B2B6B] dark:text-slate-300 hover:text-[#C8973B] transition-colors duration-300" href="#">اتصل بنا</a>
+</nav>
+<button class="bg-[#C8973B] text-white px-6 py-2.5 rounded-lg text-base font-semibold scale-95 active:scale-90 transition-transform">انضم إلينا</button>
+</div>
+</header>
+<main class="pt-20 md:pt-30">
+<!-- 3. Hero Section -->
+<section class="relative bg-[#1B2B6B] min-h-[700px] flex items-center overflow-hidden">
+<div class="absolute inset-0 opacity-10">
+<div class="absolute inset-0" style="background-image: radial-gradient(circle at 2px 2px, #C8973B 1px, transparent 0); background-size: 40px 40px;"></div>
+</div>
+<div class="max-w-7xl mx-auto px-8 w-full grid grid-cols-1 md:grid-cols-2 gap-12 items-center z-10">
+<div class="text-white space-y-8">
+<h1 class="text-5xl md:text-7xl font-bold leading-tight">جمعية ارتكاز لبناء مجتمع آمن ومرن</h1>
+<p class="text-xl text-slate-300 leading-relaxed max-w-xl">تعمل ارتكاز على تعزيز ثقافة إدارة المخاطر والأزمات في المجتمع السعودي وفق أحدث المعايير العالمية لضمان استدامة الأعمال وسلامة الإنسان.</p>
+<div class="flex flex-wrap gap-4 pt-4">
+<button class="bg-[#C8973B] text-[#1B2B6B] px-8 py-4 rounded-lg font-bold text-lg hover:bg-white transition-all">اكتشف برامجنا</button>
+<button class="border border-white/30 bg-white/10 backdrop-blur-md text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-white/20 transition-all">التقرير السنوي</button>
+<button class="text-white flex items-center gap-2 px-4 py-4 font-bold">
+<span class="material-symbols-outlined">play_circle</span>
+                            تعرف علينا
+                        </button>
+</div>
+</div>
+<div class="hidden md:block relative">
+<div class="w-full h-[500px] rounded-xl overflow-hidden shadow-2xl rotate-2">
+<img class="w-full h-full object-cover" data-alt="Modern geometric architectural structure with professional lighting representing stability and resilience in Riyadh skyline" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpTo3jRyDP1F1Wv1Quk59XMY8dGGpYqgvMYIChr10p1V-XgbtYX-w-uEm2BZjI_qtu9lrQqgl_yuVn6MZsBPtv2G8HIJ9j2-jTyKakzqiFwNcr4RRQyMLFj7y3AlT-ESJj16Wu1ErB9xLlcbMysdERuE5EkR3-s6u97v32RCvdG4RuiW0cQbVhpNtD8jzMaoxubihvy16_dsWnvxH_0twI6H4kxSG6Hg2o16C1kpprBRJmPA6cvno136uEY2TS1_1nFH2r0R4vdRs"/>
+</div>
+<div class="absolute -bottom-6 -right-6 w-64 h-64 bg-[#C8973B]/20 backdrop-blur-xl rounded-lg p-6 border border-white/10">
+<div class="text-white space-y-2">
+<span class="text-4xl font-black text-[#C8973B]">2030</span>
+<p class="text-sm font-medium">نساهم في تحقيق مستهدفات رؤية المملكة في تعزيز التطوع وجودة الحياة.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. Program Areas Grid -->
+<section class="py-20 bg-surface">
+<div class="max-w-7xl mx-auto px-8">
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-4">
+                    {[
+                        {icon: 'assessment', label: 'تقييم المخاطر'},
+                        {icon: 'emergency_home', label: 'إدارة الأزمات'},
+                        {icon: 'school', label: 'التدريب'},
+                        {icon: 'biotech', label: 'الأبحاث'},
+                        {icon: 'strategy', label: 'خطط الطوارئ'},
+                        {icon: 'handshake', label: 'شراكات مجتمعية'},
+                        {icon: 'security', label: 'أبحاث السلامة'},
+                        {icon: 'verified', label: 'معايير الجودة'}
+                    ].map((item) =&gt; (
+                        <div class="bg-surface-container-lowest p-6 rounded-lg text-center shadow-sm hover:shadow-md transition-shadow group">
+<div class="w-12 h-12 bg-surface-container-low rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-[#C8973B] transition-colors">
+<span class="material-symbols-outlined text-[#1B2B6B] group-hover:text-white">image</span>
+</div>
+<span class="text-sm font-bold text-primary block leading-tight">${item.label}</span>
+</div>
+                    ))}
+                </div>
+</div>
+</section>
+<!-- 5. Impact Stats Bar -->
+<section class="py-16 bg-white border-y border-surface-container-low">
+<div class="max-w-7xl mx-auto px-8">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+<div class="text-center">
+<div class="text-5xl font-black text-[#C8973B] mb-2">+١٥,٠٠٠</div>
+<div class="text-slate-500 font-medium">مستفيد من البرامج التوعوية</div>
+</div>
+<div class="text-center md:border-x border-slate-100">
+<div class="text-5xl font-black text-[#C8973B] mb-2">+٤٥</div>
+<div class="text-slate-500 font-medium">مشروع وطني منفذ</div>
+</div>
+<div class="text-center">
+<div class="text-5xl font-black text-[#C8973B] mb-2">+١٢٠</div>
+<div class="text-slate-500 font-medium">دورة تدريبية متخصصة</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. Active Projects -->
+<section class="py-24 bg-surface-container-low">
+<div class="max-w-7xl mx-auto px-8">
+<div class="flex justify-between items-end mb-12">
+<div class="space-y-2">
+<span class="text-[#C8973B] font-bold tracking-widest uppercase text-sm">مشاريعنا الحالية</span>
+<h2 class="text-4xl font-bold text-primary">المبادرات القائمة</h2>
+</div>
+<button class="text-primary font-bold flex items-center gap-2">
+                        عرض الكل
+                        <span class="material-symbols-outlined text-sm">arrow_back</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Project Card 1 -->
+<div class="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-xl transition-shadow group">
+<div class="h-56 relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Team of emergency responders in high-visibility vests conducting a simulation exercise in a modern urban environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkEHQLa0ItDufKrXNY76Cho9pIMnGXt0Ib3MzVawe4NPPCKzAIesJXgaoQ5B6daJa-YaUBRV9AKEYGK7t1sBLWBKFIThan5VQ7MEPNNyaqnLA8rjOLU8McLek5vj7KRRXjVfsX3x7g0q1bWgnwCJCbRRGhVJwH6Fz8IsJeOTA99WVjHgWp6CuxIvoibX9WSdVjAmkjBWaKu5cbZ85c64esnCGKEvr2feBO5LaT9iDtMdh82vf58i1tMmi-SGY8qizwiARnbSZM864"/>
+<span class="absolute top-4 right-4 bg-[#C8973B] text-white px-3 py-1 rounded-full text-xs font-bold">مبادرة وطنية</span>
+</div>
+<div class="p-8">
+<h3 class="text-xl font-bold text-primary mb-4 leading-snug">برنامج الجاهزية للمنشآت الحيوية</h3>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between text-xs mb-2">
+<span class="text-slate-500">نسبة الإنجاز</span>
+<span class="font-bold text-primary">٧٥٪</span>
+</div>
+<div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+<div class="w-3/4 h-full bg-[#C8973B]"></div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-4">
+<div class="flex items-center gap-2 text-slate-500">
+<span class="material-symbols-outlined text-sm">groups</span>
+<span class="text-sm">٨٥٠ مستفيد</span>
+</div>
+<a class="text-[#C8973B] font-bold text-sm" href="#">اقرأ المزيد</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Project Card 2 -->
+<div class="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-xl transition-shadow group">
+<div class="h-56 relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Close-up of a digital dashboard displaying risk assessment data with clean minimalist interface and corporate colors" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtnDxHm2NKhxENraHiVwzByLZBirvA_kdL219ncw8pBXDIA1Ky3KllNd6P0_dum9GbNJL9vWuCHacoDd7nWhEXtVIbHekfjxFkdLiHZbXpApdf2JvIDAgH1VOmy4DFMQgqzO-113UnZslCiw92kWjdtNsAoO5LA7ncRVOg6jssO4claWSk0GrZ96lI8wQkI2Xiyc7Y8dXJe4EkOXOvaNor25oEEE189hEXO3HsXKugbauSSj31c4XP9Jx36GYzDgeUUpXh26EeqVA"/>
+<span class="absolute top-4 right-4 bg-primary text-white px-3 py-1 rounded-full text-xs font-bold">بحث وتطوير</span>
+</div>
+<div class="p-8">
+<h3 class="text-xl font-bold text-primary mb-4 leading-snug">مرصد المخاطر المجتمعية الذكي</h3>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between text-xs mb-2">
+<span class="text-slate-500">نسبة الإنجاز</span>
+<span class="font-bold text-primary">٤٠٪</span>
+</div>
+<div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+<div class="w-2/5 h-full bg-[#C8973B]"></div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-4">
+<div class="flex items-center gap-2 text-slate-500">
+<span class="material-symbols-outlined text-sm">groups</span>
+<span class="text-sm">١٢٠ باحث</span>
+</div>
+<a class="text-[#C8973B] font-bold text-sm" href="#">اقرأ المزيد</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Project Card 3 -->
+<div class="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-xl transition-shadow group">
+<div class="h-56 relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Diverse group of young Saudis participating in a professional training workshop in a modern brightly lit office" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKaBP50NS6qFV_6D3mwAjaU4MyjZU6Oty7lF0xm_H4Kp0T8M2GeAKreOpx-369aHJFx8oE7oNwcedNvfJ7IHQxXIn5NRb0JRT5oEJLUDL81h-kEtGtJE4DUehEP3PnBqU8Ln3TbMdvhXNMAmmplMJMhQ1_32RiPxotGSjlqh2hRwmJ0trsdBBl8D29zIi1pH2vjm5_UCHwFduavQpuE5iSxmn0s3bQ6VIP9Bzyka_IFZIA3eH_NQbgw_sVvBexqVTSmriU4hsdIkM"/>
+<span class="absolute top-4 right-4 bg-green-600 text-white px-3 py-1 rounded-full text-xs font-bold">مجتمعي</span>
+</div>
+<div class="p-8">
+<h3 class="text-xl font-bold text-primary mb-4 leading-snug">أكاديمية مرونة القادة الصاعدين</h3>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between text-xs mb-2">
+<span class="text-slate-500">نسبة الإنجاز</span>
+<span class="font-bold text-primary">٩٠٪</span>
+</div>
+<div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+<div class="w-[90%] h-full bg-[#C8973B]"></div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-4">
+<div class="flex items-center gap-2 text-slate-500">
+<span class="material-symbols-outlined text-sm">groups</span>
+<span class="text-sm">٢,٤٠٠ متدرب</span>
+</div>
+<a class="text-[#C8973B] font-bold text-sm" href="#">اقرأ المزيد</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 7. Partners Strip -->
+<section class="py-12 bg-surface-container-low grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all">
+<div class="max-w-7xl mx-auto px-8 overflow-hidden">
+<div class="flex flex-wrap justify-center items-center gap-12 md:gap-24">
+<div class="text-xl font-bold text-primary">الهيئة الوطنية للمخاطر</div>
+<div class="text-xl font-bold text-primary">وزارة الموارد البشرية</div>
+<div class="text-xl font-bold text-primary">شركة أرامكو السعودية</div>
+<div class="text-xl font-bold text-primary">جامعة الملك سعود</div>
+<div class="text-xl font-bold text-primary">نيوم</div>
+</div>
+</div>
+</section>
+<!-- 8. Contribution Section -->
+<section class="py-24 bg-surface">
+<div class="max-w-7xl mx-auto px-8">
+<div class="text-center mb-16">
+<h2 class="text-4xl font-bold text-primary mb-4">ساهم معنا في بناء المجتمع</h2>
+<p class="text-slate-500 max-w-2xl mx-auto">نؤمن في ارتكاز بأن المسؤولية مشتركة. اختر الطريقة التي تناسبك للمساهمة في تعزيز أمن ومرونة مجتمعنا.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="bg-white p-10 rounded-lg text-center shadow-sm border-t-4 border-[#1B2B6B] hover:-translate-y-2 transition-transform">
+<span class="material-symbols-outlined text-5xl text-[#1B2B6B] mb-6">badge</span>
+<h3 class="text-2xl font-bold text-primary mb-4">العضوية</h3>
+<p class="text-slate-500 mb-8 leading-relaxed">انضم لنخبة الخبراء والممارسين في مجال إدارة المخاطر واستفد من مزايا حصرية.</p>
+<button class="w-full py-3 bg-[#1B2B6B] text-white rounded-lg font-bold">سجل الآن</button>
+</div>
+<div class="bg-white p-10 rounded-lg text-center shadow-sm border-t-4 border-[#C8973B] hover:-translate-y-2 transition-transform">
+<span class="material-symbols-outlined text-5xl text-[#C8973B] mb-6">volunteer_activism</span>
+<h3 class="text-2xl font-bold text-primary mb-4">التطوع</h3>
+<p class="text-slate-500 mb-8 leading-relaxed">كن جزءاً من فرقنا الميدانية وساهم بمهاراتك في نشر الوعي المجتمعي.</p>
+<button class="w-full py-3 bg-[#C8973B] text-white rounded-lg font-bold">بادر بالتطوع</button>
+</div>
+<div class="bg-white p-10 rounded-lg text-center shadow-sm border-t-4 border-slate-200 hover:-translate-y-2 transition-transform">
+<span class="material-symbols-outlined text-5xl text-slate-400 mb-6">favorite</span>
+<h3 class="text-2xl font-bold text-primary mb-4">التبرع</h3>
+<p class="text-slate-500 mb-8 leading-relaxed">دعمك المادي يساهم في استدامة المشاريع البحثية والتوعوية للجمعية.</p>
+<button class="w-full py-3 border-2 border-primary text-primary rounded-lg font-bold hover:bg-primary hover:text-white transition-colors">ساهم بالتبرع</button>
+</div>
+</div>
+</div>
+</section>
+<!-- 9. News Section -->
+<section class="py-24 bg-white">
+<div class="max-w-7xl mx-auto px-8">
+<div class="flex items-center gap-4 mb-12">
+<div class="h-10 w-2 bg-[#C8973B]"></div>
+<h2 class="text-4xl font-bold text-primary">المركز الإعلامي</h2>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-10 gap-8">
+<!-- Featured News (60%) -->
+<div class="lg:col-span-6">
+<div class="relative h-[550px] rounded-xl overflow-hidden group">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="High-level conference room with delegates in traditional Saudi attire and business suits discussing crisis management strategy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnPWt2RGI9BkfgZU9Rne5i4wZSXmlst8xjsdC_3DRb_sRMy7dvhP6jS1_E5a494W14MOw_dnT2C-cgS_NXnukM-Dlu2I4IG2FsurDHoSuB--sbtdq2NAQwtTTypOvCNoLdP1o9OVguM6WeUh_ge4j1lmllZQl3TWWi8NuxwOX4UQAhn4V2Ycz7AnaIp9xFohFFOQgzhUfzg2h7P8vU0jSUeTiuoDMZwXA9qSRdVJ-zv2vcfhmxF4pZYNEiVxpUeqsMncdMSTt4Bko"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#1B2B6B] via-transparent to-transparent"></div>
+<div class="absolute bottom-0 p-10 text-white">
+<span class="bg-[#C8973B] px-3 py-1 rounded-full text-xs font-bold mb-4 inline-block">خبر رئيسي</span>
+<h3 class="text-3xl font-bold mb-4 leading-tight">ارتكاز توقع مذكرة تفاهم مع الهيئة الوطنية للأمن السيبراني لتعزيز المرونة الرقمية</h3>
+<div class="flex items-center gap-4 text-sm opacity-80">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">calendar_today</span> ١٥ أكتوبر ٢٠٢٣</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">visibility</span> ٢,٤٠٠ مشاهدة</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Small News List (40%) -->
+<div class="lg:col-span-4 flex flex-col gap-6">
+                        {[
+                            {title: 'إطلاق النسخة الثانية من جائزة ارتكاز للتميز في إدارة المخاطر المؤسسية', date: '١٢ أكتوبر ٢٠٢٣', tag: 'جائزة'},
+                            {title: 'ورشة عمل متخصصة حول معايير ISO 22301 لاستمرارية الأعمال في القطاع غير الربحي', date: '٠٨ أكتوبر ٢٠٢٣', tag: 'ورشة عمل'},
+                            {title: 'تقرير: ارتكاز تستعرض منجزات الربع الثالث لعام ٢٠٢٣ وأثرها المجتمعي', date: '٠٥ أكتوبر ٢٠٢٣', tag: 'تقارير'}
+                        ].map((news) =&gt; (
+                            <div class="flex gap-4 items-start group cursor-pointer p-2 hover:bg-surface rounded-lg transition-colors">
+<div class="w-32 h-24 rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Professional office environment with soft focus on employees working on modern laptops and digital screens" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLqMybFla_5mediMPNExitPAQZLNifyzAN94KpJqLAy3P1t_e3dTqUJcA1pACz2bCcKpMNHgJnRTXru2AcQaMNeYPsbKgAJOlCAMbWO2zSwBxukMuU4_h6KY7IYN7UlK2Vke-01Yb1BJ8jRauNftvVELPuIC9BqG9u4fMPpRZFM4INBGd51jdaksmQtQnBIbiFsFNXXi0yfLEBnG_H6YLhn435nf1vAgSg5fJCLmwguS9_1PmKGSkrZnobQhUkLOQNFZlp9Usg8Is"/>
+</div>
+<div class="space-y-1">
+<span class="text-[#C8973B] text-[10px] font-bold uppercase tracking-wider">${news.tag}</span>
+<h4 class="text-primary font-bold leading-snug group-hover:text-[#C8973B] transition-colors">${news.title}</h4>
+<span class="text-slate-400 text-xs block">${news.date}</span>
+</div>
+</div>
+                        ))}
+                        <button class="mt-4 w-full py-4 bg-surface-container-low text-primary font-bold rounded-lg hover:bg-[#1B2B6B] hover:text-white transition-all">كل الأخبار</button>
+</div>
+</div>
+</div>
+</section>
+<!-- 10. Final CTA Banner -->
+<section class="py-24 bg-[#1B2B6B] relative overflow-hidden">
+<div class="absolute top-0 right-0 w-1/3 h-full bg-[#C8973B] opacity-5 -skew-x-12 translate-x-1/2"></div>
+<div class="max-w-7xl mx-auto px-8 text-center relative z-10">
+<h2 class="text-4xl md:text-5xl font-bold text-white mb-8">هل أنت مستعد لتكون جزءاً من التغيير؟</h2>
+<p class="text-slate-300 text-xl max-w-2xl mx-auto mb-12">انضم إلينا اليوم وساهم في بناء مجتمع أكثر أماناً ومرونة وقدرة على مواجهة التحديات المستقبلية.</p>
+<div class="flex flex-wrap justify-center gap-6">
+<button class="bg-[#C8973B] text-[#1B2B6B] px-10 py-4 rounded-lg font-bold text-lg hover:bg-white transition-all">بوابة الأعضاء</button>
+<button class="border border-white/30 text-white px-10 py-4 rounded-lg font-bold text-lg hover:bg-white/10 transition-all">التحق بالبرامج</button>
+<button class="bg-white text-primary px-10 py-4 rounded-lg font-bold text-lg hover:bg-[#C8973B] hover:text-white transition-all">تواصل معنا</button>
+</div>
+</div>
+</section>
+</main>
+<!-- 11. Footer (Shared Component: Footer) -->
+<footer class="w-full pt-16 pb-8 border-t-4 border-[#C8973B] bg-[#1B2B6B] dark:bg-slate-950 font-['Public_Sans'] text-sm leading-relaxed text-slate-300">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 px-8 max-w-7xl mx-auto">
+<!-- Brand & Social -->
+<div>
+<div class="text-xl font-bold text-white mb-4">ارْتِكـاز</div>
+<p class="mb-6 leading-relaxed">جمعية أهلية مرخصة متخصصة في بناء الوعي وتعزيز القدرات في مجالات المخاطر والأزمات لضمان مجتمع آمن ومرن.</p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#C8973B] transition-colors" href="#"><span class="material-symbols-outlined text-white">share</span></a>
+<a class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#C8973B] transition-colors" href="#"><span class="material-symbols-outlined text-white">public</span></a>
+<a class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#C8973B] transition-colors" href="#"><span class="material-symbols-outlined text-white">mail</span></a>
+</div>
+</div>
+<!-- Quick Links -->
+<div>
+<h4 class="text-white font-bold mb-6 text-lg">روابط سريعة</h4>
+<ul class="space-y-4">
+<li><a class="text-slate-400 hover:text-white transition-all" href="#">عن الجمعية</a></li>
+<li><a class="text-slate-400 hover:text-white transition-all" href="#">الهيكل التنظيمي</a></li>
+<li><a class="text-slate-400 hover:text-white transition-all" href="#">الحوكمة والشفافية</a></li>
+<li><a class="text-slate-400 hover:text-white transition-all" href="#">الأسئلة الشائعة</a></li>
+</ul>
+</div>
+<!-- Programs -->
+<div>
+<h4 class="text-white font-bold mb-6 text-lg">البرامج والمبادرات</h4>
+<ul class="space-y-4">
+<li><a class="text-slate-400 hover:text-white transition-all" href="#">أكاديمية ارتكاز</a></li>
+<li><a class="text-slate-400 hover:text-white transition-all" href="#">مركز الأبحاث</a></li>
+<li><a class="text-slate-400 hover:text-white transition-all" href="#">توعية المجتمع</a></li>
+<li><a class="text-slate-400 hover:text-white transition-all" href="#">الاستشارات الفنية</a></li>
+</ul>
+</div>
+<!-- Contact -->
+<div>
+<h4 class="text-white font-bold mb-6 text-lg">تواصل معنا</h4>
+<ul class="space-y-4">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-[#C8973B]">location_on</span>
+<span>الرياض، حي الملقا، طريق الملك فهد، برج رافال</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-[#C8973B]">call</span>
+<span>٩٦٦١١٠٠٠٠٠٠٠+</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-[#C8973B]">mail</span>
+<span>contact@ertikaz.org.sa</span>
+</li>
+</ul>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-8 mt-16 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="text-slate-400 text-xs">
+                جميع الحقوق محفوظة لجمعية ارتكاز لبناء مجتمع آمن ومرن © ٢٠٢٤
+            </div>
+<div class="flex items-center gap-8 grayscale opacity-50">
+<div class="text-[10px] font-bold text-white border border-white/20 px-2 py-1 rounded">مسجلة لدى المركز الوطني لتنمية القطاع غير الربحي برقم (٥٠٤٢)</div>
+<div class="flex gap-4">
+<a class="text-slate-400 hover:text-[#C8973B] transition-all" href="#">سياسة الخصوصية</a>
+<a class="text-slate-400 hover:text-[#C8973B] transition-all" href="#">الشروط والأحكام</a>
+</div>
+</div>
+</div>
+</footer>
+</body></html>

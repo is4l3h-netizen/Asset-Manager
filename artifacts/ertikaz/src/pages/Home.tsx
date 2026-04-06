@@ -5,31 +5,22 @@ import DonationModal from "@/components/DonationModal";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   Shield, Users, Briefcase, GraduationCap, ArrowLeft,
-  BookOpen, AlertTriangle, FileSearch, HeartHandshake,
-  CheckCircle2, ClipboardList, Siren, Brain, Award,
-  ChevronLeft, CalendarDays, Clock, Star,
-  UserPlus, Handshake, Heart
+  BookOpen, HeartHandshake, ClipboardList, Siren, Brain, Award,
+  FileSearch, Star, CalendarDays, Clock, UserPlus, Handshake,
+  Heart, Play, ChevronLeft
 } from "lucide-react";
 import { format } from "date-fns";
 import { arSA } from "date-fns/locale";
 
 const PROGRAM_AREAS = [
-  { icon: Shield, label: "تقييم المخاطر", color: "#0F3460" },
-  { icon: Siren, label: "إدارة الأزمات", color: "#C8973B" },
-  { icon: GraduationCap, label: "التدريب والتأهيل", color: "#0F3460" },
-  { icon: Brain, label: "البحث والدراسات", color: "#C8973B" },
-  { icon: ClipboardList, label: "خطط الطوارئ", color: "#0F3460" },
-  { icon: HeartHandshake, label: "الشراكات المجتمعية", color: "#C8973B" },
-  { icon: FileSearch, label: "أبحاث السلامة", color: "#0F3460" },
-  { icon: Award, label: "معايير الجودة", color: "#C8973B" },
-];
-
-const JOURNEY_STEPS = [
-  { num: "١", label: "تشخيص", sub: "تقييم احتياجات المجتمع" },
-  { num: "٢", label: "تخطيط", sub: "وضع الاستراتيجية" },
-  { num: "٣", label: "تدريب", sub: "بناء القدرات" },
-  { num: "٤", label: "تنفيذ", sub: "التطبيق الميداني" },
-  { num: "٥", label: "أثر", sub: "قياس الأثر المجتمعي" },
+  { icon: Shield,       label: "تقييم المخاطر",       color: "#1B2B6B" },
+  { icon: Siren,        label: "إدارة الأزمات",        color: "#C8973B" },
+  { icon: GraduationCap,label: "التدريب والتأهيل",     color: "#1B2B6B" },
+  { icon: Brain,        label: "البحث والدراسات",      color: "#C8973B" },
+  { icon: ClipboardList,label: "خطط الطوارئ",          color: "#1B2B6B" },
+  { icon: HeartHandshake,label:"الشراكات المجتمعية",   color: "#C8973B" },
+  { icon: FileSearch,   label: "أبحاث السلامة",        color: "#1B2B6B" },
+  { icon: Award,        label: "معايير الجودة",        color: "#C8973B" },
 ];
 
 const PARTNERS = [
@@ -43,27 +34,33 @@ const PARTNERS = [
 const JOIN_WAYS = [
   {
     icon: UserPlus,
-    title: "انضم كعضو",
-    desc: "كن جزءاً من مجتمع ارتكاز وشارك في صنع الأثر المجتمعي بالتسجيل كعضو في الجمعية.",
+    title: "العضوية",
+    desc: "انضم لنخبة الخبراء والممارسين في مجال إدارة المخاطر واستفد من مزايا حصرية.",
     cta: "سجّل عضويتك",
-    color: "hsl(228 57% 22%)",
-    bg: "hsl(228 57% 22% / 0.07)",
+    href: "/contact",
+    border: "#1B2B6B",
+    btnBg: "#1B2B6B",
+    btnText: "white",
   },
   {
     icon: Heart,
-    title: "تطوّع معنا",
-    desc: "أسهم بوقتك وخبرتك في برامجنا وأنشطتنا الميدانية لتعزيز الوعي بثقافة السلامة والجاهزية.",
-    cta: "أريد التطوع",
-    color: "hsl(37 66% 47%)",
-    bg: "hsl(37 66% 47% / 0.07)",
+    title: "التطوع",
+    desc: "كن جزءاً من فرقنا الميدانية وساهم بمهاراتك في نشر الوعي المجتمعي.",
+    cta: "بادر بالتطوع",
+    href: "/volunteer",
+    border: "#C8973B",
+    btnBg: "#C8973B",
+    btnText: "white",
   },
   {
     icon: Handshake,
-    title: "شارك كمانح",
-    desc: "ادعم مشاريعنا ومبادراتنا بالتبرع أو الرعاية المؤسسية وساهم في بناء مجتمع سعودي أكثر أماناً.",
-    cta: "ادعم مبادراتنا",
-    color: "hsl(150 55% 32%)",
-    bg: "hsl(150 55% 32% / 0.07)",
+    title: "التبرع",
+    desc: "دعمك المادي يساهم في استدامة المشاريع البحثية والتوعوية للجمعية.",
+    cta: "ساهم بالتبرع",
+    href: "/contact",
+    border: "#e2e8f0",
+    btnBg: "transparent",
+    btnText: "#1B2B6B",
   },
 ];
 
@@ -77,65 +74,97 @@ export default function Home() {
   const sideNews = newsPage?.items.slice(1, 4) ?? [];
 
   return (
-    <div className="flex flex-col w-full">
+    <div className="flex flex-col w-full" dir="rtl">
 
       {/* ===== HERO ===== */}
-      <section className="relative overflow-hidden bg-[hsl(228_57%_18%)] min-h-[520px] flex items-center">
-        <div className="absolute inset-0 gov-pattern opacity-30 pointer-events-none" />
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[hsl(37_66%_47%/0.07)] rounded-full blur-[120px] pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-[hsl(228_57%_40%/0.1)] rounded-full blur-[80px] pointer-events-none" />
+      <section className="relative bg-[#1B2B6B] min-h-[680px] flex items-center overflow-hidden">
+        {/* Dot-grid pattern */}
+        <div className="absolute inset-0 opacity-10 pointer-events-none"
+          style={{ backgroundImage: "radial-gradient(circle at 2px 2px, #C8973B 1px, transparent 0)", backgroundSize: "40px 40px" }} />
 
-        <div className="container mx-auto px-6 py-20 relative z-10 text-center">
-          <div className="inline-flex items-center gap-2 bg-white/[0.06] border border-white/[0.10] text-white/70 text-xs px-4 py-1.5 rounded-full mb-6">
-            <span className="w-1.5 h-1.5 rounded-full bg-[hsl(37_66%_60%)]" />
-            جمعية سعودية غير ربحية — مرخصة ومعتمدة
+        <div className="max-w-7xl mx-auto px-8 w-full grid grid-cols-1 md:grid-cols-2 gap-12 items-center z-10 py-20">
+
+          {/* Left — Text */}
+          <div className="text-white space-y-7">
+            <div className="inline-flex items-center gap-2 bg-white/[0.07] border border-white/[0.12] text-white/70 text-xs px-4 py-1.5 rounded-full">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#C8973B]" />
+              جمعية سعودية غير ربحية — مرخصة ومعتمدة
+            </div>
+            <h1 className="text-5xl md:text-6xl font-black leading-tight">
+              جمعية ارتكاز لبناء<br />
+              <span className="text-[#C8973B]">مجتمع آمن ومرن</span>
+            </h1>
+            <p className="text-lg text-slate-300 leading-relaxed max-w-xl">
+              تعمل ارتكاز على تعزيز ثقافة إدارة المخاطر والأزمات في المجتمع السعودي وفق أحدث المعايير العالمية لضمان استدامة الأعمال وسلامة الإنسان.
+            </p>
+            <div className="flex flex-wrap gap-4 pt-2">
+              <Link href="/projects"
+                className="bg-[#C8973B] text-[#1B2B6B] px-8 py-4 rounded-lg font-bold text-base hover:bg-white transition-all">
+                اكتشف برامجنا
+              </Link>
+              <Link href="/governance"
+                className="border border-white/30 bg-white/10 backdrop-blur-md text-white px-8 py-4 rounded-lg font-bold text-base hover:bg-white/20 transition-all">
+                التقرير السنوي
+              </Link>
+              <Link href="/about"
+                className="text-white flex items-center gap-2 px-4 py-4 font-bold text-base hover:text-[#C8973B] transition-colors">
+                <Play className="w-5 h-5" />
+                تعرف علينا
+              </Link>
+            </div>
           </div>
 
-          <h1 className="text-4xl md:text-5xl font-black text-white leading-tight mb-4 tracking-tight">
-            جمعية ارتكاز لبناء
-            <br />
-            <span className="text-[hsl(37_66%_60%)]">مجتمع آمن ومرن</span>
-          </h1>
-
-          <p className="text-base text-white/60 mb-8 max-w-xl mx-auto leading-relaxed">
-            نعمل على تمكين المجتمع السعودي من مواجهة المخاطر والأزمات من خلال البرامج التدريبية والأبحاث والمبادرات المجتمعية
-          </p>
-
-          <div className="flex flex-wrap justify-center gap-3">
-            <Link href="/projects" className="bg-white text-[hsl(228_57%_18%)] hover:bg-white/90 px-6 py-2.5 rounded-lg text-sm font-bold transition-all">
-              برامجنا ومبادراتنا
-            </Link>
-            <Link href="/contact" className="bg-transparent border border-white/25 hover:bg-white/10 text-white px-6 py-2.5 rounded-lg text-sm font-bold transition-all">
-              انضم إلينا
-            </Link>
-            <Link href="/governance" className="bg-transparent border border-white/25 hover:bg-white/10 text-white px-6 py-2.5 rounded-lg text-sm font-bold transition-all">
-              التقارير السنوية
-            </Link>
+          {/* Right — Rotated card */}
+          <div className="hidden md:block relative">
+            <div className="w-full h-[460px] rounded-xl overflow-hidden shadow-2xl rotate-2 bg-gradient-to-br from-[#1B2B6B] via-[#223278] to-[#0a1640] border border-white/10 relative">
+              {/* Pattern overlay */}
+              <div className="absolute inset-0 opacity-20"
+                style={{ backgroundImage: "radial-gradient(circle at 2px 2px, white 1px, transparent 0)", backgroundSize: "30px 30px" }} />
+              {/* Center logo */}
+              <div className="absolute inset-0 flex items-center justify-center">
+                <div className="text-center">
+                  <img src="/logo-nobg.png" alt="ارتكاز" className="w-40 h-40 object-contain mx-auto opacity-60" />
+                  <p className="text-white/40 font-bold text-lg mt-4">ارتكاز للمخاطر والأزمات</p>
+                </div>
+              </div>
+              {/* Corner stats */}
+              <div className="absolute top-6 left-6 bg-[#C8973B]/20 border border-[#C8973B]/30 rounded-lg p-3 text-white text-center">
+                <div className="text-2xl font-black text-[#C8973B]">+١٢٠</div>
+                <div className="text-[11px] opacity-70">دورة تدريبية</div>
+              </div>
+              <div className="absolute top-6 right-6 bg-white/10 rounded-lg p-3 text-white text-center border border-white/10">
+                <div className="text-2xl font-black">+٤٥</div>
+                <div className="text-[11px] opacity-70">مشروع وطني</div>
+              </div>
+            </div>
+            {/* 2030 overlay card */}
+            <div className="absolute -bottom-6 -left-6 w-60 bg-white/10 backdrop-blur-xl rounded-lg p-5 border border-white/10 shadow-xl">
+              <div className="text-white space-y-1">
+                <span className="text-4xl font-black text-[#C8973B]">2030</span>
+                <p className="text-xs text-white/60 leading-relaxed">نساهم في تحقيق مستهدفات رؤية المملكة في تعزيز التطوع وجودة الحياة.</p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* ===== PROGRAM AREAS ===== */}
-      <section className="surface-low py-14">
-        <div className="container mx-auto px-6">
-          <div className="text-center mb-10">
-            <p className="text-[hsl(37_66%_47%)] text-xs font-bold tracking-widest uppercase mb-1">ما نقدمه</p>
-            <h2 className="text-2xl font-black text-[hsl(228_57%_18%)]">برامجنا ومجالات عملنا</h2>
-          </div>
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+      <section className="py-16 bg-[#F2F3F6]">
+        <div className="max-w-7xl mx-auto px-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-4">
             {PROGRAM_AREAS.map((area) => (
               <Link
                 key={area.label}
                 href="/projects"
-                className="flex flex-col items-center gap-3 surface-card rounded-xl p-4 text-center stitch-shadow stitch-hover transition-all cursor-pointer group"
+                className="bg-white p-5 rounded-2xl text-center shadow-[0_2px_20px_rgba(27,43,107,0.05)] hover:shadow-[0_4px_32px_rgba(27,43,107,0.12)] transition-all group cursor-pointer"
               >
                 <div
-                  className="w-12 h-12 rounded-xl flex items-center justify-center"
-                  style={{ background: area.color + "12" }}
+                  className="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3 group-hover:bg-[#C8973B] transition-colors"
+                  style={{ background: area.color + "15" }}
                 >
-                  <area.icon className="w-6 h-6" style={{ color: area.color }} />
+                  <area.icon className="w-5 h-5 group-hover:text-white transition-colors" style={{ color: area.color }} />
                 </div>
-                <span className="text-xs font-bold text-[hsl(228_57%_20%)] leading-tight group-hover:text-[hsl(37_66%_45%)] transition-colors">
+                <span className="text-xs font-bold text-[#1B2B6B] block leading-tight group-hover:text-[#C8973B] transition-colors">
                   {area.label}
                 </span>
               </Link>
@@ -144,157 +173,127 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ===== IMPACT APPROACH ===== */}
-      <section className="bg-[hsl(228_57%_18%)] py-10">
-        <div className="container mx-auto px-6">
-          <h2 className="text-center text-white/80 text-sm font-bold mb-8 tracking-wide">منهجيتنا في تعزيز المرونة المجتمعية والمؤسسية</h2>
-          <div className="flex flex-wrap items-center justify-center gap-0">
-            {JOURNEY_STEPS.map((step, i) => (
-              <div key={step.num} className="flex items-center">
-                <div className="bg-white/[0.06] border border-white/[0.12] rounded-xl px-5 py-3 text-center min-w-[110px]">
-                  <div className="text-[hsl(37_66%_60%)] font-black text-xl leading-none mb-1">{step.num}</div>
-                  <div className="text-white font-bold text-sm">{step.label}</div>
-                  <div className="text-white/40 text-[11px] mt-0.5">{step.sub}</div>
-                </div>
-                {i < JOURNEY_STEPS.length - 1 && (
-                  <ChevronLeft className="w-4 h-4 text-[hsl(37_66%_47%)] mx-1 shrink-0" />
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ===== IMPACT STATS ===== */}
-      <section className="surface-card">
-        <div className="container mx-auto px-6">
-          <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x-reverse md:divide-x divide-[hsl(220_18%_6%/0.06)]">
-            {[
-              { icon: Users, value: statsLoading ? null : stats?.totalBeneficiaries, label: "مستفيد ومستفيدة", sub: "من برامجنا وأنشطتنا التوعوية", color: "hsl(228_57%_22%)" },
-              { icon: Briefcase, value: statsLoading ? null : stats?.totalProjects, label: "مشروع ومبادرة مجتمعية", sub: "في مجال المخاطر والأزمات", color: "hsl(37_66%_47%)" },
-              { icon: GraduationCap, value: statsLoading ? null : stats?.totalTrainingSessions, label: "جلسة تدريبية", sub: "لبناء قدرات كوادر وطنية", color: "hsl(150_55%_32%)" },
-            ].map((stat, i) => (
-              <div key={i} className="flex items-center gap-5 px-10 py-8">
-                <div
-                  className="w-14 h-14 rounded-xl flex items-center justify-center shrink-0"
-                  style={{ background: `hsl(${stat.color.replace(/hsl\((.+)\)/, "$1")} / 0.08)` }}
-                >
-                  <stat.icon className="w-7 h-7" style={{ color: `hsl(${stat.color.replace(/hsl\((.+)\)/, "$1")})` }} />
-                </div>
-                <div>
-                  <div className="text-3xl font-black stat-number" style={{ color: `hsl(${stat.color.replace(/hsl\((.+)\)/, "$1")})` }}>
-                    {stat.value == null
-                      ? <Skeleton className="h-9 w-24" />
-                      : `+${stat.value.toLocaleString("ar-SA")}`}
-                  </div>
-                  <div className="text-sm font-bold text-[hsl(228_57%_18%)]">{stat.label}</div>
-                  <div className="text-xs text-[hsl(220_10%_55%)] mt-0.5">{stat.sub}</div>
-                </div>
-              </div>
-            ))}
+      <section className="py-16 bg-white border-y border-slate-100">
+        <div className="max-w-7xl mx-auto px-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+            <div className="text-center">
+              {statsLoading
+                ? <Skeleton className="h-12 w-40 mx-auto mb-2" />
+                : <div className="text-5xl font-black text-[#C8973B] mb-2">+{(stats?.totalBeneficiaries ?? 15000).toLocaleString("ar-SA")}</div>
+              }
+              <div className="text-slate-500 font-medium">مستفيد من البرامج التوعوية</div>
+            </div>
+            <div className="text-center md:border-x border-slate-100">
+              {statsLoading
+                ? <Skeleton className="h-12 w-24 mx-auto mb-2" />
+                : <div className="text-5xl font-black text-[#C8973B] mb-2">+{(stats?.totalProjects ?? 45).toLocaleString("ar-SA")}</div>
+              }
+              <div className="text-slate-500 font-medium">مشروع وطني منفذ</div>
+            </div>
+            <div className="text-center">
+              {statsLoading
+                ? <Skeleton className="h-12 w-32 mx-auto mb-2" />
+                : <div className="text-5xl font-black text-[#C8973B] mb-2">+{(stats?.totalTrainingSessions ?? 120).toLocaleString("ar-SA")}</div>
+              }
+              <div className="text-slate-500 font-medium">دورة تدريبية متخصصة</div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* ===== ACTIVE PROJECTS ===== */}
-      <section className="py-16 surface-base">
-        <div className="container mx-auto px-6">
-          <div className="flex justify-between items-end mb-10">
-            <div>
-              <p className="text-[hsl(37_66%_47%)] text-xs font-bold tracking-widest uppercase mb-1">ما نعمل عليه</p>
-              <h2 className="text-2xl font-black text-[hsl(228_57%_18%)]">المشاريع والمبادرات الجارية</h2>
+      <section className="py-24 bg-[#F2F3F6]">
+        <div className="max-w-7xl mx-auto px-8">
+          <div className="flex justify-between items-end mb-12">
+            <div className="space-y-2">
+              <span className="text-[#C8973B] font-bold tracking-widest uppercase text-sm">مشاريعنا الحالية</span>
+              <h2 className="text-4xl font-black text-[#1B2B6B]">المبادرات القائمة</h2>
             </div>
-            <Link
-              href="/projects"
-              className="hidden md:flex items-center gap-1.5 text-[hsl(228_57%_22%)] hover:text-[hsl(37_66%_47%)] font-semibold text-sm transition-colors group"
-            >
+            <Link href="/projects"
+              className="text-[#1B2B6B] font-bold flex items-center gap-2 hover:text-[#C8973B] transition-colors text-sm">
               عرض الكل
-              <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+              <ArrowLeft className="w-4 h-4" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {projectsLoading
               ? Array(6).fill(0).map((_, i) => (
-                  <div key={i} className="rounded-xl border border-[hsl(220_18%_92%)] p-5">
-                    <Skeleton className="h-5 w-20 mb-3 rounded-full" />
-                    <Skeleton className="h-6 w-full mb-2" />
-                    <Skeleton className="h-4 w-full mb-1" />
-                    <Skeleton className="h-4 w-3/4 mb-4" />
-                    <Skeleton className="h-4 w-24" />
+                  <div key={i} className="bg-white rounded-2xl overflow-hidden shadow-[0_2px_20px_rgba(27,43,107,0.06)]">
+                    <Skeleton className="h-52 w-full" />
+                    <div className="p-7">
+                      <Skeleton className="h-5 w-24 mb-4 rounded-full" />
+                      <Skeleton className="h-6 w-full mb-2" />
+                      <Skeleton className="h-4 w-3/4 mb-4" />
+                      <Skeleton className="h-2 w-full rounded-full" />
+                    </div>
                   </div>
                 ))
               : projectsPage?.items.length === 0
               ? (
-                <div className="col-span-full text-center py-16 bg-muted/30 rounded-xl">
-                  <p className="text-muted-foreground">لا توجد مشاريع جارية حالياً</p>
+                <div className="col-span-full text-center py-16 bg-white rounded-2xl">
+                  <p className="text-slate-400">لا توجد مشاريع جارية حالياً</p>
                 </div>
               )
               : projectsPage?.items.map((project) => (
                   <Link
                     key={project.id}
                     href={`/projects/${project.id}`}
-                    className="group flex flex-col rounded-xl p-5 stitch-shadow stitch-hover transition-all surface-card"
+                    className="group bg-white rounded-2xl overflow-hidden shadow-[0_2px_20px_rgba(27,43,107,0.06)] hover:shadow-[0_8px_48px_rgba(27,43,107,0.14)] transition-all flex flex-col"
                   >
-                    <div className="flex items-center gap-2 mb-3">
-                      <span className="text-[11px] font-bold bg-[hsl(228_57%_22%/0.07)] text-[hsl(228_57%_22%)] px-3 py-1 rounded-full">
-                        {project.category}
-                      </span>
-                      <span className="text-[11px] font-bold bg-blue-50 text-blue-700 px-3 py-1 rounded-full flex items-center gap-1">
-                        <span className="w-1.5 h-1.5 rounded-full bg-blue-500 inline-block" />
-                        جارٍ
+                    {/* Image / Gradient header */}
+                    <div className="h-52 relative overflow-hidden">
+                      {(project as any).imageUrl ? (
+                        <img
+                          src={(project as any).imageUrl}
+                          alt={project.title}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                      ) : (
+                        <div className="w-full h-full bg-gradient-to-br from-[#1B2B6B] to-[#2d4494] flex items-center justify-center">
+                          <Shield className="w-16 h-16 text-white/20" />
+                        </div>
+                      )}
+                      <span className="absolute top-4 right-4 bg-[#C8973B] text-white px-3 py-1 rounded-full text-xs font-bold">
+                        {project.category || "مبادرة"}
                       </span>
                     </div>
 
-                    <h3 className="text-base font-bold text-[hsl(228_57%_18%)] line-clamp-2 mb-2 group-hover:text-[hsl(37_66%_45%)] transition-colors">
-                      {project.title}
-                    </h3>
-                    <p className="text-sm text-[hsl(220_10%_52%)] line-clamp-2 flex-1 mb-4 leading-relaxed">
-                      {project.description}
-                    </p>
+                    <div className="p-7 flex flex-col flex-1">
+                      <h3 className="text-lg font-black text-[#1B2B6B] mb-4 leading-snug group-hover:text-[#C8973B] transition-colors line-clamp-2">
+                        {project.title}
+                      </h3>
 
-                    {project.completionPercentage != null && (
-                      <div className="mb-4">
-                        <div className="flex justify-between text-xs mb-1">
-                          <span className="text-[hsl(220_10%_55%)]">نسبة الإنجاز</span>
-                          <span className="text-[hsl(37_66%_45%)] font-bold">{project.completionPercentage}%</span>
+                      {project.completionPercentage != null && (
+                        <div className="mb-4">
+                          <div className="flex justify-between text-xs mb-2">
+                            <span className="text-slate-400">نسبة الإنجاز</span>
+                            <span className="font-bold text-[#1B2B6B]">{project.completionPercentage}٪</span>
+                          </div>
+                          <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                            <div className="h-full bg-[#C8973B] rounded-full transition-all" style={{ width: `${project.completionPercentage}%` }} />
+                          </div>
                         </div>
-                        <div className="w-full bg-[hsl(220_18%_93%)] rounded-full h-1.5">
-                          <div
-                            className="bg-[hsl(37_66%_47%)] h-full rounded-full"
-                            style={{ width: `${project.completionPercentage}%` }}
-                          />
-                        </div>
-                      </div>
-                    )}
+                      )}
 
-                    {(project.beneficiariesCount != null || project.trainingSessionsCount != null) && (
-                      <div className="flex gap-4 text-xs border-t border-[hsl(220_18%_93%)] pt-3 mb-3">
-                        {project.beneficiariesCount != null && (
-                          <div className="flex items-center gap-1 text-[hsl(220_10%_55%)]">
-                            <Users className="w-3 h-3" />
+                      <div className="flex items-center justify-between mt-auto pt-4">
+                        {project.beneficiariesCount != null ? (
+                          <div className="flex items-center gap-2 text-slate-400 text-sm">
+                            <Users className="w-4 h-4" />
                             <span>{project.beneficiariesCount.toLocaleString("ar-SA")} مستفيد</span>
                           </div>
-                        )}
-                        {project.trainingSessionsCount != null && (
-                          <div className="flex items-center gap-1 text-[hsl(220_10%_55%)]">
-                            <GraduationCap className="w-3 h-3" />
-                            <span>{project.trainingSessionsCount.toLocaleString("ar-SA")} جلسة</span>
-                          </div>
-                        )}
+                        ) : <div />}
+                        <div className="flex items-center gap-1 text-[#C8973B] font-bold text-sm">
+                          اقرأ المزيد
+                        </div>
                       </div>
-                    )}
 
-                    <div className="flex items-center justify-between mt-auto">
-                      <div className="flex items-center gap-1 text-[hsl(228_57%_22%)] font-bold text-sm group-hover:text-[hsl(37_66%_45%)] transition-colors">
-                        اقرأ المزيد
-                        <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-                      </div>
                       {(project as any).donationEnabled && (
                         <button
                           type="button"
                           onClick={e => { e.preventDefault(); e.stopPropagation(); setDonationProject(project); }}
-                          className="inline-flex items-center gap-1 bg-[hsl(37_66%_47%)] hover:bg-[hsl(37_55%_38%)] text-white text-[11px] font-bold px-3 py-1.5 rounded-lg transition-colors shadow-sm shrink-0"
+                          className="mt-4 w-full py-2.5 bg-[#C8973B] hover:bg-[#b8832a] text-white text-sm font-bold rounded-xl transition-colors"
                         >
                           💛 ادعم المبادرة
                         </button>
@@ -303,60 +302,49 @@ export default function Home() {
                   </Link>
                 ))}
           </div>
-
-          <div className="mt-6 md:hidden text-center">
-            <Link href="/projects" className="inline-flex items-center gap-2 text-[hsl(228_57%_22%)] font-bold text-sm">
-              عرض كل المشاريع <ArrowLeft className="w-4 h-4" />
-            </Link>
-          </div>
         </div>
       </section>
 
       {/* ===== PARTNERS STRIP ===== */}
-      <section className="surface-low py-8">
-        <div className="container mx-auto px-6">
-          <p className="text-center text-xs text-[hsl(220_10%_55%)] font-bold tracking-widest uppercase mb-6">شركاؤنا والجهات الداعمة</p>
-          <div className="flex flex-wrap justify-center items-center gap-6 lg:gap-10">
+      <section className="py-12 bg-[#F2F3F6] grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-500">
+        <div className="max-w-7xl mx-auto px-8 overflow-hidden">
+          <div className="flex flex-wrap justify-center items-center gap-10 md:gap-20">
             {PARTNERS.map(p => (
-              <div key={p} className="surface-card stitch-shadow px-4 py-2.5 rounded-lg text-xs font-bold text-[hsl(228_57%_22%)] hover:text-[hsl(37_66%_45%)] transition-colors whitespace-nowrap">
-                {p}
-              </div>
+              <div key={p} className="text-lg font-bold text-[#1B2B6B]">{p}</div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ===== JOIN US SECTION ===== */}
-      <section className="py-16 surface-card">
-        <div className="container mx-auto px-6">
-          <div className="text-center mb-10">
-            <p className="text-[hsl(37_66%_47%)] text-xs font-bold tracking-widest uppercase mb-1">شارك في الأثر</p>
-            <h2 className="text-2xl font-black text-[hsl(228_57%_18%)]">كيف تساهم معنا؟</h2>
-            <p className="text-sm text-[hsl(220_10%_52%)] mt-2 max-w-md mx-auto">
+      {/* ===== CONTRIBUTION SECTION ===== */}
+      <section className="py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-black text-[#1B2B6B] mb-4">ساهم معنا في بناء المجتمع</h2>
+            <p className="text-slate-500 max-w-2xl mx-auto leading-relaxed">
               نُرحّب بجميع أشكال المشاركة المجتمعية في مسيرة بناء وطن أكثر أماناً وجاهزية
             </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
-            {JOIN_WAYS.map(({ icon: Icon, title, desc, cta, color, bg }) => (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {JOIN_WAYS.map(({ icon: Icon, title, desc, cta, href, border, btnBg, btnText }) => (
               <div
                 key={title}
-                className="surface-card rounded-2xl p-7 stitch-shadow stitch-hover transition-all flex flex-col"
+                className="bg-white p-10 rounded-2xl text-center shadow-[0_2px_20px_rgba(27,43,107,0.06)] hover:-translate-y-2 transition-all duration-300 flex flex-col"
+                style={{ borderTop: `4px solid ${border}` }}
               >
-                <div
-                  className="w-12 h-12 rounded-xl flex items-center justify-center mb-5"
-                  style={{ background: bg }}
-                >
-                  <Icon className="w-6 h-6" style={{ color }} />
-                </div>
-                <h3 className="font-black text-[hsl(228_57%_18%)] text-lg mb-2">{title}</h3>
-                <p className="text-sm text-[hsl(220_10%_52%)] leading-relaxed flex-1 mb-6">{desc}</p>
+                <Icon className="w-12 h-12 mx-auto mb-6" style={{ color: border === "#e2e8f0" ? "#94a3b8" : border }} />
+                <h3 className="text-2xl font-black text-[#1B2B6B] mb-4">{title}</h3>
+                <p className="text-slate-500 mb-8 leading-relaxed flex-1">{desc}</p>
                 <Link
-                  href="/contact"
-                  className="flex items-center gap-1.5 text-sm font-bold transition-colors"
-                  style={{ color }}
+                  href={href}
+                  className="w-full py-3 rounded-xl font-bold text-sm transition-all hover:opacity-90 inline-block"
+                  style={{
+                    background: btnBg === "transparent" ? "transparent" : btnBg,
+                    color: btnText,
+                    border: btnBg === "transparent" ? `2px solid #1B2B6B` : "none",
+                  }}
                 >
                   {cta}
-                  <ArrowLeft className="w-4 h-4" />
                 </Link>
               </div>
             ))}
@@ -364,109 +352,92 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ===== NEWS ===== */}
-      <section className="py-16 surface-low">
-        <div className="container mx-auto px-6">
-          <div className="flex justify-between items-end mb-10">
-            <div>
-              <p className="text-[hsl(37_66%_47%)] text-xs font-bold tracking-widest uppercase mb-1">أخبار وفعاليات</p>
-              <h2 className="text-2xl font-black text-[hsl(228_57%_18%)]">المركز الإعلامي</h2>
-            </div>
-            <Link
-              href="/news"
-              className="hidden md:flex items-center gap-1.5 text-[hsl(228_57%_22%)] hover:text-[hsl(37_66%_47%)] font-semibold text-sm transition-colors group"
-            >
-              جميع الأخبار
-              <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+      {/* ===== NEWS SECTION ===== */}
+      <section className="py-24 bg-white border-t border-slate-100">
+        <div className="max-w-7xl mx-auto px-8">
+          <div className="flex items-center gap-4 mb-12">
+            <div className="h-10 w-1.5 bg-[#C8973B] rounded-full" />
+            <h2 className="text-4xl font-black text-[#1B2B6B]">المركز الإعلامي</h2>
+            <div className="flex-1" />
+            <Link href="/news"
+              className="hidden md:flex items-center gap-1.5 text-[#1B2B6B] hover:text-[#C8973B] font-bold text-sm transition-colors">
+              جميع الأخبار <ArrowLeft className="w-4 h-4" />
             </Link>
           </div>
 
           {newsLoading ? (
-            <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
-              <div className="lg:col-span-3"><Skeleton className="h-80 w-full rounded-xl" /></div>
-              <div className="lg:col-span-2 space-y-4">
-                {Array(3).fill(0).map((_, i) => <Skeleton key={i} className="h-24 w-full rounded-xl" />)}
+            <div className="grid grid-cols-1 lg:grid-cols-10 gap-8">
+              <div className="lg:col-span-6"><Skeleton className="h-[480px] w-full rounded-2xl" /></div>
+              <div className="lg:col-span-4 space-y-5">
+                {Array(3).fill(0).map((_, i) => <Skeleton key={i} className="h-28 w-full rounded-2xl" />)}
               </div>
             </div>
           ) : (
-            <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-10 gap-8">
+              {/* Featured */}
               {featuredNews && (
-                <Link
-                  href={`/news/${featuredNews.id}`}
-                  className="lg:col-span-3 group rounded-xl overflow-hidden surface-card stitch-shadow stitch-hover flex flex-col transition-all"
-                >
-                  <div className="h-56 bg-[hsl(228_57%_22%/0.05)] relative overflow-hidden">
-                    {featuredNews.imageUrl ? (
-                      <img
-                        src={featuredNews.imageUrl}
-                        alt={featuredNews.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[hsl(228_57%_18%)] to-[hsl(228_57%_30%)]">
-                        <Shield className="w-16 h-16 text-white/20" />
-                      </div>
-                    )}
-                    {featuredNews.featured && (
-                      <div className="absolute top-3 right-3 bg-[hsl(37_66%_47%)] text-white text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1">
-                        <Star className="w-3 h-3" /> مميز
-                      </div>
-                    )}
-                  </div>
-                  <div className="p-6 flex-1 flex flex-col">
-                    <div className="flex items-center gap-2 text-xs text-[hsl(220_10%_55%)] mb-3">
-                      <span className="bg-[hsl(228_57%_22%/0.07)] text-[hsl(228_57%_22%)] font-semibold px-2.5 py-0.5 rounded-full">
-                        {featuredNews.category}
-                      </span>
-                      <CalendarDays className="w-3.5 h-3.5" />
-                      <span>{format(new Date(featuredNews.publishedAt), "d MMM yyyy", { locale: arSA })}</span>
+                <Link href={`/news/${featuredNews.id}`}
+                  className="lg:col-span-6 relative h-[480px] rounded-2xl overflow-hidden group shadow-[0_4px_40px_rgba(27,43,107,0.12)]">
+                  {featuredNews.imageUrl ? (
+                    <img src={featuredNews.imageUrl} alt={featuredNews.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                  ) : (
+                    <div className="w-full h-full bg-gradient-to-br from-[#1B2B6B] via-[#1f3280] to-[#0a1640]">
+                      <div className="absolute inset-0 opacity-20"
+                        style={{ backgroundImage: "radial-gradient(circle at 2px 2px, white 1px, transparent 0)", backgroundSize: "30px 30px" }} />
                     </div>
-                    <h3 className="text-xl font-black text-[hsl(228_57%_18%)] line-clamp-2 mb-3 group-hover:text-[hsl(37_66%_45%)] transition-colors">
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#1B2B6B] via-[#1B2B6B]/40 to-transparent" />
+                  <div className="absolute bottom-0 p-8 text-white">
+                    <span className="bg-[#C8973B] px-3 py-1 rounded-full text-xs font-bold mb-4 inline-block">
+                      {featuredNews.featured ? "خبر رئيسي" : featuredNews.category}
+                    </span>
+                    <h3 className="text-2xl font-black mb-3 leading-tight group-hover:text-[#C8973B] transition-colors">
                       {featuredNews.title}
                     </h3>
-                    <p className="text-sm text-[hsl(220_10%_55%)] line-clamp-3 flex-1 leading-relaxed">{featuredNews.summary}</p>
-                    <div className="flex items-center gap-1 text-[hsl(228_57%_22%)] font-bold text-sm mt-4 group-hover:text-[hsl(37_66%_45%)] transition-colors">
-                      اقرأ المزيد <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+                    <div className="flex items-center gap-4 text-sm opacity-70">
+                      <span className="flex items-center gap-1">
+                        <CalendarDays className="w-3.5 h-3.5" />
+                        {format(new Date(featuredNews.publishedAt), "d MMM yyyy", { locale: arSA })}
+                      </span>
                     </div>
                   </div>
                 </Link>
               )}
 
-              <div className="lg:col-span-2 flex flex-col gap-4">
+              {/* Side list */}
+              <div className="lg:col-span-4 flex flex-col gap-5">
                 {sideNews.map((article) => (
-                  <Link
-                    key={article.id}
-                    href={`/news/${article.id}`}
-                    className="group flex gap-4 rounded-xl p-4 stitch-shadow stitch-hover surface-card transition-all"
-                  >
-                    {article.imageUrl && (
-                      <div className="w-20 h-20 rounded-lg overflow-hidden shrink-0">
-                        <img src={article.imageUrl} alt={article.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <Link key={article.id} href={`/news/${article.id}`}
+                    className="flex gap-4 items-start group cursor-pointer p-3 rounded-2xl hover:bg-[#F2F3F6] transition-colors">
+                    {article.imageUrl ? (
+                      <div className="w-28 h-24 rounded-xl overflow-hidden flex-shrink-0">
+                        <img src={article.imageUrl} alt={article.title}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                      </div>
+                    ) : (
+                      <div className="w-28 h-24 rounded-xl overflow-hidden flex-shrink-0 bg-gradient-to-br from-[#1B2B6B] to-[#2d4494]">
+                        <div className="w-full h-full flex items-center justify-center">
+                          <BookOpen className="w-8 h-8 text-white/30" />
+                        </div>
                       </div>
                     )}
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-1.5 mb-1.5">
-                        <span className="text-[10px] font-bold text-[hsl(228_57%_22%)] bg-[hsl(228_57%_22%/0.07)] px-2 py-0.5 rounded-full">
-                          {article.category}
-                        </span>
-                      </div>
-                      <h4 className="text-sm font-bold text-[hsl(228_57%_18%)] line-clamp-2 mb-1 group-hover:text-[hsl(37_66%_45%)] transition-colors leading-snug">
+                    <div className="space-y-1.5 flex-1 min-w-0">
+                      <span className="text-[#C8973B] text-[10px] font-black uppercase tracking-wider">{article.category}</span>
+                      <h4 className="text-[#1B2B6B] font-bold leading-snug group-hover:text-[#C8973B] transition-colors text-sm line-clamp-2">
                         {article.title}
                       </h4>
-                      <div className="flex items-center gap-1 text-[10px] text-[hsl(220_10%_60%)]">
+                      <span className="text-slate-400 text-xs flex items-center gap-1">
                         <Clock className="w-3 h-3" />
                         {format(new Date(article.publishedAt), "d MMM yyyy", { locale: arSA })}
-                      </div>
+                      </span>
                     </div>
                   </Link>
                 ))}
 
-                <Link
-                  href="/news"
-                  className="flex items-center justify-center gap-2 border border-dashed border-[hsl(228_57%_22%/0.3)] rounded-xl p-4 text-sm font-bold text-[hsl(228_57%_22%)] hover:bg-[hsl(228_57%_22%/0.04)] transition-colors"
-                >
-                  <BookOpen className="w-4 h-4" />
-                  عرض كل الأخبار
+                <Link href="/news"
+                  className="mt-2 w-full py-4 bg-[#F2F3F6] text-[#1B2B6B] font-bold rounded-xl hover:bg-[#1B2B6B] hover:text-white transition-all text-center text-sm">
+                  كل الأخبار
                 </Link>
               </div>
             </div>
@@ -475,28 +446,31 @@ export default function Home() {
       </section>
 
       {/* ===== FINAL CTA ===== */}
-      <section className="relative overflow-hidden bg-[hsl(228_57%_18%)] py-20">
-        <div className="absolute inset-0 gov-pattern opacity-20 pointer-events-none" />
-        <div className="container mx-auto px-6 relative z-10">
-          <div className="max-w-2xl mx-auto text-center">
-            <HeartHandshake className="w-12 h-12 text-[hsl(37_66%_60%)] mx-auto mb-5" />
-            <h2 className="text-3xl font-black text-white mb-4">
-              معاً نبني وطناً أكثر أماناً وجاهزية
-            </h2>
-            <p className="text-white/55 mb-8 leading-relaxed">
-              جمعيتنا مفتوحة للجميع — أفراداً ومؤسسات وجهات حكومية. انضم إلى مجتمع ارتكاز وكن جزءاً من التغيير.
-            </p>
-            <div className="flex flex-wrap justify-center gap-3">
-              <Link href="/contact" className="bg-[hsl(37_66%_47%)] hover:bg-[hsl(37_66%_40%)] text-white px-7 py-3 rounded-lg text-sm font-bold transition-all shadow-lg">
-                انضم إلينا الآن
-              </Link>
-              <Link href="/governance" className="bg-white/[0.06] border border-white/20 hover:bg-white/[0.12] text-white px-7 py-3 rounded-lg text-sm font-bold transition-all">
-                تقارير الحوكمة
-              </Link>
-              <Link href="/projects" className="bg-white/[0.06] border border-white/20 hover:bg-white/[0.12] text-white px-7 py-3 rounded-lg text-sm font-bold transition-all">
-                برامجنا ومشاريعنا
-              </Link>
-            </div>
+      <section className="py-24 bg-[#1B2B6B] relative overflow-hidden">
+        {/* Diagonal gold stripe */}
+        <div className="absolute top-0 left-0 w-1/3 h-full bg-[#C8973B] opacity-5 -skew-x-12 -translate-x-1/4 pointer-events-none" />
+        <div className="absolute top-0 right-0 w-1/4 h-full bg-[#C8973B] opacity-5 -skew-x-12 translate-x-1/4 pointer-events-none" />
+
+        <div className="max-w-7xl mx-auto px-8 text-center relative z-10">
+          <h2 className="text-4xl md:text-5xl font-black text-white mb-6">
+            هل أنت مستعد لتكون جزءاً من التغيير؟
+          </h2>
+          <p className="text-slate-300 text-xl max-w-2xl mx-auto mb-12 leading-relaxed">
+            انضم إلينا اليوم وساهم في بناء مجتمع أكثر أماناً ومرونة وقدرة على مواجهة التحديات المستقبلية.
+          </p>
+          <div className="flex flex-wrap justify-center gap-5">
+            <Link href="/contact"
+              className="bg-[#C8973B] text-[#1B2B6B] px-10 py-4 rounded-xl font-black text-base hover:bg-white transition-all shadow-lg">
+              انضم إلينا الآن
+            </Link>
+            <Link href="/projects"
+              className="border border-white/30 text-white px-10 py-4 rounded-xl font-bold text-base hover:bg-white/10 transition-all">
+              التحق بالبرامج
+            </Link>
+            <Link href="/contact"
+              className="bg-white text-[#1B2B6B] px-10 py-4 rounded-xl font-bold text-base hover:bg-[#C8973B] hover:text-white transition-all">
+              تواصل معنا
+            </Link>
           </div>
         </div>
       </section>

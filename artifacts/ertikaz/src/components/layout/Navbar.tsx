@@ -1,16 +1,16 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { Phone, Mail, Twitter, Linkedin, Menu, X } from "lucide-react";
+import { Phone, Mail, Twitter, Linkedin, Share2, Menu, X } from "lucide-react";
 import { useSiteSettings } from "@/hooks/useSiteSettings";
 
 const navLinks = [
-  { href: "/", label: "الرئيسية" },
-  { href: "/about", label: "عن الجمعية" },
-  { href: "/projects", label: "المبادرات" },
-  { href: "/news", label: "الأخبار" },
-  { href: "/governance", label: "الحوكمة" },
+  { href: "/",          label: "الرئيسية" },
+  { href: "/about",     label: "عن الجمعية" },
+  { href: "/projects",  label: "المبادرات" },
+  { href: "/news",      label: "المركز الإعلامي" },
+  { href: "/governance",label: "الحوكمة" },
   { href: "/volunteer", label: "تطوع" },
-  { href: "/contact", label: "تواصل معنا" },
+  { href: "/contact",   label: "اتصل بنا" },
 ];
 
 export function Navbar() {
@@ -18,119 +18,97 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { settings } = useSiteSettings();
 
-  const contactPhone = settings["contact_phone"] || "+966 11 234 5678";
+  const contactPhone = settings["contact_phone"] || "+966 11 000 0000";
   const contactEmail = settings["contact_email"] || "info@ertikaz.org.sa";
-  const socialTwitter = settings["social_twitter"] || "#";
-  const socialLinkedin = settings["social_linkedin"] || "#";
+  const socialTwitter = settings["social_twitter"] || "";
+  const socialLinkedin = settings["social_linkedin"] || "";
 
   return (
     <>
       {/* Top Utility Bar */}
-      <div className="w-full bg-[hsl(228_57%_18%)] text-white/75 text-xs py-1.5 hidden md:block">
-        <div className="container mx-auto px-6 flex items-center justify-between">
-          <div className="flex items-center gap-5">
-            {contactPhone && (
-              <a href={`tel:${contactPhone}`} className="flex items-center gap-1.5 hover:text-white transition-colors">
-                <Phone className="w-3 h-3" />
-                <span dir="ltr">{contactPhone}</span>
-              </a>
-            )}
-            <div className="w-px h-3 bg-white/20" />
-            {contactEmail && (
-              <a href={`mailto:${contactEmail}`} className="flex items-center gap-1.5 hover:text-white transition-colors">
-                <Mail className="w-3 h-3" />
-                <span>{contactEmail}</span>
-              </a>
-            )}
+      <div className="bg-[#1B2B6B] text-white py-2 px-8 hidden md:block">
+        <div className="max-w-7xl mx-auto flex justify-between items-center text-sm">
+          <div className="flex items-center gap-6">
+            <div className="flex items-center gap-2 text-white/80 hover:text-white transition-colors">
+              <Mail className="w-4 h-4" />
+              <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+            </div>
+            <div className="flex items-center gap-2 text-white/80 hover:text-white transition-colors">
+              <Phone className="w-4 h-4" />
+              <a href={`tel:${contactPhone}`} dir="ltr">{contactPhone}</a>
+            </div>
           </div>
-          <div className="flex items-center gap-3">
-            {socialTwitter && socialTwitter !== "#" && (
-              <a href={socialTwitter} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors" aria-label="X / Twitter">
-                <Twitter className="w-3 h-3" />
+          <div className="flex items-center gap-4">
+            {socialTwitter && (
+              <a href={socialTwitter} target="_blank" rel="noopener noreferrer"
+                className="text-white/70 hover:text-white transition-colors" aria-label="X / Twitter">
+                <Twitter className="w-4 h-4" />
               </a>
             )}
-            {socialLinkedin && socialLinkedin !== "#" && (
-              <a href={socialLinkedin} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors" aria-label="LinkedIn">
-                <Linkedin className="w-3 h-3" />
+            {socialLinkedin && (
+              <a href={socialLinkedin} target="_blank" rel="noopener noreferrer"
+                className="text-white/70 hover:text-white transition-colors" aria-label="LinkedIn">
+                <Linkedin className="w-4 h-4" />
               </a>
             )}
-            <div className="w-px h-3 bg-white/20" />
-            <span className="text-white/70 text-[10px]">
-              مسجلة بالمركز الوطني لتنمية القطاع غير الربحي
-            </span>
+            <a href="#" className="text-white/70 hover:text-white transition-colors">
+              <Share2 className="w-4 h-4" />
+            </a>
           </div>
         </div>
       </div>
 
-      {/* Main Header — Glassmorphism (Stitch Design System) */}
-      <header className="sticky top-0 z-50 w-full glass-nav border-b border-white/40" style={{boxShadow:"0 4px 32px rgba(27,43,107,0.07)"}}>
-        <div className="container mx-auto px-6">
-          <div className="flex items-center justify-between h-[72px]">
+      {/* Sticky Glassmorphism Header */}
+      <header className="sticky top-0 z-50 w-full bg-white/80 backdrop-blur-md shadow-sm border-b border-white/50">
+        <div className="max-w-7xl mx-auto px-8">
+          <div className="flex justify-between items-center h-20">
 
-            {/* Logo + Brand Identity */}
+            {/* Logo */}
             <Link href="/" className="flex items-center gap-3 group shrink-0">
-              <div className="w-12 h-12 flex-shrink-0">
-                <img
-                  src="/logo-nobg.png"
-                  alt="شعار جمعية ارتكاز"
-                  className="w-full h-full object-contain"
-                />
+              <div className="w-11 h-11">
+                <img src="/logo-nobg.png" alt="شعار جمعية ارتكاز" className="w-full h-full object-contain" />
               </div>
               <div className="flex flex-col leading-none">
-                <span className="font-black text-[18px] text-[hsl(228_57%_20%)] group-hover:text-[hsl(37_66%_45%)] transition-colors tracking-tight">
-                  ارتكاز
+                <span className="font-black text-[18px] text-[#1B2B6B] group-hover:text-[#C8973B] transition-colors">
+                  ارْتِكـاز
                 </span>
-                <span className="text-[11px] text-[hsl(220_10%_48%)] font-medium mt-0.5 tracking-wide">
-                  للمخاطر والأزمات
-                </span>
+                <span className="text-[11px] text-slate-400 mt-0.5">للمخاطر والأزمات</span>
               </div>
             </Link>
 
-            {/* Divider */}
-            <div className="hidden md:block w-px h-10 bg-[hsl(220_18%_88%)] mx-3" />
-
-            {/* Desktop Navigation */}
-            <nav className="hidden md:flex items-center flex-1 gap-0.5">
+            {/* Desktop Nav */}
+            <nav className="hidden md:flex items-center gap-6">
               {navLinks.map((link) => {
                 const isActive = location === link.href;
                 return (
                   <Link
                     key={link.href}
                     href={link.href}
-                    className={`relative px-3 py-2 text-[13px] font-semibold rounded-md transition-all duration-200 ${
+                    className={`relative text-sm font-bold pb-1 transition-colors duration-300 ${
                       isActive
-                        ? "text-[hsl(37_66%_45%)]"
-                        : "text-[hsl(228_40%_30%)] hover:text-[hsl(37_66%_45%)]"
+                        ? "text-[#C8973B] border-b-2 border-[#C8973B]"
+                        : "text-[#1B2B6B] hover:text-[#C8973B]"
                     }`}
                   >
                     {link.label}
-                    {isActive && (
-                      <span className="absolute bottom-[-1px] right-2 left-2 h-[2.5px] bg-[hsl(37_66%_45%)] rounded-full" />
-                    )}
                   </Link>
                 );
               })}
             </nav>
 
-            {/* CTA Button */}
-            <div className="hidden md:flex items-center gap-2">
+            {/* CTA */}
+            <div className="hidden md:block">
               <Link
                 href="/volunteer"
-                className="inline-flex items-center border border-[hsl(37_66%_47%)] text-[hsl(37_66%_47%)] hover:bg-[hsl(37_66%_47%)] hover:text-white text-[12px] font-bold px-4 py-2 rounded-lg transition-colors gap-2"
-              >
-                تطوع
-              </Link>
-              <Link
-                href="/contact"
-                className="inline-flex items-center bg-[hsl(37_66%_47%)] hover:bg-[hsl(37_66%_40%)] text-white text-[12px] font-bold px-4 py-2.5 rounded-lg transition-colors shadow-sm gap-2"
+                className="bg-[#C8973B] text-white px-6 py-2.5 rounded-lg text-sm font-bold hover:bg-[#b8832a] active:scale-95 transition-all shadow-sm"
               >
                 انضم إلينا
               </Link>
             </div>
 
-            {/* Mobile Toggle */}
+            {/* Mobile toggle */}
             <button
-              className="md:hidden p-2 rounded-md text-[hsl(228_57%_22%)] hover:bg-muted transition-colors"
+              className="md:hidden p-2 rounded-lg text-[#1B2B6B] hover:bg-slate-100 transition-colors"
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label="القائمة"
             >
@@ -141,8 +119,8 @@ export function Navbar() {
 
         {/* Mobile Menu */}
         {mobileOpen && (
-          <div className="md:hidden border-t border-border bg-white">
-            <nav className="container mx-auto px-6 py-3 flex flex-col gap-0.5">
+          <div className="md:hidden border-t border-slate-100 bg-white">
+            <nav className="max-w-7xl mx-auto px-6 py-3 flex flex-col gap-1">
               {navLinks.map((link) => {
                 const isActive = location === link.href;
                 return (
@@ -150,10 +128,10 @@ export function Navbar() {
                     key={link.href}
                     href={link.href}
                     onClick={() => setMobileOpen(false)}
-                    className={`px-4 py-3 text-sm font-semibold rounded-lg transition-colors ${
+                    className={`px-4 py-3 text-sm font-bold rounded-xl transition-colors ${
                       isActive
-                        ? "text-[hsl(37_66%_45%)] bg-[hsl(37_66%_45%/0.07)]"
-                        : "text-[hsl(228_40%_30%)] hover:bg-muted"
+                        ? "text-[#C8973B] bg-[#C8973B]/08"
+                        : "text-[#1B2B6B] hover:bg-slate-50"
                     }`}
                   >
                     {link.label}
@@ -161,9 +139,9 @@ export function Navbar() {
                 );
               })}
               <Link
-                href="/contact"
+                href="/volunteer"
                 onClick={() => setMobileOpen(false)}
-                className="mt-3 flex items-center justify-center bg-[hsl(37_66%_47%)] text-white py-3 px-4 rounded-lg font-bold text-sm"
+                className="mt-3 flex items-center justify-center bg-[#C8973B] text-white py-3 px-4 rounded-xl font-bold text-sm"
               >
                 انضم إلينا
               </Link>

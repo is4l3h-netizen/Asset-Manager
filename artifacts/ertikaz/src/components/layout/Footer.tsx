@@ -49,9 +49,7 @@ export function Footer() {
   ].filter(s => s.href);
 
   return (
-    <footer className="bg-[hsl(228_57%_14%)] text-white">
-      {/* Gold top accent */}
-      <div className="h-1 bg-gradient-to-l from-[hsl(37_66%_47%)] via-[hsl(37_66%_55%)] to-transparent" />
+    <footer className="bg-[#1B2B6B] text-white border-t-4 border-[#C8973B]">
 
       <div className="container mx-auto px-6 py-16">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
