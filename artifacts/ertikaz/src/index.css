@@ -148,6 +148,35 @@
 }
 
 /* =============================================
+   STITCH DESIGN SYSTEM — "THE ANCHORED RESILIENCE"
+   ============================================= */
+
+/* Glassmorphism Navigation — Stitch */
+.glass-nav {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.82);
+}
+
+/* Stitch surface layers (no-border approach) */
+.surface-base    { background-color: #f8f9fc; }
+.surface-low     { background-color: #f2f3f6; }
+.surface-card    { background-color: #ffffff; }
+
+/* Stitch ambient shadow (editorial depth) */
+.stitch-shadow {
+  box-shadow: 0 4px 32px rgba(27, 43, 107, 0.06), 0 1px 4px rgba(27, 43, 107, 0.04);
+}
+.stitch-shadow-lg {
+  box-shadow: 0 12px 48px rgba(27, 43, 107, 0.10), 0 2px 8px rgba(27, 43, 107, 0.06);
+}
+.stitch-shadow:hover, .stitch-hover:hover {
+  box-shadow: 0 12px 40px rgba(27, 43, 107, 0.12), 0 2px 8px rgba(27, 43, 107, 0.06);
+  transform: translateY(-2px);
+  transition: all 0.25s ease;
+}
+
+/* =============================================
    GOVERNMENT-GRADE UTILITY CLASSES
    ============================================= */
 

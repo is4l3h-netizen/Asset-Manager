@@ -45,8 +45,8 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Main Header */}
-      <header className="sticky top-0 z-50 w-full bg-white shadow-[0_2px_16px_rgba(27,43,107,0.09)] border-b border-[hsl(220_18%_91%)]">
+      {/* Main Header — Glassmorphism (Stitch Design System) */}
+      <header className="sticky top-0 z-50 w-full glass-nav border-b border-white/40" style={{boxShadow:"0 4px 32px rgba(27,43,107,0.07)"}}>
         <div className="container mx-auto px-6">
           <div className="flex items-center justify-between h-[72px]">
 

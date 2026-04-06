@@ -116,7 +116,7 @@ export default function Home() {
       </section>
 
       {/* ===== PROGRAM AREAS ===== */}
-      <section className="bg-[hsl(220_20%_96%)] py-14">
+      <section className="surface-low py-14">
         <div className="container mx-auto px-6">
           <div className="text-center mb-10">
             <p className="text-[hsl(37_66%_47%)] text-xs font-bold tracking-widest uppercase mb-1">ما نقدمه</p>
@@ -127,7 +127,7 @@ export default function Home() {
               <Link
                 key={area.label}
                 href="/projects"
-                className="flex flex-col items-center gap-3 bg-white rounded-xl p-4 text-center hover:shadow-md hover:-translate-y-1 transition-all cursor-pointer border border-transparent hover:border-[hsl(228_57%_22%/0.1)] group"
+                className="flex flex-col items-center gap-3 surface-card rounded-xl p-4 text-center stitch-shadow stitch-hover transition-all cursor-pointer group"
               >
                 <div
                   className="w-12 h-12 rounded-xl flex items-center justify-center"
@@ -166,9 +166,9 @@ export default function Home() {
       </section>
 
       {/* ===== IMPACT STATS ===== */}
-      <section className="bg-white border-b border-[hsl(220_18%_91%)]">
+      <section className="surface-card">
         <div className="container mx-auto px-6">
-          <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x-reverse md:divide-x divide-[hsl(220_18%_91%)]">
+          <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x-reverse md:divide-x divide-[hsl(220_18%_6%/0.06)]">
             {[
               { icon: Users, value: statsLoading ? null : stats?.totalBeneficiaries, label: "مستفيد ومستفيدة", sub: "من برامجنا وأنشطتنا التوعوية", color: "hsl(228_57%_22%)" },
               { icon: Briefcase, value: statsLoading ? null : stats?.totalProjects, label: "مشروع ومبادرة مجتمعية", sub: "في مجال المخاطر والأزمات", color: "hsl(37_66%_47%)" },
@@ -197,7 +197,7 @@ export default function Home() {
       </section>
 
       {/* ===== ACTIVE PROJECTS ===== */}
-      <section className="py-16 bg-white">
+      <section className="py-16 surface-base">
         <div className="container mx-auto px-6">
           <div className="flex justify-between items-end mb-10">
             <div>
@@ -234,7 +234,7 @@ export default function Home() {
                   <Link
                     key={project.id}
                     href={`/projects/${project.id}`}
-                    className="group flex flex-col border border-[hsl(220_18%_92%)] rounded-xl p-5 hover:shadow-md hover:border-[hsl(228_57%_22%/0.2)] transition-all bg-white"
+                    className="group flex flex-col rounded-xl p-5 stitch-shadow stitch-hover transition-all surface-card"
                   >
                     <div className="flex items-center gap-2 mb-3">
                       <span className="text-[11px] font-bold bg-[hsl(228_57%_22%/0.07)] text-[hsl(228_57%_22%)] px-3 py-1 rounded-full">
@@ -313,12 +313,12 @@ export default function Home() {
       </section>
 
       {/* ===== PARTNERS STRIP ===== */}
-      <section className="bg-[hsl(220_20%_97%)] border-y border-[hsl(220_18%_91%)] py-8">
+      <section className="surface-low py-8">
         <div className="container mx-auto px-6">
           <p className="text-center text-xs text-[hsl(220_10%_55%)] font-bold tracking-widest uppercase mb-6">شركاؤنا والجهات الداعمة</p>
           <div className="flex flex-wrap justify-center items-center gap-6 lg:gap-10">
             {PARTNERS.map(p => (
-              <div key={p} className="bg-white border border-[hsl(220_18%_91%)] rounded-lg px-4 py-2.5 text-xs font-bold text-[hsl(228_57%_22%)] hover:border-[hsl(228_57%_22%/0.3)] transition-colors whitespace-nowrap shadow-sm">
+              <div key={p} className="surface-card stitch-shadow px-4 py-2.5 rounded-lg text-xs font-bold text-[hsl(228_57%_22%)] hover:text-[hsl(37_66%_45%)] transition-colors whitespace-nowrap">
                 {p}
               </div>
             ))}
@@ -327,7 +327,7 @@ export default function Home() {
       </section>
 
       {/* ===== JOIN US SECTION ===== */}
-      <section className="py-16 bg-[hsl(220_20%_97%)]">
+      <section className="py-16 surface-card">
         <div className="container mx-auto px-6">
           <div className="text-center mb-10">
             <p className="text-[hsl(37_66%_47%)] text-xs font-bold tracking-widest uppercase mb-1">شارك في الأثر</p>
@@ -340,7 +340,7 @@ export default function Home() {
             {JOIN_WAYS.map(({ icon: Icon, title, desc, cta, color, bg }) => (
               <div
                 key={title}
-                className="bg-white rounded-2xl p-7 border border-[hsl(220_18%_91%)] hover:shadow-md hover:border-[hsl(228_57%_22%/0.15)] transition-all flex flex-col"
+                className="surface-card rounded-2xl p-7 stitch-shadow stitch-hover transition-all flex flex-col"
               >
                 <div
                   className="w-12 h-12 rounded-xl flex items-center justify-center mb-5"
@@ -365,7 +365,7 @@ export default function Home() {
       </section>
 
       {/* ===== NEWS ===== */}
-      <section className="py-16 bg-white">
+      <section className="py-16 surface-low">
         <div className="container mx-auto px-6">
           <div className="flex justify-between items-end mb-10">
             <div>
@@ -393,7 +393,7 @@ export default function Home() {
               {featuredNews && (
                 <Link
                   href={`/news/${featuredNews.id}`}
-                  className="lg:col-span-3 group rounded-xl overflow-hidden border border-[hsl(220_18%_92%)] flex flex-col hover:shadow-lg transition-all"
+                  className="lg:col-span-3 group rounded-xl overflow-hidden surface-card stitch-shadow stitch-hover flex flex-col transition-all"
                 >
                   <div className="h-56 bg-[hsl(228_57%_22%/0.05)] relative overflow-hidden">
                     {featuredNews.imageUrl ? (
@@ -437,7 +437,7 @@ export default function Home() {
                   <Link
                     key={article.id}
                     href={`/news/${article.id}`}
-                    className="group flex gap-4 border border-[hsl(220_18%_92%)] rounded-xl p-4 hover:shadow-md hover:border-[hsl(228_57%_22%/0.2)] transition-all bg-white"
+                    className="group flex gap-4 rounded-xl p-4 stitch-shadow stitch-hover surface-card transition-all"
                   >
                     {article.imageUrl && (
                       <div className="w-20 h-20 rounded-lg overflow-hidden shrink-0">
