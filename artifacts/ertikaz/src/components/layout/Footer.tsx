@@ -2,6 +2,22 @@ import { Link } from "wouter";
 import { Phone, Mail, MapPin, Twitter, Linkedin, Facebook, Youtube, ExternalLink } from "lucide-react";
 import { useSiteSettings } from "@/hooks/useSiteSettings";
 
+function TikTokIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
+      <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.3 6.3 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V9.09a8.16 8.16 0 0 0 4.77 1.52V7.17a4.85 4.85 0 0 1-1.01-.48z" />
+    </svg>
+  );
+}
+
+function SnapchatIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
+      <path d="M12.166 2c1.731 0 4.087.534 5.604 2.818.531.797.58 1.617.58 2.24 0 .478-.038.957-.038 1.45.237.118.504.171.77.157.386-.024.769-.148 1.075-.4.128-.108.276-.152.418-.152.3 0 .582.2.582.495 0 .482-.635.91-1.303 1.133-.136.044-.273.08-.41.112.112.474.238.902.413 1.302.358.829.884 1.373 1.418 1.88.143.133.213.327.213.51 0 .557-.5 1.03-1.12 1.03-.12 0-.245-.02-.372-.06-1.26-.42-2.295-.547-2.964-.547-.085 0-.167.003-.247.008-.295.02-.534.086-.737.2l.009.092c.031.417-.048.842-.245 1.208-.434.813-1.28 1.267-2.205 1.267-.168 0-.339-.016-.51-.048a2.32 2.32 0 0 1-1.51 1.012c-.128.038-.26.057-.39.057-.453 0-.888-.22-1.17-.582l-.017-.02a2.32 2.32 0 0 1-1.483-.98 2.53 2.53 0 0 1-.514.057c-.925 0-1.77-.454-2.204-1.267a2.384 2.384 0 0 1-.237-1.3c-.2-.114-.44-.18-.735-.2a5.04 5.04 0 0 0-.247-.007c-.67 0-1.706.127-2.965.547a1.25 1.25 0 0 1-.371.06c-.62 0-1.12-.473-1.12-1.03 0-.183.07-.377.213-.51.533-.507 1.06-1.05 1.418-1.88.175-.4.301-.828.413-1.302-.138-.032-.274-.068-.41-.112C2.135 9.96 1.5 9.532 1.5 9.05c0-.295.283-.495.582-.495.142 0 .29.044.418.152.306.252.689.376 1.075.4.266.014.533-.039.77-.157 0-.493-.038-.972-.038-1.45 0-.623.049-1.443.58-2.24C6.404 2.534 8.76 2 12.166 2z"/>
+    </svg>
+  );
+}
+
 export function Footer() {
   const { settings } = useSiteSettings();
 
@@ -20,12 +36,16 @@ export function Footer() {
   const socialLinkedin = settings["social_linkedin"] || "";
   const socialFacebook = settings["social_facebook"] || "";
   const socialYoutube = settings["social_youtube"] || "";
+  const socialTiktok = settings["social_tiktok"] || "";
+  const socialSnapchat = settings["social_snapchat"] || "";
 
   const socials = [
     { icon: Twitter, label: "X / Twitter", href: socialTwitter },
     { icon: Linkedin, label: "LinkedIn", href: socialLinkedin },
     { icon: Facebook, label: "Facebook", href: socialFacebook },
     { icon: Youtube, label: "YouTube", href: socialYoutube },
+    { CustomIcon: TikTokIcon, label: "TikTok", href: socialTiktok },
+    { CustomIcon: SnapchatIcon, label: "Snapchat", href: socialSnapchat },
   ].filter(s => s.href);
 
   return (
@@ -54,7 +74,7 @@ export function Footer() {
             {/* Social Icons */}
             {socials.length > 0 && (
               <div className="flex items-center gap-2 mb-8">
-                {socials.map(({ icon: Icon, label, href }) => (
+                {socials.map(({ icon: Icon, CustomIcon, label, href }) => (
                   <a
                     key={label}
                     href={href}
@@ -63,13 +83,16 @@ export function Footer() {
                     aria-label={label}
                     className="w-9 h-9 rounded-lg bg-white/[0.07] hover:bg-[hsl(37_66%_47%)] flex items-center justify-center text-white/60 hover:text-white transition-all duration-200"
                   >
-                    <Icon className="w-4 h-4" />
+                    {CustomIcon
+                      ? <CustomIcon className="w-4 h-4" />
+                      : Icon ? <Icon className="w-4 h-4" /> : null
+                    }
                   </a>
                 ))}
               </div>
             )}
 
-            {/* NCNP Badge — clickable */}
+            {/* NCNP Badge */}
             <a
               href={ncnpUrl}
               target="_blank"
@@ -96,7 +119,7 @@ export function Footer() {
           </div>
 
           {/* Quick Links */}
-          <div className="md:col-span-3">
+          <div className="md:col-span-4">
             <h3 className="font-bold text-sm text-white mb-5 pb-3 border-b border-white/[0.10] flex items-center gap-2">
               <span className="w-1 h-4 bg-[hsl(37_66%_47%)] rounded-full" />
               روابط سريعة
@@ -104,10 +127,12 @@ export function Footer() {
             <ul className="space-y-3">
               {[
                 { href: "/", label: "الرئيسية" },
+                { href: "/about", label: "عن الجمعية" },
                 { href: "/projects", label: "المشاريع والمبادرات" },
                 { href: "/news", label: "المركز الإعلامي" },
                 { href: "/governance", label: "الحوكمة والشفافية" },
-                { href: "/admin", label: "لوحة التحكم" },
+                { href: "/volunteer", label: "تطوع معنا" },
+                { href: "/contact", label: "تواصل معنا" },
               ].map((link) => (
                 <li key={link.href}>
                   <Link
@@ -122,35 +147,8 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* External Links */}
-          <div className="md:col-span-2">
-            <h3 className="font-bold text-sm text-white mb-5 pb-3 border-b border-white/[0.10] flex items-center gap-2">
-              <span className="w-1 h-4 bg-[hsl(37_66%_47%)] rounded-full" />
-              روابط مفيدة
-            </h3>
-            <ul className="space-y-3">
-              {[
-                { label: "المركز الوطني للقطاع غير الربحي", href: "https://ncnp.gov.sa" },
-                { label: "الدفاع المدني السعودي", href: "https://www.cd.gov.sa" },
-                { label: "هيئة الهلال الأحمر السعودي", href: "https://www.srca.org.sa" },
-              ].map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-white/55 hover:text-[hsl(37_66%_60%)] text-sm transition-colors flex items-start gap-2 group"
-                  >
-                    <ExternalLink className="w-3 h-3 mt-0.5 shrink-0 text-white/30 group-hover:text-[hsl(37_66%_60%)] transition-colors" />
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
           {/* Contact */}
-          <div className="md:col-span-3">
+          <div className="md:col-span-4">
             <h3 className="font-bold text-sm text-white mb-5 pb-3 border-b border-white/[0.10] flex items-center gap-2">
               <span className="w-1 h-4 bg-[hsl(37_66%_47%)] rounded-full" />
               تواصل معنا

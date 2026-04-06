@@ -1,18 +1,27 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Phone, Mail, Twitter, Linkedin, Menu, X } from "lucide-react";
+import { useSiteSettings } from "@/hooks/useSiteSettings";
 
 const navLinks = [
   { href: "/", label: "الرئيسية" },
-  { href: "/projects", label: "المشاريع والمبادرات" },
-  { href: "/news", label: "المركز الإعلامي" },
-  { href: "/governance", label: "الحوكمة والشفافية" },
+  { href: "/about", label: "عن الجمعية" },
+  { href: "/projects", label: "المبادرات" },
+  { href: "/news", label: "الأخبار" },
+  { href: "/governance", label: "الحوكمة" },
+  { href: "/volunteer", label: "تطوع" },
   { href: "/contact", label: "تواصل معنا" },
 ];
 
 export function Navbar() {
   const [location] = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { settings } = useSiteSettings();
+
+  const contactPhone = settings["contact_phone"] || "+966 11 234 5678";
+  const contactEmail = settings["contact_email"] || "info@ertikaz.org.sa";
+  const socialTwitter = settings["social_twitter"] || "#";
+  const socialLinkedin = settings["social_linkedin"] || "#";
 
   return (
     <>
@@ -20,23 +29,31 @@ export function Navbar() {
       <div className="w-full bg-[hsl(228_57%_18%)] text-white/75 text-xs py-1.5 hidden md:block">
         <div className="container mx-auto px-6 flex items-center justify-between">
           <div className="flex items-center gap-5">
-            <a href="tel:+966112345678" className="flex items-center gap-1.5 hover:text-white transition-colors">
-              <Phone className="w-3 h-3" />
-              <span dir="ltr">+966 11 234 5678</span>
-            </a>
+            {contactPhone && (
+              <a href={`tel:${contactPhone}`} className="flex items-center gap-1.5 hover:text-white transition-colors">
+                <Phone className="w-3 h-3" />
+                <span dir="ltr">{contactPhone}</span>
+              </a>
+            )}
             <div className="w-px h-3 bg-white/20" />
-            <a href="mailto:info@ertikaz.org.sa" className="flex items-center gap-1.5 hover:text-white transition-colors">
-              <Mail className="w-3 h-3" />
-              <span>info@ertikaz.org.sa</span>
-            </a>
+            {contactEmail && (
+              <a href={`mailto:${contactEmail}`} className="flex items-center gap-1.5 hover:text-white transition-colors">
+                <Mail className="w-3 h-3" />
+                <span>{contactEmail}</span>
+              </a>
+            )}
           </div>
           <div className="flex items-center gap-3">
-            <a href="#" className="hover:text-white transition-colors" aria-label="X / Twitter">
-              <Twitter className="w-3 h-3" />
-            </a>
-            <a href="#" className="hover:text-white transition-colors" aria-label="LinkedIn">
-              <Linkedin className="w-3 h-3" />
-            </a>
+            {socialTwitter && socialTwitter !== "#" && (
+              <a href={socialTwitter} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors" aria-label="X / Twitter">
+                <Twitter className="w-3 h-3" />
+              </a>
+            )}
+            {socialLinkedin && socialLinkedin !== "#" && (
+              <a href={socialLinkedin} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors" aria-label="LinkedIn">
+                <Linkedin className="w-3 h-3" />
+              </a>
+            )}
             <div className="w-px h-3 bg-white/20" />
             <span className="text-white/70 text-[10px]">
               مسجلة بالمركز الوطني لتنمية القطاع غير الربحي
@@ -70,17 +87,17 @@ export function Navbar() {
             </Link>
 
             {/* Divider */}
-            <div className="hidden md:block w-px h-10 bg-[hsl(220_18%_88%)] mx-4" />
+            <div className="hidden md:block w-px h-10 bg-[hsl(220_18%_88%)] mx-3" />
 
             {/* Desktop Navigation */}
-            <nav className="hidden md:flex items-center flex-1">
+            <nav className="hidden md:flex items-center flex-1 gap-0.5">
               {navLinks.map((link) => {
                 const isActive = location === link.href;
                 return (
                   <Link
                     key={link.href}
                     href={link.href}
-                    className={`relative px-4 py-2 text-[13.5px] font-semibold rounded-md transition-all duration-200 ${
+                    className={`relative px-3 py-2 text-[13px] font-semibold rounded-md transition-all duration-200 ${
                       isActive
                         ? "text-[hsl(37_66%_45%)]"
                         : "text-[hsl(228_40%_30%)] hover:text-[hsl(37_66%_45%)]"
@@ -96,10 +113,16 @@ export function Navbar() {
             </nav>
 
             {/* CTA Button */}
-            <div className="hidden md:block">
+            <div className="hidden md:flex items-center gap-2">
+              <Link
+                href="/volunteer"
+                className="inline-flex items-center border border-[hsl(37_66%_47%)] text-[hsl(37_66%_47%)] hover:bg-[hsl(37_66%_47%)] hover:text-white text-[12px] font-bold px-4 py-2 rounded-lg transition-colors gap-2"
+              >
+                تطوع
+              </Link>
               <Link
                 href="/contact"
-                className="inline-flex items-center bg-[hsl(37_66%_47%)] hover:bg-[hsl(37_66%_40%)] text-white text-[13px] font-bold px-5 py-2.5 rounded-lg transition-colors shadow-sm gap-2"
+                className="inline-flex items-center bg-[hsl(37_66%_47%)] hover:bg-[hsl(37_66%_40%)] text-white text-[12px] font-bold px-4 py-2.5 rounded-lg transition-colors shadow-sm gap-2"
               >
                 انضم إلينا
               </Link>

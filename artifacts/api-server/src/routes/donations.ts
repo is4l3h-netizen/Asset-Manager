@@ -1,7 +1,8 @@
 import { Router, type IRouter } from "express";
-import { db, siteSettingsTable, projectsTable } from "@workspace/db";
-import { eq } from "drizzle-orm";
+import { db, siteSettingsTable, projectsTable, donationRecordsTable } from "@workspace/db";
+import { eq, desc, sum, count, sql } from "drizzle-orm";
 import { z } from "zod";
+import { requireAdminAuth } from "../middleware/adminAuth";
 
 const router: IRouter = Router();
 
@@ -11,6 +12,8 @@ const CreateDonationBody = z.object({
   currency: z.string().default("SAR"),
   donorName: z.string().min(1),
   donorEmail: z.string().email(),
+  donorPhone: z.string().optional(),
+  isAnonymous: z.boolean().optional().default(false),
   callbackUrl: z.string().url(),
 });
 
@@ -19,6 +22,7 @@ async function getSettings(): Promise<Record<string, string>> {
   return Object.fromEntries(rows.map(r => [r.key, r.value]));
 }
 
+// Create Moyasar payment + save pending record
 router.post("/donations/create", async (req, res): Promise<void> => {
   const parsed = CreateDonationBody.safeParse(req.body);
   if (!parsed.success) {
@@ -26,7 +30,7 @@ router.post("/donations/create", async (req, res): Promise<void> => {
     return;
   }
 
-  const { projectId, amount, currency, donorName, donorEmail, callbackUrl } = parsed.data;
+  const { projectId, amount, currency, donorName, donorEmail, donorPhone, isAnonymous, callbackUrl } = parsed.data;
 
   const settings = await getSettings();
   const secretKey = settings["moyasar_secret_key"] || "";
@@ -83,6 +87,20 @@ router.post("/donations/create", async (req, res): Promise<void> => {
       return;
     }
 
+    // Save pending donation record
+    await db.insert(donationRecordsTable).values({
+      projectId,
+      projectTitle: project.title,
+      donorName: isAnonymous ? "متبرع مجهول" : donorName,
+      donorEmail,
+      donorPhone: donorPhone || null,
+      amountSar: amount,
+      currency,
+      status: "pending",
+      moyasarPaymentId: moyasarData.id,
+      isAnonymous: isAnonymous ?? false,
+    });
+
     const paymentUrl =
       moyasarData?.source?.transaction_url ||
       moyasarData?.source?.url ||
@@ -100,6 +118,106 @@ router.post("/donations/create", async (req, res): Promise<void> => {
     console.error("Moyasar API error:", err);
     res.status(500).json({ error: "تعذّر الاتصال بمنصة ميسر" });
   }
+});
+
+// Moyasar webhook / callback — update donation status
+router.post("/donations/callback", async (req, res): Promise<void> => {
+  try {
+    const { id, status, source } = req.body as any;
+    if (id) {
+      await db.update(donationRecordsTable)
+        .set({
+          status: status === "paid" ? "paid" : status === "failed" ? "failed" : status,
+          paymentMethod: source?.type || null,
+          moyasarTransactionId: source?.transaction_url || null,
+        })
+        .where(eq(donationRecordsTable.moyasarPaymentId, id));
+    }
+    res.json({ ok: true });
+  } catch (err) {
+    console.error("Callback error:", err);
+    res.status(500).json({ error: "Callback processing failed" });
+  }
+});
+
+// Admin: list donations with filters/pagination
+router.get("/admin/donations", requireAdminAuth, async (req, res): Promise<void> => {
+  const page = Math.max(1, parseInt(String(req.query.page || "1")));
+  const limit = Math.min(100, parseInt(String(req.query.limit || "20")));
+  const offset = (page - 1) * limit;
+  const status = req.query.status as string | undefined;
+
+  const allRecords = await db.select().from(donationRecordsTable)
+    .orderBy(desc(donationRecordsTable.createdAt));
+
+  const filtered = status && status !== "all"
+    ? allRecords.filter(r => r.status === status)
+    : allRecords;
+
+  const total = filtered.length;
+  const items = filtered.slice(offset, offset + limit);
+
+  // Summary stats
+  const paid = allRecords.filter(r => r.status === "paid");
+  const totalAmountSar = paid.reduce((acc, r) => acc + r.amountSar, 0);
+  const byProject: Record<string, { title: string; count: number; amount: number }> = {};
+  for (const r of paid) {
+    const key = String(r.projectId || "general");
+    if (!byProject[key]) byProject[key] = { title: r.projectTitle || "عام", count: 0, amount: 0 };
+    byProject[key].count++;
+    byProject[key].amount += r.amountSar;
+  }
+
+  res.json({
+    items,
+    total,
+    page,
+    limit,
+    stats: {
+      totalDonations: allRecords.length,
+      paidDonations: paid.length,
+      totalAmountSar,
+      byProject: Object.values(byProject).sort((a, b) => b.amount - a.amount),
+    },
+  });
+});
+
+// Admin: update donation status
+router.patch("/admin/donations/:id", requireAdminAuth, async (req, res): Promise<void> => {
+  const id = parseInt(req.params.id);
+  const { status, notes } = req.body as { status?: string; notes?: string };
+  await db.update(donationRecordsTable)
+    .set({ ...(status ? { status } : {}), ...(notes !== undefined ? { notes } : {}) })
+    .where(eq(donationRecordsTable.id, id));
+  res.json({ success: true });
+});
+
+// Admin: export donations as CSV (XLSX-compatible)
+router.get("/admin/donations/export", requireAdminAuth, async (req, res): Promise<void> => {
+  const records = await db.select().from(donationRecordsTable)
+    .orderBy(desc(donationRecordsTable.createdAt));
+
+  // Build CSV with BOM for Excel Arabic support
+  const headers = ["#", "اسم المتبرع", "البريد الإلكتروني", "الهاتف", "المبلغ (ريال)", "العملة", "المشروع", "حالة الدفع", "طريقة الدفع", "رقم العملية", "التاريخ"];
+  const rows = records.map((r, i) => [
+    i + 1,
+    r.isAnonymous ? "مجهول" : r.donorName,
+    r.isAnonymous ? "—" : r.donorEmail,
+    r.donorPhone || "—",
+    r.amountSar,
+    r.currency,
+    r.projectTitle || "—",
+    r.status === "paid" ? "مدفوع" : r.status === "failed" ? "فشل" : r.status === "pending" ? "معلق" : r.status,
+    r.paymentMethod || "—",
+    r.moyasarPaymentId || "—",
+    new Date(r.createdAt).toLocaleDateString("ar-SA"),
+  ]);
+
+  const csvContent = "\uFEFF" + [headers, ...rows].map(row => row.map(c => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
+
+  res.setHeader("Content-Type", "text/csv; charset=utf-8");
+  res.setHeader("Content-Disposition", `attachment; filename="donations_${new Date().toISOString().slice(0,10)}.csv"`);
+  res.send(csvContent);
 });
 
 export default router;

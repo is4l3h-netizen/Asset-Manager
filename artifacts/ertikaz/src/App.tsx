@@ -4,12 +4,14 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Layout } from "@/components/layout/Layout";
 import Home from "@/pages/Home";
+import About from "@/pages/About";
 import Projects from "@/pages/Projects";
 import ProjectDetail from "@/pages/ProjectDetail";
 import News from "@/pages/News";
 import NewsDetail from "@/pages/NewsDetail";
 import Governance from "@/pages/Governance";
 import Contact from "@/pages/Contact";
+import Volunteer from "@/pages/Volunteer";
 import Admin from "@/pages/Admin";
 import NotFound from "@/pages/not-found";
 import CmsInjector from "@/components/CmsInjector";
@@ -21,11 +23,13 @@ function PublicRoutes() {
     <Layout>
       <Switch>
         <Route path="/" component={Home} />
+        <Route path="/about" component={About} />
         <Route path="/projects" component={Projects} />
         <Route path="/projects/:id" component={ProjectDetail} />
         <Route path="/news" component={News} />
         <Route path="/news/:id" component={NewsDetail} />
         <Route path="/governance" component={Governance} />
+        <Route path="/volunteer" component={Volunteer} />
         <Route path="/contact" component={Contact} />
         <Route component={NotFound} />
       </Switch>

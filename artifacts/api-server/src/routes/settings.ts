@@ -43,6 +43,31 @@ const DEFAULT_SETTINGS = [
   { key: "moyasar_stc_pay", value: "false", label: "تفعيل STC Pay", group: "moyasar" },
   { key: "moyasar_default_amount", value: "100", label: "المبلغ الافتراضي للتبرع (ريال)", group: "moyasar" },
   { key: "moyasar_currency", value: "SAR", label: "العملة", group: "moyasar" },
+
+  // Social — TikTok & Snapchat
+  { key: "social_tiktok", value: "", label: "رابط تيك توك", group: "social" },
+  { key: "social_snapchat", value: "", label: "رابط سناب شات", group: "social" },
+
+  // About page content
+  { key: "about_vision", value: "أن نكون المرجع الوطني الأول في مجال إدارة المخاطر والأزمات، ونُسهم في بناء مجتمع سعودي أكثر أماناً ومرونة.", label: "الرؤية", group: "about" },
+  { key: "about_mission", value: "تمكين القطاعات الحكومية والخاصة والمجتمعية من بناء قدرات وطنية متخصصة في إدارة المخاطر والأزمات من خلال البرامج التدريبية والبحث العلمي والشراكات الاستراتيجية.", label: "الرسالة", group: "about" },
+  { key: "about_values", value: "المسؤولية المجتمعية|الشفافية والنزاهة|التميز والابتكار|الشراكة والتعاون|الاستدامة", label: "القيم (مفصولة بـ |)", group: "about" },
+  { key: "about_goals", value: "تطوير الكوادر الوطنية في مجال إدارة المخاطر والأزمات|نشر ثقافة الوعي بالسلامة والجاهزية|إعداد الأبحاث والدراسات المتخصصة|تعزيز الشراكات مع الجهات ذات الصلة|المساهمة في تحقيق أهداف رؤية 2030", label: "الأهداف (مفصولة بـ |)", group: "about" },
+  { key: "about_strategic_objectives", value: "بناء شبكة وطنية من الخبراء المعتمدين في إدارة المخاطر والأزمات|تطوير إطار وطني لتقييم المخاطر في القطاعات الحيوية|إطلاق منصة رقمية متكاملة لإدارة المخاطر المؤسسية|تأسيس مركز وطني للأبحاث في مجال الأمن المجتمعي|توسيع الشراكات الدولية مع المنظمات المتخصصة", label: "الأهداف الاستراتيجية (مفصولة بـ |)", group: "about" },
+  { key: "about_work_areas", value: "تقييم المخاطر المؤسسية|إدارة الأزمات والطوارئ|التدريب وبناء القدرات|البحث والدراسات المتخصصة|الشراكات المجتمعية والحكومية|خطط استمرارية الأعمال", label: "مجالات العمل (مفصولة بـ |)", group: "about" },
+  { key: "about_chairman_name", value: "د. محمد بن عبدالله الغامدي", label: "اسم رئيس مجلس الإدارة", group: "about" },
+  { key: "about_chairman_title", value: "رئيس مجلس إدارة جمعية ارتكاز", label: "لقب رئيس مجلس الإدارة", group: "about" },
+  { key: "about_chairman_message", value: "بسم الله الرحمن الرحيم، يسعدني أن أُرحّب بكم في منصة جمعية ارتكاز للمخاطر والأزمات، الجمعية التي أُسست لتكون صرحاً وطنياً راسخاً في مجال إدارة المخاطر والأزمات. إننا في ارتكاز نؤمن إيماناً راسخاً بأن بناء مجتمع آمن ومرن لا يتحقق إلا بتضافر الجهود وتكاتف الطاقات، ونسعى جاهدين إلى أن نكون شركاء حقيقيين في مسيرة التنمية الوطنية.", label: "كلمة رئيس مجلس الإدارة", group: "about" },
+  { key: "about_chairman_image", value: "", label: "صورة رئيس مجلس الإدارة", group: "about" },
+  { key: "about_board_members", value: "[]", label: "أعضاء مجلس الإدارة (JSON)", group: "about" },
+  { key: "about_team_members", value: "[]", label: "فريق العمل التنفيذي (JSON)", group: "about" },
+
+  // Volunteer system
+  { key: "volunteer_enabled", value: "true", label: "تفعيل نظام التطوع", group: "volunteer" },
+  { key: "volunteer_page_title", value: "تطوّع معنا", label: "عنوان صفحة التطوع", group: "volunteer" },
+  { key: "volunteer_page_intro", value: "كن جزءاً من رحلتنا نحو مجتمع أكثر أماناً ومرونة. نرحّب بالمتطوعين من مختلف التخصصات.", label: "مقدمة صفحة التطوع", group: "volunteer" },
+  { key: "volunteer_benefits", value: "شهادة تطوع معتمدة|تطوير المهارات المهنية|الانضمام لشبكة خبراء متخصصة|المشاركة في فعاليات وورش العمل", label: "مزايا التطوع (مفصولة بـ |)", group: "volunteer" },
+  { key: "volunteer_areas", value: "التدريب والتعليم|البحث والدراسات|التوعية المجتمعية|الإدارة والتنظيم|التقنية والرقمنة|الإعلام والتواصل", label: "مجالات التطوع (مفصولة بـ |)", group: "volunteer" },
 ];
 
 async function ensureDefaults() {

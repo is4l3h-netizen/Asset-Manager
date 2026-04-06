@@ -1,0 +1,284 @@
+import { Link } from "wouter";
+import { Target, Eye, Heart, BookOpen, Users, Star, ChevronLeft, CheckCircle2, Building2, Award } from "lucide-react";
+import { useSiteSettings } from "@/hooks/useSiteSettings";
+
+interface BoardMember {
+  id?: string;
+  name: string;
+  title: string;
+  image?: string;
+}
+
+export default function About() {
+  const { settings } = useSiteSettings();
+
+  const vision = settings["about_vision"] || "أن نكون المرجع الوطني الأول في مجال إدارة المخاطر والأزمات.";
+  const mission = settings["about_mission"] || "تمكين القطاعات الحكومية والخاصة والمجتمعية من بناء قدرات وطنية متخصصة في إدارة المخاطر والأزمات.";
+  const valuesRaw = settings["about_values"] || "المسؤولية المجتمعية|الشفافية والنزاهة|التميز والابتكار|الشراكة والتعاون|الاستدامة";
+  const goalsRaw = settings["about_goals"] || "تطوير الكوادر الوطنية|نشر ثقافة الوعي|إعداد الأبحاث والدراسات|تعزيز الشراكات";
+  const strategicRaw = settings["about_strategic_objectives"] || "بناء شبكة وطنية من الخبراء|تطوير إطار وطني لتقييم المخاطر|إطلاق منصة رقمية متكاملة";
+  const workAreasRaw = settings["about_work_areas"] || "تقييم المخاطر المؤسسية|إدارة الأزمات والطوارئ|التدريب وبناء القدرات|البحث والدراسات المتخصصة";
+  const chairmanName = settings["about_chairman_name"] || "د. محمد بن عبدالله الغامدي";
+  const chairmanTitle = settings["about_chairman_title"] || "رئيس مجلس إدارة جمعية ارتكاز";
+  const chairmanMessage = settings["about_chairman_message"] || "بسم الله الرحمن الرحيم، يسعدني أن أُرحّب بكم في منصة جمعية ارتكاز للمخاطر والأزمات.";
+  const chairmanImage = settings["about_chairman_image"] || "";
+
+  const boardMembersRaw = settings["about_board_members"] || "[]";
+  const teamMembersRaw = settings["about_team_members"] || "[]";
+
+  let boardMembers: BoardMember[] = [];
+  let teamMembers: BoardMember[] = [];
+  try { boardMembers = JSON.parse(boardMembersRaw); } catch {}
+  try { teamMembers = JSON.parse(teamMembersRaw); } catch {}
+
+  const values = valuesRaw.split("|").filter(Boolean);
+  const goals = goalsRaw.split("|").filter(Boolean);
+  const strategic = strategicRaw.split("|").filter(Boolean);
+  const workAreas = workAreasRaw.split("|").filter(Boolean);
+
+  const valueIcons = [Heart, Star, Target, Users, BookOpen, Award];
+  const workAreaIcons = [Target, Building2, BookOpen, Award, Users, Star];
+
+  return (
+    <div className="min-h-screen bg-[hsl(220_18%_97%)]" dir="rtl">
+
+      {/* Hero Banner */}
+      <section className="relative bg-gradient-to-bl from-[hsl(228_57%_14%)] via-[hsl(228_57%_20%)] to-[hsl(228_57%_27%)] py-20 overflow-hidden">
+        <div className="absolute inset-0 opacity-5">
+          <div className="absolute top-10 right-10 w-64 h-64 rounded-full bg-white" />
+          <div className="absolute bottom-10 left-10 w-40 h-40 rounded-full bg-[hsl(37_66%_47%)]" />
+        </div>
+        <div className="container mx-auto px-6 relative z-10">
+          {/* Breadcrumb */}
+          <nav className="flex items-center gap-2 text-white/50 text-sm mb-8">
+            <Link href="/" className="hover:text-white transition-colors">الرئيسية</Link>
+            <ChevronLeft className="w-4 h-4" />
+            <span className="text-white">عن الجمعية</span>
+          </nav>
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 bg-[hsl(37_66%_47%/0.15)] border border-[hsl(37_66%_47%/0.30)] rounded-full px-4 py-1.5 mb-6">
+              <span className="w-2 h-2 rounded-full bg-[hsl(37_66%_60%)]" />
+              <span className="text-[hsl(37_66%_70%)] text-xs font-semibold">نتعرف عليكم</span>
+            </div>
+            <h1 className="text-4xl md:text-5xl font-black text-white leading-tight mb-4">
+              عن جمعية <span className="text-[hsl(37_66%_60%)]">ارتكاز</span>
+            </h1>
+            <p className="text-white/65 text-lg leading-relaxed">
+              جمعية سعودية غير ربحية رائدة في مجال إدارة المخاطر والأزمات، تسعى إلى بناء مجتمع آمن ومرن.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Vision & Mission */}
+      <section className="py-20">
+        <div className="container mx-auto px-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {/* Vision */}
+            <div className="bg-white rounded-2xl p-8 border border-[hsl(220_18%_90%)] shadow-sm">
+              <div className="w-14 h-14 rounded-xl bg-[hsl(228_57%_22%)] flex items-center justify-center mb-6">
+                <Eye className="w-7 h-7 text-white" />
+              </div>
+              <h2 className="text-2xl font-black text-[hsl(228_57%_22%)] mb-4">رؤيتنا</h2>
+              <p className="text-[hsl(220_10%_38%)] text-base leading-relaxed">{vision}</p>
+            </div>
+            {/* Mission */}
+            <div className="bg-[hsl(228_57%_22%)] rounded-2xl p-8 shadow-sm">
+              <div className="w-14 h-14 rounded-xl bg-white/[0.12] flex items-center justify-center mb-6">
+                <Target className="w-7 h-7 text-[hsl(37_66%_60%)]" />
+              </div>
+              <h2 className="text-2xl font-black text-white mb-4">رسالتنا</h2>
+              <p className="text-white/70 text-base leading-relaxed">{mission}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Values */}
+      <section className="py-16 bg-white">
+        <div className="container mx-auto px-6">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-black text-[hsl(228_57%_22%)] mb-3">قيمنا</h2>
+            <div className="w-16 h-1 bg-[hsl(37_66%_47%)] mx-auto rounded-full" />
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5">
+            {values.map((value, i) => {
+              const Icon = valueIcons[i % valueIcons.length];
+              return (
+                <div key={i} className="text-center p-6 rounded-2xl bg-[hsl(220_18%_97%)] border border-[hsl(220_18%_90%)] hover:border-[hsl(37_66%_47%)] hover:shadow-md transition-all group">
+                  <div className="w-12 h-12 rounded-full bg-[hsl(37_66%_47%/0.10)] group-hover:bg-[hsl(37_66%_47%)] flex items-center justify-center mx-auto mb-3 transition-colors">
+                    <Icon className="w-6 h-6 text-[hsl(37_66%_47%)] group-hover:text-white transition-colors" />
+                  </div>
+                  <p className="text-sm font-bold text-[hsl(228_40%_25%)]">{value}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Goals */}
+      <section className="py-16">
+        <div className="container mx-auto px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+            <div>
+              <h2 className="text-3xl font-black text-[hsl(228_57%_22%)] mb-3">أهدافنا</h2>
+              <div className="w-12 h-1 bg-[hsl(37_66%_47%)] rounded-full mb-8" />
+              <ul className="space-y-4">
+                {goals.map((goal, i) => (
+                  <li key={i} className="flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-[hsl(37_66%_47%)] shrink-0 mt-0.5" />
+                    <span className="text-[hsl(220_10%_35%)] leading-relaxed">{goal}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h2 className="text-3xl font-black text-[hsl(228_57%_22%)] mb-3">أهدافنا الاستراتيجية</h2>
+              <div className="w-12 h-1 bg-[hsl(37_66%_47%)] rounded-full mb-8" />
+              <ul className="space-y-4">
+                {strategic.map((item, i) => (
+                  <li key={i} className="flex items-start gap-3 p-4 bg-white rounded-xl border border-[hsl(220_18%_90%)]">
+                    <span className="w-7 h-7 rounded-full bg-[hsl(228_57%_22%)] text-white text-xs font-black flex items-center justify-center shrink-0 mt-0.5">
+                      {i + 1}
+                    </span>
+                    <span className="text-[hsl(220_10%_35%)] leading-relaxed">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Work Areas */}
+      <section className="py-16 bg-[hsl(228_57%_22%)]">
+        <div className="container mx-auto px-6">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-black text-white mb-3">مجالات عملنا</h2>
+            <div className="w-16 h-1 bg-[hsl(37_66%_47%)] mx-auto rounded-full" />
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-5">
+            {workAreas.map((area, i) => {
+              const Icon = workAreaIcons[i % workAreaIcons.length];
+              return (
+                <div key={i} className="bg-white/[0.06] border border-white/10 rounded-2xl p-6 hover:bg-white/[0.10] hover:border-[hsl(37_66%_47%/0.50)] transition-all">
+                  <Icon className="w-8 h-8 text-[hsl(37_66%_60%)] mb-3" />
+                  <p className="text-white font-bold">{area}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Chairman's Message */}
+      <section className="py-20 bg-white">
+        <div className="container mx-auto px-6">
+          <div className="max-w-4xl mx-auto">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl font-black text-[hsl(228_57%_22%)] mb-3">كلمة رئيس مجلس الإدارة</h2>
+              <div className="w-16 h-1 bg-[hsl(37_66%_47%)] mx-auto rounded-full" />
+            </div>
+            <div className="bg-[hsl(220_18%_97%)] rounded-2xl p-8 md:p-12 border border-[hsl(220_18%_90%)] flex flex-col md:flex-row gap-10 items-start">
+              <div className="shrink-0 text-center md:text-right">
+                <div className="w-28 h-28 rounded-full overflow-hidden bg-[hsl(220_18%_88%)] mx-auto md:mx-0 mb-4 border-4 border-[hsl(37_66%_47%)]">
+                  {chairmanImage ? (
+                    <img src={chairmanImage} alt={chairmanName} className="w-full h-full object-cover" />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center bg-[hsl(228_57%_22%)] text-white">
+                      <Users className="w-10 h-10 opacity-60" />
+                    </div>
+                  )}
+                </div>
+                <p className="font-black text-[hsl(228_57%_22%)] text-sm">{chairmanName}</p>
+                <p className="text-[hsl(220_10%_45%)] text-xs mt-1">{chairmanTitle}</p>
+              </div>
+              <div className="flex-1">
+                <div className="text-[hsl(37_66%_47%)] text-6xl font-black leading-none mb-2 opacity-30">"</div>
+                <p className="text-[hsl(220_10%_30%)] leading-loose text-base whitespace-pre-line">{chairmanMessage}</p>
+                <div className="text-[hsl(37_66%_47%)] text-6xl font-black leading-none text-left mt-2 opacity-30">"</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Board of Directors */}
+      {boardMembers.length > 0 && (
+        <section className="py-16">
+          <div className="container mx-auto px-6">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl font-black text-[hsl(228_57%_22%)] mb-3">مجلس الإدارة</h2>
+              <div className="w-16 h-1 bg-[hsl(37_66%_47%)] mx-auto rounded-full" />
+            </div>
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+              {boardMembers.map((member, i) => (
+                <MemberCard key={i} member={member} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Executive Team */}
+      {teamMembers.length > 0 && (
+        <section className={`py-16 ${boardMembers.length > 0 ? "bg-white" : ""}`}>
+          <div className="container mx-auto px-6">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl font-black text-[hsl(228_57%_22%)] mb-3">الفريق التنفيذي</h2>
+              <div className="w-16 h-1 bg-[hsl(37_66%_47%)] mx-auto rounded-full" />
+            </div>
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+              {teamMembers.map((member, i) => (
+                <MemberCard key={i} member={member} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* CTA */}
+      <section className="py-16 bg-gradient-to-bl from-[hsl(228_57%_14%)] to-[hsl(228_57%_22%)]">
+        <div className="container mx-auto px-6 text-center">
+          <h2 className="text-3xl font-black text-white mb-4">كن جزءاً من رحلتنا</h2>
+          <p className="text-white/65 text-lg mb-8 max-w-xl mx-auto">
+            انضم إلى شبكتنا من المتطوعين والشركاء وساهم في بناء مجتمع أكثر أماناً.
+          </p>
+          <div className="flex items-center justify-center gap-4 flex-wrap">
+            <Link
+              href="/volunteer"
+              className="inline-flex items-center bg-[hsl(37_66%_47%)] hover:bg-[hsl(37_66%_40%)] text-white font-bold px-7 py-3 rounded-xl transition-colors"
+            >
+              تطوع معنا
+            </Link>
+            <Link
+              href="/contact"
+              className="inline-flex items-center border border-white/30 hover:border-white/60 text-white font-bold px-7 py-3 rounded-xl transition-colors"
+            >
+              تواصل معنا
+            </Link>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+function MemberCard({ member }: { member: BoardMember }) {
+  return (
+    <div className="bg-white rounded-2xl p-6 border border-[hsl(220_18%_90%)] shadow-sm text-center hover:shadow-md hover:border-[hsl(37_66%_47%/0.30)] transition-all">
+      <div className="w-20 h-20 rounded-full overflow-hidden bg-[hsl(220_18%_88%)] mx-auto mb-4 border-2 border-[hsl(37_66%_47%/0.20)]">
+        {member.image ? (
+          <img src={member.image} alt={member.name} className="w-full h-full object-cover" />
+        ) : (
+          <div className="w-full h-full flex items-center justify-center bg-[hsl(228_57%_22%)] text-white">
+            <Users className="w-8 h-8 opacity-50" />
+          </div>
+        )}
+      </div>
+      <p className="font-black text-[hsl(228_57%_22%)] text-sm mb-1">{member.name}</p>
+      <p className="text-[hsl(220_10%_45%)] text-xs">{member.title}</p>
+    </div>
+  );
+}

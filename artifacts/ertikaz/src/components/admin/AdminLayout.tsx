@@ -3,7 +3,8 @@ import { Link, useLocation } from "wouter";
 import {
   LayoutDashboard, Briefcase, FileText, FolderOpen,
   Mail, Users, Settings, ChevronLeft,
-  Shield, ExternalLink, Menu, X, LogOut
+  Shield, ExternalLink, Menu, X, LogOut,
+  HeartHandshake, HandCoins
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
@@ -33,6 +34,8 @@ const NAV_GROUPS: { label?: string; items: NavItem[] }[] = [
     label: "التشغيل",
     items: [
       { icon: Mail, label: "صندوق الرسائل", value: "contact" },
+      { icon: HandCoins, label: "التبرعات", value: "donations" },
+      { icon: HeartHandshake, label: "المتطوعون", value: "volunteers" },
       { icon: Users, label: "المستخدمون", value: "users" },
     ],
   },

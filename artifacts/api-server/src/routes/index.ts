@@ -11,6 +11,7 @@ import governanceSectionsRouter from "./governanceSections";
 import sitemapRouter from "./sitemap";
 import storageRouter from "./storage";
 import donationsRouter from "./donations";
+import volunteersRouter from "./volunteers";
 
 const router: IRouter = Router();
 
@@ -26,5 +27,6 @@ router.use(governanceSectionsRouter);
 router.use(sitemapRouter);
 router.use(storageRouter);
 router.use(donationsRouter);
+router.use(volunteersRouter);
 
 export default router;
