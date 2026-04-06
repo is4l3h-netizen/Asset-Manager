@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Link, useLocation } from "wouter";
-import { Phone, Mail, Twitter, Linkedin, Share2, Menu, X } from "lucide-react";
+import { Phone, Mail, Twitter, Linkedin, Share2, Menu, X, ChevronDown, Heart } from "lucide-react";
 import { useSiteSettings } from "@/hooks/useSiteSettings";
+import DonationModal from "@/components/DonationModal";
 
 const navLinks = [
   { href: "/",          label: "الرئيسية" },
@@ -12,15 +13,38 @@ const navLinks = [
   { href: "/contact",   label: "اتصل بنا" },
 ];
 
+const DONATE_AMOUNTS = [50, 100, 200, 500, 1000];
+
 export function Navbar() {
   const [location] = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [donationOpen, setDonationOpen] = useState(false);
+  const [donationAmount, setDonationAmount] = useState<number | null>(null);
+  const dropdownRef = useRef<HTMLDivElement>(null);
   const { settings } = useSiteSettings();
 
   const contactPhone = settings["contact_phone"] || "+966 11 000 0000";
   const contactEmail = settings["contact_email"] || "info@ertikaz.org.sa";
   const socialTwitter = settings["social_twitter"] || "";
   const socialLinkedin = settings["social_linkedin"] || "";
+  const siteName = settings["site_name"] || "ارتكاز";
+  const siteTagline = settings["site_tagline"] || "للمخاطر والأزمات";
+
+  useEffect(() => {
+    function handleClickOutside(e: MouseEvent) {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setDonationOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  const handleDonateSelect = (amount: number) => {
+    setDonationAmount(amount);
+    setDonationOpen(false);
+    setMobileOpen(false);
+  };
 
   return (
     <>
@@ -69,9 +93,9 @@ export function Navbar() {
               </div>
               <div className="flex flex-col leading-none">
                 <span className="font-black text-[18px] text-[#1B2B6B] group-hover:text-[#C8973B] transition-colors">
-                  ارْتِكـاز
+                  {siteName.split(" ")[0] || "ارتكاز"}
                 </span>
-                <span className="text-[11px] text-slate-400 mt-0.5">للمخاطر والأزمات</span>
+                <span className="text-[11px] text-slate-400 mt-0.5">{siteTagline}</span>
               </div>
             </Link>
 
@@ -95,14 +119,52 @@ export function Navbar() {
               })}
             </nav>
 
-            {/* CTA */}
-            <div className="hidden md:block">
+            {/* CTA Buttons */}
+            <div className="hidden md:flex items-center gap-3">
               <Link
                 href="/volunteer"
-                className="bg-[#C8973B] text-white px-6 py-2.5 rounded-lg text-sm font-bold hover:bg-[#b8832a] active:scale-95 transition-all shadow-sm"
+                className="border border-[#1B2B6B]/20 text-[#1B2B6B] px-5 py-2.5 rounded-lg text-sm font-bold hover:bg-[#1B2B6B]/5 transition-all"
               >
                 بوابة التطوع
               </Link>
+
+              {/* ادعمنا Dropdown */}
+              <div className="relative" ref={dropdownRef}>
+                <button
+                  onClick={() => setDonationOpen(!donationOpen)}
+                  className="bg-[#C8973B] text-white px-5 py-2.5 rounded-lg text-sm font-bold hover:bg-[#b8832a] active:scale-95 transition-all shadow-sm flex items-center gap-1.5"
+                >
+                  <Heart className="w-4 h-4" />
+                  ادعمنا
+                  <ChevronDown className={`w-3.5 h-3.5 transition-transform ${donationOpen ? "rotate-180" : ""}`} />
+                </button>
+
+                {donationOpen && (
+                  <div className="absolute top-full mt-2 left-0 w-52 bg-white rounded-2xl shadow-2xl border border-slate-100 z-50 overflow-hidden animate-in fade-in slide-in-from-top-2 duration-150">
+                    <div className="p-1.5">
+                      <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest px-3 py-2">اختر مبلغ التبرع</p>
+                      {DONATE_AMOUNTS.map(amount => (
+                        <button
+                          key={amount}
+                          onClick={() => handleDonateSelect(amount)}
+                          className="w-full text-right px-3 py-2.5 text-sm font-bold text-[#1B2B6B] hover:bg-[#C8973B]/10 hover:text-[#C8973B] rounded-xl transition-colors flex items-center justify-between group"
+                        >
+                          <span>{amount.toLocaleString("ar-SA")} ريال</span>
+                          <ChevronDown className="w-3 h-3 -rotate-90 opacity-0 group-hover:opacity-100 transition-opacity" />
+                        </button>
+                      ))}
+                      <div className="border-t border-slate-100 mt-1 pt-1">
+                        <button
+                          onClick={() => handleDonateSelect(0)}
+                          className="w-full text-right px-3 py-2.5 text-sm font-bold text-[#C8973B] hover:bg-[#C8973B]/10 rounded-xl transition-colors"
+                        >
+                          مبلغ مخصص ✦
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
             </div>
 
             {/* Mobile toggle */}
@@ -140,14 +202,55 @@ export function Navbar() {
               <Link
                 href="/volunteer"
                 onClick={() => setMobileOpen(false)}
-                className="mt-3 flex items-center justify-center bg-[#C8973B] text-white py-3 px-4 rounded-xl font-bold text-sm"
+                className="mt-2 flex items-center justify-center border border-[#1B2B6B]/20 text-[#1B2B6B] py-3 px-4 rounded-xl font-bold text-sm"
               >
                 بوابة التطوع
               </Link>
+              <button
+                onClick={() => { setDonationOpen(!donationOpen); }}
+                className="mt-1 flex items-center justify-center bg-[#C8973B] text-white py-3 px-4 rounded-xl font-bold text-sm gap-2"
+              >
+                <Heart className="w-4 h-4" />
+                ادعمنا
+                <ChevronDown className={`w-4 h-4 transition-transform ${donationOpen ? "rotate-180" : ""}`} />
+              </button>
+              {donationOpen && (
+                <div className="bg-[#F2F3F6] rounded-xl p-2 space-y-1">
+                  {DONATE_AMOUNTS.map(amount => (
+                    <button
+                      key={amount}
+                      onClick={() => handleDonateSelect(amount)}
+                      className="w-full text-right px-3 py-2 text-sm font-bold text-[#1B2B6B] hover:bg-white rounded-lg transition-colors"
+                    >
+                      {amount.toLocaleString("ar-SA")} ريال
+                    </button>
+                  ))}
+                  <button
+                    onClick={() => handleDonateSelect(0)}
+                    className="w-full text-right px-3 py-2 text-sm font-bold text-[#C8973B] hover:bg-white rounded-lg transition-colors"
+                  >
+                    مبلغ مخصص
+                  </button>
+                </div>
+              )}
             </nav>
           </div>
         )}
       </header>
+
+      {/* Donation Modal */}
+      {donationAmount !== null && (
+        <DonationModal
+          open
+          onClose={() => setDonationAmount(null)}
+          project={{
+            id: 0,
+            title: "دعم الجمعية",
+            description: "تبرع عام لدعم أنشطة وبرامج جمعية ارتكاز للمخاطر والأزمات",
+            donationAmount: donationAmount || undefined,
+          }}
+        />
+      )}
     </>
   );
 }

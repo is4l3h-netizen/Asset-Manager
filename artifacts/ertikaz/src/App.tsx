@@ -56,8 +56,8 @@ function App() {
       <TooltipProvider>
         <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
           <Router />
+          <CmsInjector />
         </WouterRouter>
-        <CmsInjector />
         <Toaster />
       </TooltipProvider>
     </QueryClientProvider>

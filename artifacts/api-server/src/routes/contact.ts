@@ -1,8 +1,9 @@
 import { Router, type IRouter } from "express";
-import { db, contactMessagesTable } from "@workspace/db";
-import { eq, desc } from "drizzle-orm";
+import { db, contactMessagesTable, siteSettingsTable } from "@workspace/db";
+import { eq, desc, inArray } from "drizzle-orm";
 import { requireAdminAuth } from "../middleware/adminAuth";
 import { z } from "zod";
+import nodemailer from "nodemailer";
 
 const router: IRouter = Router();
 
@@ -50,6 +51,58 @@ router.delete("/contact/messages/:id", requireAdminAuth, async (req, res): Promi
   const id = parseInt(req.params.id, 10);
   await db.delete(contactMessagesTable).where(eq(contactMessagesTable.id, id));
   res.sendStatus(204);
+});
+
+router.post("/contact/messages/:id/reply", requireAdminAuth, async (req, res): Promise<void> => {
+  const id = parseInt(req.params.id, 10);
+  const { subject, body } = req.body;
+
+  if (!subject || !body) {
+    res.status(400).json({ error: "subject and body are required" });
+    return;
+  }
+
+  const [msg] = await db.select().from(contactMessagesTable).where(eq(contactMessagesTable.id, id));
+  if (!msg) {
+    res.status(404).json({ error: "Message not found" });
+    return;
+  }
+
+  const smtpKeys = ["smtp_host", "smtp_port", "smtp_user", "smtp_pass", "smtp_from", "site_name", "contact_email"];
+  const settingsRows = await db.select().from(siteSettingsTable).where(inArray(siteSettingsTable.key, smtpKeys));
+  const cfg: Record<string, string> = {};
+  for (const row of settingsRows) cfg[row.key] = row.value;
+
+  if (!cfg.smtp_host || !cfg.smtp_user) {
+    res.status(400).json({ error: "SMTP_NOT_CONFIGURED" });
+    return;
+  }
+
+  try {
+    const transporter = nodemailer.createTransport({
+      host: cfg.smtp_host,
+      port: parseInt(cfg.smtp_port || "587", 10),
+      secure: parseInt(cfg.smtp_port || "587", 10) === 465,
+      auth: { user: cfg.smtp_user, pass: cfg.smtp_pass || "" },
+      tls: { rejectUnauthorized: false },
+    });
+
+    const fromName = cfg.site_name || "ارتكاز للمخاطر والأزمات";
+    const fromEmail = cfg.smtp_from || cfg.smtp_user;
+
+    await transporter.sendMail({
+      from: `"${fromName}" <${fromEmail}>`,
+      to: msg.email,
+      subject,
+      html: `<div dir="rtl" style="font-family:Arial,sans-serif;max-width:640px">${body}</div>`,
+      replyTo: cfg.contact_email || fromEmail,
+    });
+
+    await db.update(contactMessagesTable).set({ status: "replied" }).where(eq(contactMessagesTable.id, id));
+    res.json({ success: true });
+  } catch (err: any) {
+    res.status(500).json({ error: "SMTP_ERROR", detail: err.message });
+  }
 });
 
 export default router;

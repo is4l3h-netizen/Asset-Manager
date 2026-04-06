@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { useGetImpactStats, useListNews, useListProjects, useListPartners } from "@workspace/api-client-react";
 import DonationModal from "@/components/DonationModal";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useSiteSettings } from "@/hooks/useSiteSettings";
 import {
   Shield, Users, GraduationCap, ArrowLeft, BookOpen,
   HeartHandshake, ClipboardList, Siren, Brain, Award,
@@ -73,16 +74,16 @@ function IconSafety({ className }: { className?: string }) {
   );
 }
 
-/* ── Program Areas ─────────────────────────────────────────────────── */
-const PROGRAM_AREAS = [
-  { CustomIcon: IconRiskAssess,  icon: Shield,        label: "تقييم المخاطر",       color: "#1B2B6B", bg: "#EEF1FB" },
-  { CustomIcon: IconCrisisOps,   icon: Siren,         label: "إدارة الأزمات",        color: "#C8973B", bg: "#FBF4E8" },
-  { CustomIcon: null,            icon: GraduationCap, label: "التدريب والتأهيل",     color: "#1B2B6B", bg: "#EEF1FB" },
-  { CustomIcon: IconResearch,    icon: Brain,         label: "البحث والدراسات",      color: "#C8973B", bg: "#FBF4E8" },
-  { CustomIcon: null,            icon: ClipboardList, label: "خطط الطوارئ",          color: "#1B2B6B", bg: "#EEF1FB" },
-  { CustomIcon: IconPartners,    icon: HeartHandshake,label: "الشراكات المجتمعية",  color: "#C8973B", bg: "#FBF4E8" },
-  { CustomIcon: IconSafety,      icon: FileSearch,    label: "أبحاث السلامة",        color: "#1B2B6B", bg: "#EEF1FB" },
-  { CustomIcon: null,            icon: Award,         label: "معايير الجودة",        color: "#C8973B", bg: "#FBF4E8" },
+/* ── Program icon templates (style cycles) ───────────────────────── */
+const PROGRAM_ICON_TEMPLATES = [
+  { CustomIcon: IconRiskAssess,  icon: Shield,        color: "#1B2B6B", bg: "#EEF1FB" },
+  { CustomIcon: IconCrisisOps,   icon: Siren,         color: "#C8973B", bg: "#FBF4E8" },
+  { CustomIcon: null,            icon: GraduationCap, color: "#1B2B6B", bg: "#EEF1FB" },
+  { CustomIcon: IconResearch,    icon: Brain,         color: "#C8973B", bg: "#FBF4E8" },
+  { CustomIcon: null,            icon: ClipboardList, color: "#1B2B6B", bg: "#EEF1FB" },
+  { CustomIcon: IconPartners,    icon: HeartHandshake,color: "#C8973B", bg: "#FBF4E8" },
+  { CustomIcon: IconSafety,      icon: FileSearch,    color: "#1B2B6B", bg: "#EEF1FB" },
+  { CustomIcon: null,            icon: Award,         color: "#C8973B", bg: "#FBF4E8" },
 ];
 
 /* ── Partners (static fallback when DB is empty) ───────────────────── */
@@ -142,6 +143,23 @@ export default function Home() {
   const { data: projectsPage, isLoading: projectsLoading } = useListProjects({ status: "active", limit: 6 });
   const { data: partnersData } = useListPartners({ active: true });
   const displayPartners = (partnersData && partnersData.length > 0) ? partnersData : STATIC_PARTNERS;
+  const { settings } = useSiteSettings();
+
+  const workAreasRaw = settings["about_work_areas"] || "تقييم المخاطر المؤسسية|إدارة الأزمات والطوارئ|التدريب وبناء القدرات|البحث والدراسات المتخصصة|الشراكات المجتمعية والحكومية|خطط استمرارية الأعمال|أبحاث السلامة المجتمعية|معايير الجودة والأداء";
+  const programLabels = workAreasRaw.split("|").filter(Boolean);
+  const PROGRAM_AREAS = programLabels.map((label, i) => ({
+    ...PROGRAM_ICON_TEMPLATES[i % PROGRAM_ICON_TEMPLATES.length],
+    label,
+  }));
+
+  const heroStat1Num = settings["home_hero_stat1_number"] || "+١٢٠";
+  const heroStat1Label = settings["home_hero_stat1_label"] || "دورة تدريبية";
+  const heroStat2Num = settings["home_hero_stat2_number"] || "+٤٥";
+  const heroStat2Label = settings["home_hero_stat2_label"] || "مشروع وطني";
+  const stat1Label = settings["home_stat1_label"] || "مستفيد من البرامج التوعوية";
+  const stat2Label = settings["home_stat2_label"] || "مشروع وطني منفذ";
+  const stat3Label = settings["home_stat3_label"] || "دورة تدريبية متخصصة";
+  const programsTitle = settings["home_programs_title"] || "برامجنا ومجالات عملنا";
 
   const featuredNews = newsPage?.items[0];
   const sideNews = newsPage?.items.slice(1, 4) ?? [];
@@ -237,12 +255,12 @@ export default function Home() {
               <div className="absolute inset-0 bg-gradient-to-t from-[#1B2B6B]/80 via-transparent to-transparent" />
               {/* Stat badges */}
               <div className="absolute top-5 left-5 bg-black/40 backdrop-blur-md border border-white/20 rounded-xl p-3 text-white text-center">
-                <div className="text-2xl font-black text-[#C8973B]">+١٢٠</div>
-                <div className="text-[11px] opacity-80">دورة تدريبية</div>
+                <div className="text-2xl font-black text-[#C8973B]">{heroStat1Num}</div>
+                <div className="text-[11px] opacity-80">{heroStat1Label}</div>
               </div>
               <div className="absolute top-5 right-5 bg-black/40 backdrop-blur-md border border-white/20 rounded-xl p-3 text-white text-center">
-                <div className="text-2xl font-black">+٤٥</div>
-                <div className="text-[11px] opacity-80">مشروع وطني</div>
+                <div className="text-2xl font-black">{heroStat2Num}</div>
+                <div className="text-[11px] opacity-80">{heroStat2Label}</div>
               </div>
               {/* Bottom brand bar */}
               <div className="absolute bottom-5 right-5 left-5 flex items-center gap-3">
@@ -272,7 +290,7 @@ export default function Home() {
               <p className="text-[#C8973B] text-xs font-black tracking-widest uppercase">مجالات العمل</p>
               <div className="h-px flex-1 bg-[#C8973B]/30 max-w-20" />
             </div>
-            <h2 className="text-3xl font-black text-[#1B2B6B]">برامجنا ومجالات عملنا</h2>
+            <h2 className="text-3xl font-black text-[#1B2B6B]">{programsTitle}</h2>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-4">
             {PROGRAM_AREAS.map((area) => {
@@ -307,9 +325,9 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
             {[
-              { value: stats?.totalBeneficiaries ?? 15000,     label: "مستفيد من البرامج التوعوية", suffix: "+" },
-              { value: stats?.totalProjects ?? 45,              label: "مشروع وطني منفذ",             suffix: "+" },
-              { value: stats?.totalTrainingSessions ?? 120,     label: "دورة تدريبية متخصصة",         suffix: "+" },
+              { value: stats?.totalBeneficiaries ?? 15000, label: stat1Label, suffix: "+" },
+              { value: stats?.totalProjects ?? 45,          label: stat2Label, suffix: "+" },
+              { value: stats?.totalTrainingSessions ?? 120, label: stat3Label, suffix: "+" },
             ].map((s, i) => (
               <div key={i} className={`text-center ${i === 1 ? "md:border-x border-slate-100" : ""}`}>
                 {statsLoading

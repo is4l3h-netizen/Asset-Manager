@@ -74,6 +74,33 @@ const DEFAULT_SETTINGS = [
   { key: "privacy_policy_updated", value: "", label: "تاريخ آخر تحديث — سياسة الخصوصية", group: "legal" },
   { key: "terms_of_use_content", value: "", label: "محتوى شروط الاستخدام (HTML)", group: "legal" },
   { key: "terms_of_use_updated", value: "", label: "تاريخ آخر تحديث — شروط الاستخدام", group: "legal" },
+
+  // Font & appearance extras
+  { key: "font_family", value: "Alexandria", label: "نوع الخط الرئيسي", group: "appearance" },
+  { key: "show_footer_credit", value: "true", label: "إظهار جملة المطور في الفوتر", group: "appearance" },
+
+  // Advertising pixels
+  { key: "pixel_meta", value: "", label: "Meta (Facebook) Pixel ID", group: "pixels" },
+  { key: "pixel_tiktok", value: "", label: "TikTok Pixel ID", group: "pixels" },
+  { key: "pixel_snapchat", value: "", label: "Snapchat Pixel ID", group: "pixels" },
+  { key: "pixel_google_ads", value: "", label: "Google Ads Conversion ID", group: "pixels" },
+
+  // SMTP (for contact reply emails)
+  { key: "smtp_host", value: "", label: "SMTP Host", group: "smtp" },
+  { key: "smtp_port", value: "587", label: "SMTP Port", group: "smtp" },
+  { key: "smtp_user", value: "", label: "SMTP Username / Email", group: "smtp" },
+  { key: "smtp_pass", value: "", label: "SMTP Password", group: "smtp" },
+  { key: "smtp_from", value: "", label: "From Email Address", group: "smtp" },
+
+  // Home page editable content
+  { key: "home_hero_stat1_number", value: "+١٢٠", label: "شارة الهيرو - الرقم الأول", group: "home" },
+  { key: "home_hero_stat1_label", value: "دورة تدريبية", label: "شارة الهيرو - النص الأول", group: "home" },
+  { key: "home_hero_stat2_number", value: "+٤٥", label: "شارة الهيرو - الرقم الثاني", group: "home" },
+  { key: "home_hero_stat2_label", value: "مشروع وطني", label: "شارة الهيرو - النص الثاني", group: "home" },
+  { key: "home_stat1_label", value: "مستفيد من البرامج التوعوية", label: "تسمية الإحصاء الأول", group: "home" },
+  { key: "home_stat2_label", value: "مشروع وطني منفذ", label: "تسمية الإحصاء الثاني", group: "home" },
+  { key: "home_stat3_label", value: "دورة تدريبية متخصصة", label: "تسمية الإحصاء الثالث", group: "home" },
+  { key: "home_programs_title", value: "برامجنا ومجالات عملنا", label: "عنوان قسم البرامج", group: "home" },
 ];
 
 async function ensureDefaults() {

@@ -58,7 +58,7 @@ export function Footer() {
           <div className="md:col-span-4">
             <Link href="/" className="flex items-center gap-3 mb-5 group">
               <div className="w-12 h-12">
-                <img src="/logo-nobg.png" alt="شعار ارتكاز" className="w-full h-full object-contain" />
+                <img src="/logo-nobg.png" alt="شعار ارتكاز" className="w-full h-full object-contain" style={{ filter: "brightness(0) invert(1)" }} />
               </div>
               <div className="flex flex-col">
                 <span className="font-black text-xl text-white">{siteName}</span>
@@ -194,10 +194,27 @@ export function Footer() {
           <p>
             جميع الحقوق محفوظة © {new Date().getFullYear()} {siteName}
           </p>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-4 flex-wrap justify-center">
             <Link href="/privacy" className="hover:text-white/60 transition-colors">سياسة الخصوصية</Link>
             <span>·</span>
             <Link href="/terms" className="hover:text-white/60 transition-colors">شروط الاستخدام</Link>
+            {settings["show_footer_credit"] !== "false" && (
+              <>
+                <span>·</span>
+                <a
+                  href="https://goc.sa"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white/60 transition-colors flex items-center gap-1"
+                >
+                  صُنع بـ
+                  <svg className="w-3 h-3 text-red-400 mx-0.5" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                  </svg>
+                  من خبراء منافذ النمو
+                </a>
+              </>
+            )}
           </div>
         </div>
       </div>

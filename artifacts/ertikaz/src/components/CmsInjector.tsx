@@ -1,10 +1,19 @@
 import { useEffect, useRef } from "react";
+import { useLocation } from "wouter";
 import { useSiteSettings } from "@/hooks/useSiteSettings";
 
 export default function CmsInjector() {
   const { settings, loaded } = useSiteSettings();
+  const [location] = useLocation();
+  const isAdmin = location === "/admin" || location.startsWith("/admin/");
+
   const gtmInjected = useRef(false);
   const gaInjected = useRef(false);
+  const fontLinkRef = useRef<HTMLLinkElement | null>(null);
+  const pixelMetaInjected = useRef(false);
+  const pixelTikTokInjected = useRef(false);
+  const pixelSnapchatInjected = useRef(false);
+  const pixelGadsInjected = useRef(false);
 
   useEffect(() => {
     if (!loaded) return;
@@ -42,13 +51,13 @@ export default function CmsInjector() {
     const gaId = settings["google_analytics_id"];
     if (gaId && !gaInjected.current) {
       gaInjected.current = true;
-      const script1 = document.createElement("script");
-      script1.async = true;
-      script1.src = `https://www.googletagmanager.com/gtag/js?id=${gaId}`;
-      document.head.appendChild(script1);
-      const script2 = document.createElement("script");
-      script2.textContent = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gaId}');`;
-      document.head.appendChild(script2);
+      const s1 = document.createElement("script");
+      s1.async = true;
+      s1.src = `https://www.googletagmanager.com/gtag/js?id=${gaId}`;
+      document.head.appendChild(s1);
+      const s2 = document.createElement("script");
+      s2.textContent = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gaId}');`;
+      document.head.appendChild(s2);
     }
 
     const headerScripts = settings["header_scripts"];
@@ -61,9 +70,68 @@ export default function CmsInjector() {
         document.head.appendChild(el);
       }
     }
+
+    const fontFamily = settings["font_family"] || "Alexandria";
+    const googleFontName = fontFamily.replace(/ /g, "+");
+    const fontHref = `https://fonts.googleapis.com/css2?family=${googleFontName}:wght@300;400;500;600;700;800;900&display=swap`;
+
+    if (!fontLinkRef.current) {
+      const link = document.createElement("link");
+      link.id = "cms-font-link";
+      link.rel = "stylesheet";
+      link.href = fontHref;
+      document.head.appendChild(link);
+      fontLinkRef.current = link;
+    } else {
+      fontLinkRef.current.href = fontHref;
+    }
+
+    let fontStyleEl = document.getElementById("cms-font-style") as HTMLStyleElement | null;
+    if (!fontStyleEl) {
+      fontStyleEl = document.createElement("style");
+      fontStyleEl.id = "cms-font-style";
+      document.head.appendChild(fontStyleEl);
+    }
+    fontStyleEl.textContent = `body, html { font-family: '${fontFamily}', sans-serif !important; }`;
+
+    const metaId = settings["pixel_meta"];
+    if (metaId && !pixelMetaInjected.current) {
+      pixelMetaInjected.current = true;
+      const s = document.createElement("script");
+      s.textContent = `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${metaId}');fbq('track','PageView');`;
+      document.head.appendChild(s);
+    }
+
+    const tikTokId = settings["pixel_tiktok"];
+    if (tikTokId && !pixelTikTokInjected.current) {
+      pixelTikTokInjected.current = true;
+      const s = document.createElement("script");
+      s.textContent = `!function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=i,ttq._f=ttq._f||{},ttq._f[e]=n;var r=document.createElement("script");r.type="text/javascript",r.async=!0,r.src=i+(o?"?sdkid="+e+"&lib="+t:"?sdkid="+e);var a=document.getElementsByTagName("script")[0];a.parentNode.insertBefore(r,a)};ttq.load('${tikTokId}');ttq.page();}(window,document,'ttq');`;
+      document.head.appendChild(s);
+    }
+
+    const snapId = settings["pixel_snapchat"];
+    if (snapId && !pixelSnapchatInjected.current) {
+      pixelSnapchatInjected.current = true;
+      const s = document.createElement("script");
+      s.textContent = `(function(e,t,n){if(e.snaptr)return;var a=e.snaptr=function(){a.handleRequest?a.handleRequest.apply(a,arguments):a.queue.push(arguments)};a.queue=[];var s='script';r=t.createElement(s);r.async=!0;r.src=n;var u=t.getElementsByTagName(s)[0];u.parentNode.insertBefore(r,u);})(window,document,'https://sc-static.net/scevent.min.js');snaptr('init','${snapId}');snaptr('track','PAGE_VIEW');`;
+      document.head.appendChild(s);
+    }
+
+    const gadsId = settings["pixel_google_ads"];
+    if (gadsId && !pixelGadsInjected.current) {
+      pixelGadsInjected.current = true;
+      const s1 = document.createElement("script");
+      s1.async = true;
+      s1.src = `https://www.googletagmanager.com/gtag/js?id=${gadsId}`;
+      document.head.appendChild(s1);
+      const s2 = document.createElement("script");
+      s2.textContent = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gadsId}');`;
+      document.head.appendChild(s2);
+    }
   }, [loaded, settings]);
 
-  if (!loaded) return null;
+  if (!loaded || isAdmin) return null;
 
   const whatsappEnabled = settings["whatsapp_enabled"] !== "false";
   const whatsappNumber = settings["whatsapp_number"];

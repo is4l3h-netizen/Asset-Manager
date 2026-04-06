@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useToast } from "@/hooks/use-toast";
-import { Mail, Trash2, Eye, CheckCheck, Clock } from "lucide-react";
+import { Mail, Trash2, Eye, CheckCheck, Clock, Send, X, CornerUpLeft } from "lucide-react";
 import { AdminPageHeader } from "./AdminLayout";
 
 const API_BASE = import.meta.env.BASE_URL + "api";
@@ -67,6 +67,9 @@ export default function AdminContact() {
   const [selected, setSelected] = useState<ContactMessage | null>(null);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState<MessageStatus | "all">("all");
+  const [replyOpen, setReplyOpen] = useState(false);
+  const [replyText, setReplyText] = useState("");
+  const [replySending, setReplySending] = useState(false);
 
   const load = async () => {
     setLoading(true);
@@ -90,6 +93,35 @@ export default function AdminContact() {
     setMessages(prev => prev.filter(m => m.id !== id));
     if (selected?.id === id) setSelected(null);
     toast({ title: "تم حذف الرسالة" });
+  };
+
+  const handleSendReply = async () => {
+    if (!selected || !replyText.trim()) return;
+    setReplySending(true);
+    try {
+      const r = await fetch(`${API_BASE}/contact/messages/${selected.id}/reply`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${ADMIN_TOKEN}` },
+        body: JSON.stringify({ replyText: replyText.trim() }),
+      });
+      if (r.ok) {
+        toast({ title: "تم إرسال الرد بنجاح", description: `إلى: ${selected.email}` });
+        setReplyText("");
+        setReplyOpen(false);
+        await handleStatus(selected.id, "replied");
+      } else {
+        const err = await r.json().catch(() => ({}));
+        toast({ title: "تعذّر إرسال الرد", description: err.error || "تحقق من إعدادات SMTP في لوحة التحكم", variant: "destructive" });
+      }
+    } finally {
+      setReplySending(false);
+    }
+  };
+
+  const openReply = (msg: ContactMessage) => {
+    setSelected(msg);
+    setReplyText(`السيد/ة ${msg.name} المحترم/ة،\n\nشكراً لتواصلك مع جمعية ارتكاز للمخاطر والأزمات.\n\n`);
+    setReplyOpen(true);
   };
 
   const filtered = filter === "all" ? messages : messages.filter(m => m.status === filter);
@@ -198,10 +230,10 @@ export default function AdminContact() {
 
               <div className="flex gap-2.5">
                 <button
-                  onClick={() => window.open(`mailto:${selected.email}?subject=رد: ${selected.subject}`)}
+                  onClick={() => openReply(selected)}
                   className="flex items-center gap-2 px-4 py-2 bg-[#1B2B6B] text-white text-sm font-bold rounded-xl hover:bg-[#152258] transition-colors"
                 >
-                  <Mail className="w-3.5 h-3.5" /> رد بالبريد
+                  <CornerUpLeft className="w-3.5 h-3.5" /> رد بالبريد
                 </button>
                 <button
                   onClick={() => handleStatus(selected.id, "replied")}
@@ -225,6 +257,80 @@ export default function AdminContact() {
           )}
         </div>
       </div>
+
+      {/* ── Reply Modal ─────────────────────────────────────────────── */}
+      {replyOpen && selected && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm" dir="rtl">
+          <div className="bg-white rounded-3xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+            {/* Header */}
+            <div className="flex items-center justify-between p-6 border-b border-slate-100">
+              <div>
+                <h3 className="text-lg font-black text-[#1B2B6B]">الرد على الرسالة</h3>
+                <p className="text-xs text-slate-400 mt-0.5">
+                  إلى: <span className="font-bold text-[#1B2B6B]">{selected.name}</span>{" "}
+                  &lt;{selected.email}&gt;
+                </p>
+              </div>
+              <button onClick={() => setReplyOpen(false)} className="p-2 hover:bg-slate-100 rounded-xl transition-colors">
+                <X className="w-5 h-5 text-slate-400" />
+              </button>
+            </div>
+
+            {/* Original message */}
+            <div className="px-6 pt-5">
+              <div className="bg-[#F2F3F6] rounded-xl p-4 mb-4">
+                <p className="text-[10px] font-black text-slate-400 uppercase tracking-wider mb-2">
+                  الرسالة الأصلية — {selected.subject}
+                </p>
+                <p className="text-sm text-slate-600 whitespace-pre-wrap leading-relaxed line-clamp-4">
+                  {selected.message}
+                </p>
+              </div>
+
+              {/* Reply text */}
+              <div className="mb-4">
+                <label className="block text-xs font-black text-slate-500 uppercase tracking-wider mb-2">نص الرد</label>
+                <textarea
+                  value={replyText}
+                  onChange={e => setReplyText(e.target.value)}
+                  rows={8}
+                  dir="rtl"
+                  placeholder="اكتب ردك هنا..."
+                  className="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#C8973B]/30 focus:border-[#C8973B] transition-colors resize-none leading-relaxed"
+                />
+              </div>
+
+              <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 mb-5">
+                <p className="text-xs text-amber-700">
+                  ⚠️ سيتم إرسال الرد عبر خادم البريد المضبوط في إعدادات البريد (SMTP). تأكد من ضبط الإعدادات أولاً.
+                </p>
+              </div>
+            </div>
+
+            {/* Footer buttons */}
+            <div className="flex gap-3 px-6 pb-6">
+              <button
+                onClick={handleSendReply}
+                disabled={replySending || !replyText.trim()}
+                className="flex-1 flex items-center justify-center gap-2 py-3 bg-[#1B2B6B] text-white font-bold rounded-xl hover:bg-[#152258] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                {replySending ? (
+                  <div className="w-4 h-4 border-2 border-white/50 border-t-white rounded-full animate-spin" />
+                ) : (
+                  <Send className="w-4 h-4" />
+                )}
+                {replySending ? "جاري الإرسال..." : "إرسال الرد"}
+              </button>
+              <button
+                onClick={() => setReplyOpen(false)}
+                className="px-6 py-3 bg-slate-100 text-slate-600 font-bold rounded-xl hover:bg-slate-200 transition-colors"
+              >
+                إلغاء
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

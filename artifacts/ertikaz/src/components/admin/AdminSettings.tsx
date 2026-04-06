@@ -1,13 +1,14 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { SETTINGS_QUERY_KEY } from "@/hooks/useSiteSettings";
 import { useToast } from "@/hooks/use-toast";
 import {
   Globe, Palette, Mail, MessageCircle,
   Search, BarChart3, Code, CreditCard,
-  Globe2, Phone, MapPin, Clock,
+  Globe2, Phone,
   Twitter, Linkedin, Facebook, Youtube,
-  Upload, CheckCircle2, AlertTriangle, Shield, FileText, ExternalLink
+  Upload, CheckCircle2, AlertTriangle, Shield, FileText, ExternalLink,
+  Type, Megaphone, Home, Server, Users, Plus, Pencil, Trash2, X
 } from "lucide-react";
 import RichEditor from "./RichEditor";
 import {
@@ -96,11 +97,61 @@ function ToggleRow({ label, keyName, settings, onChange, description }: {
   );
 }
 
-/* ─── Color field ────────────────────────────────────────────────── */
+/* ─── HSL / Hex conversion helpers ──────────────────────────────── */
+function hslToHex(hsl: string): string {
+  const parts = hsl.match(/(\d+\.?\d*)\s+(\d+\.?\d*)%\s+(\d+\.?\d*)%/);
+  if (!parts) return "#1B2B6B";
+  let h = parseFloat(parts[1]) / 360;
+  const s = parseFloat(parts[2]) / 100;
+  const l = parseFloat(parts[3]) / 100;
+  let r: number, g: number, b: number;
+  if (s === 0) {
+    r = g = b = l;
+  } else {
+    const hue2rgb = (p: number, q: number, t: number) => {
+      if (t < 0) t += 1; if (t > 1) t -= 1;
+      if (t < 1/6) return p + (q - p) * 6 * t;
+      if (t < 1/2) return q;
+      if (t < 2/3) return p + (q - p) * (2/3 - t) * 6;
+      return p;
+    };
+    const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+    const p = 2 * l - q;
+    r = hue2rgb(p, q, h + 1/3);
+    g = hue2rgb(p, q, h);
+    b = hue2rgb(p, q, h - 1/3);
+  }
+  const toHex = (x: number) => Math.round(x * 255).toString(16).padStart(2, "0");
+  return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+}
+
+function hexToHsl(hex: string): string {
+  if (hex.length < 7) return hex;
+  const r = parseInt(hex.slice(1, 3), 16) / 255;
+  const g = parseInt(hex.slice(3, 5), 16) / 255;
+  const b = parseInt(hex.slice(5, 7), 16) / 255;
+  const max = Math.max(r, g, b), min = Math.min(r, g, b);
+  let hue = 0, s = 0;
+  const l = (max + min) / 2;
+  if (max !== min) {
+    const d = max - min;
+    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    switch (max) {
+      case r: hue = ((g - b) / d + (g < b ? 6 : 0)) / 6; break;
+      case g: hue = ((b - r) / d + 2) / 6; break;
+      case b: hue = ((r - g) / d + 4) / 6; break;
+    }
+  }
+  return `${Math.round(hue * 360)} ${Math.round(s * 100)}% ${Math.round(l * 100)}%`;
+}
+
+/* ─── Color field with picker ────────────────────────────────────── */
 function ColorField({ label, keyName, settings, onChange, placeholder }: {
   label: string; keyName: string; settings: SettingsMap;
   onChange: (k: string, v: string) => void; placeholder?: string;
 }) {
+  const hsl = settings[keyName] || placeholder || "228 57% 22%";
+  const hexVal = hslToHex(hsl);
   return (
     <StitchField label={label}>
       <div className="flex gap-3 items-center">
@@ -109,12 +160,20 @@ function ColorField({ label, keyName, settings, onChange, placeholder }: {
           onChange={e => onChange(keyName, e.target.value)}
           dir="ltr"
           placeholder={placeholder}
-          className={stitchInputCls + " flex-1"}
+          className={stitchInputCls + " flex-1 font-mono text-sm"}
         />
-        <div
-          className="w-11 h-11 rounded-xl border-2 border-white shadow-sm shrink-0"
-          style={{ background: `hsl(${settings[keyName] || placeholder})` }}
-        />
+        <label className="relative cursor-pointer shrink-0" title="اختر لوناً">
+          <div
+            className="w-11 h-11 rounded-xl border-2 border-white shadow-md hover:scale-105 transition-transform ring-1 ring-black/10"
+            style={{ background: `hsl(${hsl})` }}
+          />
+          <input
+            type="color"
+            value={hexVal}
+            onChange={e => onChange(keyName, hexToHsl(e.target.value))}
+            className="absolute inset-0 opacity-0 w-full h-full cursor-pointer"
+          />
+        </label>
       </div>
     </StitchField>
   );
@@ -140,13 +199,176 @@ function InfoBanner({ children, type = "info" }: { children: React.ReactNode; ty
   );
 }
 
+/* ─── Board Members Editor ────────────────────────────────────────── */
+interface BoardMember {
+  id?: string;
+  name: string;
+  title: string;
+  image?: string;
+}
+
+function BoardMembersEditor({ keyName, settings, onChange }: {
+  keyName: string; settings: SettingsMap; onChange: (k: string, v: string) => void;
+}) {
+  const [members, setMembers] = useState<BoardMember[]>(() => {
+    try { return JSON.parse(settings[keyName] || "[]"); } catch { return []; }
+  });
+  const [form, setForm] = useState<BoardMember | null>(null);
+  const [isNew, setIsNew] = useState(false);
+  const [uploading, setUploading] = useState(false);
+
+  const commit = (list: BoardMember[]) => {
+    setMembers(list);
+    onChange(keyName, JSON.stringify(list));
+  };
+
+  const handleAdd = () => { setForm({ name: "", title: "", image: "" }); setIsNew(true); };
+  const handleEdit = (m: BoardMember) => { setForm({ ...m }); setIsNew(false); };
+  const handleDelete = (id: string) => commit(members.filter(m => m.id !== id));
+
+  const handleSave = () => {
+    if (!form || !form.name.trim()) return;
+    if (isNew) commit([...members, { ...form, id: Date.now().toString() }]);
+    else commit(members.map(m => m.id === form.id ? form : m));
+    setForm(null);
+  };
+
+  const handleImageUpload = async (file: File) => {
+    setUploading(true);
+    try {
+      const r = await fetch(`${API_BASE}/storage/uploads/request-url`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${ADMIN_TOKEN}` },
+        body: JSON.stringify({ filename: file.name, contentType: file.type }),
+      });
+      const json = await r.json();
+      if (json.uploadUrl) {
+        await fetch(json.uploadUrl, { method: "PUT", body: file, headers: { "Content-Type": file.type } });
+        setForm(prev => prev ? { ...prev, image: json.publicUrl || json.url || "" } : null);
+      }
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  return (
+    <div className="space-y-3">
+      {members.length === 0 && (
+        <div className="text-center py-8 text-slate-400 text-sm border-2 border-dashed border-slate-200 rounded-xl">
+          لم يتم إضافة أعضاء بعد — اضغط على "إضافة عضو"
+        </div>
+      )}
+      {members.map(member => (
+        <div key={member.id} className="flex items-center gap-3 p-3 bg-[#F2F3F6] rounded-xl border border-white">
+          <div className="w-12 h-12 rounded-full bg-[#1B2B6B]/10 flex items-center justify-center overflow-hidden shrink-0 border-2 border-white shadow">
+            {member.image ? (
+              <img src={member.image} alt={member.name} className="w-full h-full object-cover" />
+            ) : (
+              <span className="text-[#1B2B6B] text-lg font-black">{member.name[0]}</span>
+            )}
+          </div>
+          <div className="flex-1 min-w-0">
+            <p className="font-black text-sm text-[#1B2B6B] truncate">{member.name}</p>
+            <p className="text-xs text-slate-500 truncate">{member.title}</p>
+          </div>
+          <button onClick={() => handleEdit(member)} className="p-1.5 text-[#C8973B] hover:bg-[#C8973B]/10 rounded-lg transition-colors">
+            <Pencil className="w-3.5 h-3.5" />
+          </button>
+          <button onClick={() => member.id && handleDelete(member.id)} className="p-1.5 text-red-400 hover:bg-red-50 rounded-lg transition-colors">
+            <Trash2 className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      ))}
+
+      <button
+        onClick={handleAdd}
+        className="flex items-center justify-center gap-2 px-4 py-3 border-2 border-dashed border-[#C8973B]/40 text-[#C8973B] rounded-xl text-sm font-bold hover:border-[#C8973B] hover:bg-[#C8973B]/5 transition-all w-full"
+      >
+        <Plus className="w-4 h-4" /> إضافة عضو
+      </button>
+
+      {form && (
+        <div className="p-5 bg-[#EEF1FB] rounded-2xl border border-[#1B2B6B]/10 space-y-4">
+          <div className="flex items-center justify-between">
+            <p className="font-black text-sm text-[#1B2B6B]">{isNew ? "إضافة عضو جديد" : "تعديل بيانات العضو"}</p>
+            <button onClick={() => setForm(null)} className="text-slate-400 hover:text-slate-600"><X className="w-4 h-4" /></button>
+          </div>
+
+          <div className="flex items-center gap-4">
+            <div className="w-16 h-16 rounded-full overflow-hidden bg-white border-2 border-[#C8973B]/30 flex items-center justify-center shrink-0 shadow">
+              {form.image ? (
+                <img src={form.image} alt="preview" className="w-full h-full object-cover" />
+              ) : (
+                <Users className="w-7 h-7 text-slate-300" />
+              )}
+            </div>
+            <div>
+              <label className="flex items-center gap-2 cursor-pointer">
+                <span className="px-3 py-1.5 bg-white border border-[#1B2B6B]/20 rounded-lg text-xs font-bold text-[#1B2B6B] hover:bg-slate-50 transition-colors shadow-sm">
+                  <Upload className="w-3.5 h-3.5 inline ml-1" />
+                  {uploading ? "جاري الرفع..." : "رفع صورة"}
+                </span>
+                <input type="file" accept="image/*" className="sr-only" disabled={uploading}
+                  onChange={e => e.target.files?.[0] && handleImageUpload(e.target.files[0])} />
+              </label>
+              <p className="text-[11px] text-slate-400 mt-1">أو</p>
+              <input
+                value={form.image || ""}
+                onChange={e => setForm({ ...form, image: e.target.value })}
+                placeholder="رابط الصورة https://..."
+                dir="ltr"
+                className={stitchInputCls + " text-xs mt-1"}
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-3">
+            <input value={form.name} onChange={e => setForm({ ...form, name: e.target.value })}
+              placeholder="الاسم الكامل *" dir="rtl" className={stitchInputCls} />
+            <input value={form.title} onChange={e => setForm({ ...form, title: e.target.value })}
+              placeholder="المنصب / الدور" dir="rtl" className={stitchInputCls} />
+          </div>
+
+          <div className="flex gap-2">
+            <button onClick={handleSave}
+              className="flex-1 py-2.5 bg-[#C8973B] text-white text-sm font-bold rounded-xl hover:bg-[#b8832a] transition-colors">
+              حفظ العضو
+            </button>
+            <button onClick={() => setForm(null)}
+              className="px-5 py-2.5 bg-white text-slate-500 text-sm font-bold rounded-xl hover:bg-slate-50 transition-colors border border-slate-200">
+              إلغاء
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+const GOOGLE_FONTS_ARABIC = [
+  "Alexandria",
+  "Almarai",
+  "Cairo",
+  "Tajawal",
+  "IBM Plex Sans Arabic",
+  "Noto Kufi Arabic",
+  "Changa",
+  "El Messiri",
+  "Reem Kufi",
+  "Lateef",
+];
+
 const TABS = [
   { value: "general", label: "الإعدادات العامة" },
+  { value: "about", label: "عن الجمعية" },
+  { value: "home", label: "الصفحة الرئيسية" },
   { value: "contact", label: "معلومات التواصل" },
-  { value: "seo", label: "محركات البحث" },
-  { value: "appearance", label: "المظهر" },
+  { value: "appearance", label: "المظهر والخطوط" },
   { value: "whatsapp", label: "واتساب" },
   { value: "analytics", label: "التحليلات" },
+  { value: "pixels", label: "بكسلات الإعلانات" },
+  { value: "smtp", label: "إعدادات البريد" },
+  { value: "seo", label: "محركات البحث" },
   { value: "moyasar", label: "ميسر للدفع" },
   { value: "legal", label: "الصفحات القانونية" },
   { value: "advanced", label: "متقدم" },
@@ -345,10 +567,42 @@ export default function AdminSettings() {
         <div className="space-y-6 max-w-3xl">
           <AdminCard icon={<Palette className="w-5 h-5" />} title="لوحة الألوان">
             <div className="space-y-5">
+              <InfoBanner type="info">
+                انقر على مربع اللون لفتح منتقي الألوان أو اكتب قيمة HSL مباشرةً.
+              </InfoBanner>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <ColorField label="اللون الرئيسي (HSL)" keyName="color_primary" settings={settings} onChange={update} placeholder="228 57% 22%" />
                 <ColorField label="اللون الذهبي / الثانوي (HSL)" keyName="color_accent" settings={settings} onChange={update} placeholder="37 66% 47%" />
               </div>
+            </div>
+          </AdminCard>
+
+          <AdminCard icon={<Type className="w-5 h-5" />} title="الخطوط">
+            <div className="space-y-5">
+              <StitchField label="الخط الرئيسي للموقع">
+                <select
+                  value={settings["font_family"] || "Alexandria"}
+                  onChange={e => update("font_family", e.target.value)}
+                  className={stitchInputCls}
+                  dir="rtl"
+                >
+                  {GOOGLE_FONTS_ARABIC.map(font => (
+                    <option key={font} value={font}>{font}</option>
+                  ))}
+                </select>
+              </StitchField>
+              {settings["font_family"] && (
+                <InfoBanner type="success">
+                  الخط الحالي: <strong>{settings["font_family"]}</strong> — سيتم تطبيقه تلقائياً على الموقع من Google Fonts
+                </InfoBanner>
+              )}
+              <ToggleRow
+                label="إظهار جملة 'صنع بـ ❤️ من خبراء منافذ النمو' في الفوتر"
+                keyName="show_footer_credit"
+                settings={settings}
+                onChange={update}
+                description="ستظهر في أسفل كل صفحة مع رابط goc.sa"
+              />
             </div>
           </AdminCard>
 
@@ -660,6 +914,230 @@ export default function AdminSettings() {
                   ✦ إدراج نموذج جاهز لشروط الاستخدام
                 </button>
               )}
+            </div>
+          </AdminCard>
+        </div>
+      )}
+
+      {/* ── About the Association ──────────────────────────────────── */}
+      {activeTab === "about" && (
+        <div className="space-y-6 max-w-3xl">
+          <AdminCard icon={<Users className="w-5 h-5" />} title="مجلس الإدارة">
+            <div className="space-y-4">
+              <InfoBanner type="info">
+                أضف أعضاء مجلس الإدارة مع صورة كل عضو ومنصبه. تظهر هذه البيانات في صفحة "عن الجمعية".
+              </InfoBanner>
+              <StitchField label="رئيس مجلس الإدارة">
+                <input
+                  value={settings["board_chairman_name"] || ""}
+                  onChange={e => update("board_chairman_name", e.target.value)}
+                  placeholder="اسم الرئيس"
+                  dir="rtl"
+                  className={stitchInputCls}
+                />
+              </StitchField>
+              <StitchField label="منصبه / وصفه">
+                <input
+                  value={settings["board_chairman_title"] || ""}
+                  onChange={e => update("board_chairman_title", e.target.value)}
+                  placeholder="رئيس مجلس الإدارة"
+                  dir="rtl"
+                  className={stitchInputCls}
+                />
+              </StitchField>
+              <StitchField label="أعضاء مجلس الإدارة">
+                <BoardMembersEditor keyName="board_members" settings={settings} onChange={update} />
+              </StitchField>
+            </div>
+          </AdminCard>
+
+          <AdminCard icon={<Globe className="w-5 h-5" />} title="إحصائيات عن الجمعية">
+            <div className="space-y-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {[
+                  { num: "about_stat1_number", label_k: "about_stat1_label", numPh: "١٥٬٠٠٠+", labelPh: "مستفيد" },
+                  { num: "about_stat2_number", label_k: "about_stat2_label", numPh: "٤٥+", labelPh: "مشروع وطني" },
+                  { num: "about_stat3_number", label_k: "about_stat3_label", numPh: "١٢٠+", labelPh: "دورة تدريبية" },
+                  { num: "about_stat4_number", label_k: "about_stat4_label", numPh: "٢٠+", labelPh: "شريك استراتيجي" },
+                ].map(s => (
+                  <div key={s.num} className="bg-[#F2F3F6] rounded-xl p-4 space-y-2">
+                    <input value={settings[s.num] || ""} onChange={e => update(s.num, e.target.value)}
+                      placeholder={s.numPh} dir="rtl" className={stitchInputCls + " text-center font-black text-lg"} />
+                    <input value={settings[s.label_k] || ""} onChange={e => update(s.label_k, e.target.value)}
+                      placeholder={s.labelPh} dir="rtl" className={stitchInputCls + " text-center text-sm"} />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </AdminCard>
+
+          <AdminCard icon={<FileText className="w-5 h-5" />} title="نص مقدمة الجمعية">
+            <StitchField label="فقرة التعريف بالجمعية">
+              <textarea
+                value={settings["about_intro"] || ""}
+                onChange={e => update("about_intro", e.target.value)}
+                rows={5}
+                dir="rtl"
+                className={stitchInputCls + " resize-none"}
+                placeholder="جمعية ارتكاز للمخاطر والأزمات جمعية أهلية سعودية غير ربحية..."
+              />
+            </StitchField>
+            <StitchField label="الرؤية">
+              <input value={settings["about_vision"] || ""} onChange={e => update("about_vision", e.target.value)}
+                placeholder="مجتمع واعٍ قادر على إدارة المخاطر والأزمات..." dir="rtl" className={stitchInputCls} />
+            </StitchField>
+            <StitchField label="الرسالة">
+              <input value={settings["about_mission"] || ""} onChange={e => update("about_mission", e.target.value)}
+                placeholder="تعزيز ثقافة إدارة المخاطر والأزمات..." dir="rtl" className={stitchInputCls} />
+            </StitchField>
+            <StitchField label="مجالات العمل (مفصولة بـ |)">
+              <textarea
+                value={settings["about_work_areas"] || ""}
+                onChange={e => update("about_work_areas", e.target.value)}
+                rows={3}
+                dir="rtl"
+                className={stitchInputCls + " resize-none"}
+                placeholder="تقييم المخاطر|إدارة الأزمات|التدريب والتأهيل|البحث والدراسات"
+              />
+            </StitchField>
+          </AdminCard>
+        </div>
+      )}
+
+      {/* ── Home Page Settings ──────────────────────────────────────── */}
+      {activeTab === "home" && (
+        <div className="space-y-6 max-w-3xl">
+          <AdminCard icon={<Home className="w-5 h-5" />} title="بطاقات الهيرو">
+            <div className="space-y-4">
+              <InfoBanner type="info">
+                هذه البطاقات تظهر فوق صورة الهيرو في الصفحة الرئيسية.
+              </InfoBanner>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div className="bg-[#F2F3F6] rounded-xl p-4 space-y-3">
+                  <p className="text-xs font-black text-[#1B2B6B] mb-2">البطاقة الأولى</p>
+                  <input value={settings["home_hero_stat1_number"] || ""} onChange={e => update("home_hero_stat1_number", e.target.value)}
+                    placeholder="+١٢٠" dir="rtl" className={stitchInputCls + " text-center font-black text-lg"} />
+                  <input value={settings["home_hero_stat1_label"] || ""} onChange={e => update("home_hero_stat1_label", e.target.value)}
+                    placeholder="دورة تدريبية" dir="rtl" className={stitchInputCls + " text-center text-sm"} />
+                </div>
+                <div className="bg-[#F2F3F6] rounded-xl p-4 space-y-3">
+                  <p className="text-xs font-black text-[#1B2B6B] mb-2">البطاقة الثانية</p>
+                  <input value={settings["home_hero_stat2_number"] || ""} onChange={e => update("home_hero_stat2_number", e.target.value)}
+                    placeholder="+٤٥" dir="rtl" className={stitchInputCls + " text-center font-black text-lg"} />
+                  <input value={settings["home_hero_stat2_label"] || ""} onChange={e => update("home_hero_stat2_label", e.target.value)}
+                    placeholder="مشروع وطني" dir="rtl" className={stitchInputCls + " text-center text-sm"} />
+                </div>
+              </div>
+            </div>
+          </AdminCard>
+
+          <AdminCard icon={<BarChart3 className="w-5 h-5" />} title="إحصائيات التأثير">
+            <div className="space-y-4">
+              <InfoBanner type="info">
+                هذه الأرقام تظهر في قسم "أرقام التأثير" في الصفحة الرئيسية.
+              </InfoBanner>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {[
+                  { k: "home_stat1_label", ph: "مستفيد من البرامج التوعوية" },
+                  { k: "home_stat2_label", ph: "مشروع وطني منفذ" },
+                  { k: "home_stat3_label", ph: "دورة تدريبية متخصصة" },
+                ].map(s => (
+                  <div key={s.k} className="bg-[#F2F3F6] rounded-xl p-3">
+                    <input value={settings[s.k] || ""} onChange={e => update(s.k, e.target.value)}
+                      placeholder={s.ph} dir="rtl" className={stitchInputCls + " text-sm"} />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </AdminCard>
+
+          <AdminCard icon={<Globe className="w-5 h-5" />} title="عناوين الأقسام">
+            <div className="space-y-4">
+              <StitchField label="عنوان قسم البرامج">
+                <input value={settings["home_programs_title"] || ""} onChange={e => update("home_programs_title", e.target.value)}
+                  placeholder="برامجنا ومجالات عملنا" dir="rtl" className={stitchInputCls} />
+              </StitchField>
+              <StitchField label="عنوان قسم المشاريع">
+                <input value={settings["home_projects_title"] || ""} onChange={e => update("home_projects_title", e.target.value)}
+                  placeholder="مبادراتنا وبرامجنا الحالية" dir="rtl" className={stitchInputCls} />
+              </StitchField>
+              <StitchField label="عنوان قسم الأخبار">
+                <input value={settings["home_news_title"] || ""} onChange={e => update("home_news_title", e.target.value)}
+                  placeholder="آخر أخبار الجمعية" dir="rtl" className={stitchInputCls} />
+              </StitchField>
+            </div>
+          </AdminCard>
+        </div>
+      )}
+
+      {/* ── Advertising Pixels ─────────────────────────────────────── */}
+      {activeTab === "pixels" && (
+        <div className="space-y-6 max-w-3xl">
+          <InfoBanner type="warning">
+            ضع معرّفات البكسل فقط (بدون كود JavaScript). يتم حقن الكود تلقائياً في صفحات الموقع.
+          </InfoBanner>
+          <AdminCard icon={<Megaphone className="w-5 h-5" />} title="بكسلات الإعلانات">
+            <div className="space-y-5">
+              <StitchField label="Meta Pixel (Facebook/Instagram) ID">
+                <input value={settings["pixel_meta"] || ""} onChange={e => update("pixel_meta", e.target.value)}
+                  dir="ltr" placeholder="123456789012345" className={stitchInputCls + " font-mono"} />
+              </StitchField>
+              <StitchField label="TikTok Pixel ID">
+                <input value={settings["pixel_tiktok"] || ""} onChange={e => update("pixel_tiktok", e.target.value)}
+                  dir="ltr" placeholder="XXXXXXXXXXXXXXXX" className={stitchInputCls + " font-mono"} />
+              </StitchField>
+              <StitchField label="Snapchat Pixel ID">
+                <input value={settings["pixel_snapchat"] || ""} onChange={e => update("pixel_snapchat", e.target.value)}
+                  dir="ltr" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" className={stitchInputCls + " font-mono"} />
+              </StitchField>
+              <StitchField label="Google Ads Conversion ID">
+                <input value={settings["pixel_google_ads"] || ""} onChange={e => update("pixel_google_ads", e.target.value)}
+                  dir="ltr" placeholder="AW-XXXXXXXXXX" className={stitchInputCls + " font-mono"} />
+              </StitchField>
+            </div>
+          </AdminCard>
+        </div>
+      )}
+
+      {/* ── SMTP Email Settings ─────────────────────────────────────── */}
+      {activeTab === "smtp" && (
+        <div className="space-y-6 max-w-3xl">
+          <AdminCard icon={<Server className="w-5 h-5" />} title="إعدادات خادم البريد (SMTP)">
+            <div className="space-y-5">
+              <InfoBanner type="info">
+                هذه الإعدادات تُستخدم لإرسال الردود على رسائل التواصل من لوحة التحكم. يوصى باستخدام Google Workspace أو Microsoft 365 أو Amazon SES.
+              </InfoBanner>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <StitchField label="خادم SMTP (Host)">
+                  <input value={settings["smtp_host"] || ""} onChange={e => update("smtp_host", e.target.value)}
+                    dir="ltr" placeholder="smtp.gmail.com" className={stitchInputCls + " font-mono"} />
+                </StitchField>
+                <StitchField label="المنفذ (Port)">
+                  <input value={settings["smtp_port"] || ""} onChange={e => update("smtp_port", e.target.value)}
+                    dir="ltr" placeholder="587" type="number" className={stitchInputCls + " font-mono"} />
+                </StitchField>
+              </div>
+              <StitchField label="اسم المستخدم / البريد">
+                <input value={settings["smtp_user"] || ""} onChange={e => update("smtp_user", e.target.value)}
+                  dir="ltr" placeholder="info@ertikaz.org.sa" type="email" className={stitchInputCls + " font-mono"} />
+              </StitchField>
+              <StitchField label="كلمة المرور">
+                <input value={settings["smtp_pass"] || ""} onChange={e => update("smtp_pass", e.target.value)}
+                  dir="ltr" placeholder="••••••••••••" type="password" className={stitchInputCls + " font-mono"} />
+              </StitchField>
+              <StitchField label="بريد المُرسِل (From)">
+                <input value={settings["smtp_from"] || ""} onChange={e => update("smtp_from", e.target.value)}
+                  dir="ltr" placeholder="ارتكاز للمخاطر <info@ertikaz.org.sa>" className={stitchInputCls + " font-mono"} />
+              </StitchField>
+            </div>
+          </AdminCard>
+
+          <AdminCard icon={<Mail className="w-5 h-5" />} title="اختبار الإعدادات">
+            <div className="space-y-4">
+              <p className="text-sm text-slate-500">بعد حفظ الإعدادات، يمكنك اختبار الاتصال بالخادم عبر ردّ على رسالة في صندوق الرسائل الواردة.</p>
+              <InfoBanner type="success">
+                ✓ تأكد من تفعيل "App Password" إذا كنت تستخدم Gmail مع المصادقة الثنائية.
+              </InfoBanner>
             </div>
           </AdminCard>
         </div>
