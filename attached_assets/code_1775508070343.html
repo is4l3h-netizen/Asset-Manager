@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#382400",
+                    "on-secondary": "#ffffff",
+                    "background": "#faf9fe",
+                    "primary-fixed": "#dde1ff",
+                    "primary-fixed-dim": "#bac4f8",
+                    "outline-variant": "#c6c5d0",
+                    "error-container": "#ffdad6",
+                    "on-primary-fixed": "#0c1842",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#626267",
+                    "secondary-fixed-dim": "#c6c6cb",
+                    "on-tertiary-fixed": "#281800",
+                    "on-secondary-fixed": "#1a1b1f",
+                    "on-surface-variant": "#45464f",
+                    "surface-dim": "#dad9de",
+                    "on-error-container": "#93000a",
+                    "on-tertiary": "#ffffff",
+                    "surface": "#faf9fe",
+                    "outline": "#76767f",
+                    "on-surface": "#1a1b1f",
+                    "on-secondary-fixed-variant": "#46464b",
+                    "surface-container": "#eeedf2",
+                    "on-primary-container": "#828dbd",
+                    "inverse-on-surface": "#f1f0f5",
+                    "surface-container-highest": "#e3e2e7",
+                    "tertiary": "#1d1100",
+                    "on-background": "#1a1b1f",
+                    "on-tertiary-fixed-variant": "#614000",
+                    "primary": "#030f3a",
+                    "surface-container-low": "#f4f3f8",
+                    "tertiary-fixed": "#ffddaf",
+                    "surface-tint": "#525c89",
+                    "tertiary-fixed-dim": "#f0be70",
+                    "on-error": "#ffffff",
+                    "primary-container": "#1a254f",
+                    "secondary-fixed": "#e3e2e7",
+                    "surface-container-high": "#e9e7ec",
+                    "surface-variant": "#e3e2e7",
+                    "inverse-surface": "#2f3034",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-bright": "#faf9fe",
+                    "secondary": "#5d5e62",
+                    "secondary-container": "#e0dfe4",
+                    "on-tertiary-container": "#b3873f",
+                    "on-primary": "#ffffff",
+                    "inverse-primary": "#bac4f8",
+                    "on-primary-fixed-variant": "#3a4470"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["IBM Plex Sans Arabic"],
+                    "body": ["IBM Plex Sans Arabic"],
+                    "label": ["IBM Plex Sans Arabic"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'IBM Plex Sans Arabic', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .sigil-shadow {
+            box-shadow: 0 32px 64px -15px rgba(26, 37, 79, 0.06);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- TopNavBar -->
+<header class="bg-[#1A254F] dark:bg-[#030f3a] font-['IBM_Plex_Sans_Arabic'] font-bold tracking-tight docked full-width top-0 z-50 no-line tonal-depth via surface-container-low shadow-[0_32px_64px_-15px_rgba(26,37,79,0.06)]">
+<nav class="flex flex-row-reverse justify-between items-center w-full px-12 py-4 max-w-[1920px] mx-auto">
+<!-- Brand Logo -->
+<div class="text-2xl font-bold text-white dark:text-white">صندوق الوقف الصحي</div>
+<!-- Navigation Links -->
+<div class="hidden lg:flex flex-row-reverse items-center gap-8">
+<a class="text-[#BC8F46] border-b-2 border-[#BC8F46] pb-1" href="#">عن الصندوق</a>
+<a class="text-white/80 hover:text-white hover:bg-white/5 transition-colors duration-300" href="#">الأوقاف</a>
+<a class="text-white/80 hover:text-white hover:bg-white/5 transition-colors duration-300" href="#">الأثر</a>
+<a class="text-white/80 hover:text-white hover:bg-white/5 transition-colors duration-300" href="#">المركز الإعلامي</a>
+<a class="text-white/80 hover:text-white hover:bg-white/5 transition-colors duration-300" href="#">اتصل بنا</a>
+</div>
+<!-- Actions -->
+<div class="flex flex-row-reverse items-center gap-4">
+<button class="bg-[#BC8F46] text-white px-6 py-2 rounded-lg scale-95 active:opacity-80 transition-transform font-bold">تبرع الآن</button>
+<div class="flex gap-2 text-[#BC8F46]">
+<span class="material-symbols-outlined cursor-pointer hover:bg-white/5 p-2 rounded">language</span>
+<span class="material-symbols-outlined cursor-pointer hover:bg-white/5 p-2 rounded">search</span>
+</div>
+</div>
+</nav>
+</header>
+<main>
+<!-- Hero Section: The Sovereign Monolith -->
+<section class="relative h-[870px] flex items-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover" data-alt="Modern high-tech Saudi medical facility interior with professional healthcare staff and soft architectural lighting reflecting institutional excellence" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbucTG_7p3qagAtVDTOy1vG2Ky6tLQHrX6gWGTMm1JrFEm79loRgvTs9DSIAhQGqJBnkUDQ-CAUGzYGWWIYk4OjtIPB6mx3a7KXQYjCYAQUGAJmuyDjC3lUypvBYDScafGC0OqOX9wJozvFYKIGBVdR1E1Bc7XDV70-lc_I8-i71-zxlYkAlITBq_yJf7VYjG2ECJhJWyfYfHAwWgAC6b-Hhh4QeYf9M9kU0gIJHCku1nr3OpjUgbFSo_1qlnCb3cc5ENe6wSRTUDw"/>
+<div class="absolute inset-0 bg-gradient-to-l from-[#030f3a]/90 via-[#030f3a]/60 to-transparent"></div>
+</div>
+<div class="relative z-10 w-full max-w-[1920px] mx-auto px-12">
+<div class="max-w-3xl space-y-8">
+<span class="inline-block py-1 px-4 border-r-4 border-[#BC8F46] bg-primary/20 text-[#BC8F46] font-bold text-sm tracking-wider">رؤية 2030</span>
+<h1 class="text-5xl md:text-7xl font-extrabold text-white leading-tight">الوقف الصحي.. <br/>أثرٌ مستدام ونماءٌ للوطن</h1>
+<p class="text-xl text-white/80 max-w-xl leading-relaxed">
+                        نعمل على تعزيز دور الوقف في التنمية الصحية المستدامة من خلال مبادرات نوعية وشراكات استراتيجية تخدم كافة مناطق المملكة.
+                    </p>
+<div class="flex gap-6">
+<button class="bg-[#BC8F46] text-white px-10 py-4 rounded font-bold text-lg hover:shadow-lg transition-all active:scale-95">تبرع الآن</button>
+<button class="border border-white/30 text-white px-10 py-4 rounded font-bold text-lg hover:bg-white/10 transition-all">استكشف الأوقاف</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Impact Statistics: KPI Cards -->
+<section class="py-24 bg-surface px-12">
+<div class="max-w-[1920px] mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+<div class="bg-surface-container-lowest p-8 rounded-lg sigil-shadow border-r-4 border-[#BC8F46]">
+<p class="text-secondary font-medium mb-2">إجمالي الأوقاف (ريال)</p>
+<h3 class="text-4xl font-bold text-primary">1,250,000,000+</h3>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-lg sigil-shadow">
+<p class="text-secondary font-medium mb-2">عدد المشاريع الصحية</p>
+<h3 class="text-4xl font-bold text-primary">145</h3>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-lg sigil-shadow">
+<p class="text-secondary font-medium mb-2">عدد المستفيدين</p>
+<h3 class="text-4xl font-bold text-primary">850,000+</h3>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-lg sigil-shadow">
+<p class="text-secondary font-medium mb-2">الانتشار الإقليمي</p>
+<h3 class="text-4xl font-bold text-primary">13 منطقة</h3>
+</div>
+</div>
+</div>
+</section>
+<!-- Endowment Types: Modern Cards -->
+<section class="py-24 bg-surface-container-low px-12">
+<div class="max-w-[1920px] mx-auto">
+<div class="flex justify-between items-end mb-16">
+<div>
+<h2 class="text-4xl font-extrabold text-primary mb-4">مجالات الوقف</h2>
+<p class="text-secondary text-lg">تنوع يضمن شمولية الخدمة الصحية وتحقيق الأثر الأقصى</p>
+</div>
+<a class="text-[#BC8F46] font-bold flex items-center gap-2" href="#">
+                        عرض الكل <span class="material-symbols-outlined">chevron_left</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+<!-- Medical Equipment -->
+<div class="group bg-surface-container-lowest p-0 overflow-hidden sigil-shadow rounded-lg hover:-translate-y-2 transition-transform">
+<div class="h-48 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Close-up of advanced medical diagnostic equipment in a clean, modern clinical setting with soft blue lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEsO0f4FRt7tCezeQMlwrRJkJS2qqlmCuuZzGfgdIrbvjH2IXmY0apOAhHrSKsSoh_ZOLMsyKmBHAoOCiuSoF5TW1w82AcCEeraIJ03i8FpUewboZe0uJ8oNlKwjDTgcosVE1sJ9aoBWsuC_lCLkQykO7Xb9nFDPyL5eVVgFBLlHZV-eaUpdcacikphZo4GqC2_mkC7D2jsHA-FiIYflUz3t66RYrdDR3MKBnJpRxBIewFI0nKxfpMQII2-ZBVbLmoRrC3S_sIgq7Q"/>
+</div>
+<div class="p-8">
+<h4 class="text-xl font-bold text-primary mb-3">الأجهزة الطبية</h4>
+<p class="text-secondary text-sm leading-relaxed mb-6">تأمين أحدث التقنيات والمعدات الطبية للمستشفيات والمراكز المتخصصة.</p>
+<button class="text-[#BC8F46] font-bold text-sm uppercase tracking-wider flex items-center gap-2">المزيد <span class="material-symbols-outlined text-sm">arrow_back</span></button>
+</div>
+</div>
+<!-- Healthcare Centers -->
+<div class="group bg-surface-container-lowest p-0 overflow-hidden sigil-shadow rounded-lg hover:-translate-y-2 transition-transform">
+<div class="h-48 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Architectural exterior view of a modern healthcare building with clean lines and large glass windows under a bright sky" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDW2HfOjcbjzUGvhmnCBJBNEAYNar8Bf-BS3xTXjfRmXiGulHdjXNV00QpaTTBWilg1KEfD-x3B5aeNMSk2Dj6H6RhLFYqE6SgWPu9DB89qlLUlawD3LQmWZQ5ARlcozQ6uEmw332Jt6az2s6aKKjQIbT4m-f_YUR_e4m30gSCeDFZj_VsEqBvKwqgak6JMyQIhWQKm3gT0W28dn77tYZeDJmgNCrfwd-hLrpqveH1Xtr955l8EDm3l6bmwaKNRSXMUNpGS4nLcADPq"/>
+</div>
+<div class="p-8">
+<h4 class="text-xl font-bold text-primary mb-3">المراكز الصحية</h4>
+<p class="text-secondary text-sm leading-relaxed mb-6">بناء وتجهيز مراكز الرعاية الأولية في المناطق النائية والأكثر احتياجاً.</p>
+<button class="text-[#BC8F46] font-bold text-sm uppercase tracking-wider flex items-center gap-2">المزيد <span class="material-symbols-outlined text-sm">arrow_back</span></button>
+</div>
+</div>
+<!-- Patient Support -->
+<div class="group bg-surface-container-lowest p-0 overflow-hidden sigil-shadow rounded-lg hover:-translate-y-2 transition-transform">
+<div class="h-48 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Compassionate healthcare worker holding an elderly patient's hand in a warm, naturally lit room, emphasizing care and support" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUJBmhg4dJ9fXWo8vJG7I0b3mDxWNLMxp9KvzxPbLz4sFM9P8yWKPllSc78aAjjhSOl2QwiHviAexlVYlJGGPEWLJRgNIbiISQi13-vV1xUyihZyRGbSr_VB6RwNJ0MGaMou7DRTjKuvsi5nceH4YTl0godBYSCxC6XLdVo4WkWtJNaYv_B3swckg6vsyI7gKROVQWQY8NxN3aRCiBq4z5t4Ye9XL_nam9VI9RTZthy-qit3iT4RQN0LMX0e3Ta8XM8MNcQ-kOYid6"/>
+</div>
+<div class="p-8">
+<h4 class="text-xl font-bold text-primary mb-3">دعم المرضى</h4>
+<p class="text-secondary text-sm leading-relaxed mb-6">برامج مخصصة لتوفير العلاج والدواء للمرضى المحتاجين وذوي الظروف الخاصة.</p>
+<button class="text-[#BC8F46] font-bold text-sm uppercase tracking-wider flex items-center gap-2">المزيد <span class="material-symbols-outlined text-sm">arrow_back</span></button>
+</div>
+</div>
+<!-- Research -->
+<div class="group bg-surface-container-lowest p-0 overflow-hidden sigil-shadow rounded-lg hover:-translate-y-2 transition-transform">
+<div class="h-48 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Scientist working in a sterile laboratory with microscopes and scientific equipment, blue and white professional aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBntixD8D5cuszPbNWKBr2ryJrbxDqbxJKwohPHcOzFZhmnRQG-a8ObCASeQ5Cov1Q1UiZqN0jM6uKWfgX49a1n1aIhEKP-XqH2Q873I9phTkOwZMqGLZVZsDpc8eLCA4LgdoQ-QNRj5IqfDobBhg25p_lnY6BcS4LJPKm1vvDBNe7l_4lNMcwYnLRDDlJba76usDh81W9iI8rooDWpIpuCB68lAzHwsGeTFgqAiqdnse5K4llLOyyFVshVBYcAnJsJosQfKkD9ikYa"/>
+</div>
+<div class="p-8">
+<h4 class="text-xl font-bold text-primary mb-3">البحث والابتكار</h4>
+<p class="text-secondary text-sm leading-relaxed mb-6">تمويل الأبحاث الطبية المبتكرة التي تساهم في تطوير المنظومة الصحية الوطنية.</p>
+<button class="text-[#BC8F46] font-bold text-sm uppercase tracking-wider flex items-center gap-2">المزيد <span class="material-symbols-outlined text-sm">arrow_back</span></button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Transparency & Governance -->
+<section class="py-32 px-12 relative bg-primary overflow-hidden">
+<div class="absolute inset-0 opacity-10 pointer-events-none">
+<!-- Abstract Pattern -->
+<svg height="100%" preserveaspectratio="none" viewbox="0 0 100 100" width="100%">
+<path d="M0 100 L100 0 V100 H0" fill="#BC8F46"></path>
+</svg>
+</div>
+<div class="max-w-[1920px] mx-auto relative z-10">
+<div class="flex flex-col lg:flex-row gap-20 items-center">
+<div class="lg:w-1/2">
+<h2 class="text-4xl font-extrabold text-white mb-8">الشفافية والحوكمة</h2>
+<p class="text-white/70 text-lg leading-relaxed mb-12">
+                            نلتزم في صندوق الوقف الصحي بأعلى معايير الحوكمة والشفافية المالية والإدارية، وفق تطلعات القيادة الرشيدة وبما يضمن وصول تبرعاتكم لمستحقيها بأمانة وكفاءة عالية.
+                        </p>
+<div class="space-y-6">
+<div class="flex items-start gap-4">
+<div class="bg-[#BC8F46]/20 p-3 rounded text-[#BC8F46]">
+<span class="material-symbols-outlined">verified_user</span>
+</div>
+<div>
+<h5 class="text-white font-bold mb-1">إشراف مباشر</h5>
+<p class="text-white/60 text-sm">مجلس إدارة يضم نخبة من الكفاءات الوطنية والقيادات الصحية.</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="bg-[#BC8F46]/20 p-3 rounded text-[#BC8F46]">
+<span class="material-symbols-outlined">analytics</span>
+</div>
+<div>
+<h5 class="text-white font-bold mb-1">تقارير دورية</h5>
+<p class="text-white/60 text-sm">نشر سنوي للبيانات المالية المدققة وتقارير الأثر المجتمعي.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:w-1/2 grid grid-cols-2 gap-6">
+<div class="bg-white/5 backdrop-blur-md p-10 rounded border border-white/10 text-center">
+<span class="material-symbols-outlined text-4xl text-[#BC8F46] mb-4">gavel</span>
+<h4 class="text-white font-bold">الأنظمة واللوائح</h4>
+</div>
+<div class="bg-white/5 backdrop-blur-md p-10 rounded border border-white/10 text-center">
+<span class="material-symbols-outlined text-4xl text-[#BC8F46] mb-4">account_balance</span>
+<h4 class="text-white font-bold">الاستدامة المالية</h4>
+</div>
+<div class="bg-white/5 backdrop-blur-md p-10 rounded border border-white/10 text-center">
+<span class="material-symbols-outlined text-4xl text-[#BC8F46] mb-4">partner_reports</span>
+<h4 class="text-white font-bold">التدقيق الخارجي</h4>
+</div>
+<div class="bg-white/5 backdrop-blur-md p-10 rounded border border-white/10 text-center">
+<span class="material-symbols-outlined text-4xl text-[#BC8F46] mb-4">shield_person</span>
+<h4 class="text-white font-bold">حماية المتبرعين</h4>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Partners Section -->
+<section class="py-24 px-12 bg-surface">
+<div class="max-w-[1920px] mx-auto text-center">
+<h3 class="text-2xl font-bold text-primary mb-16">شركاء الأثر والنجاح</h3>
+<div class="flex flex-wrap justify-center items-center gap-16 opacity-60 grayscale hover:grayscale-0 transition-all">
+<div class="h-12 w-32 bg-gray-200 rounded flex items-center justify-center font-bold text-gray-400">وزارة الصحة</div>
+<div class="h-12 w-32 bg-gray-200 rounded flex items-center justify-center font-bold text-gray-400">رؤية 2030</div>
+<div class="h-12 w-32 bg-gray-200 rounded flex items-center justify-center font-bold text-gray-400">نيوم</div>
+<div class="h-12 w-32 bg-gray-200 rounded flex items-center justify-center font-bold text-gray-400">صندوق الاستثمارات</div>
+<div class="h-12 w-32 bg-gray-200 rounded flex items-center justify-center font-bold text-gray-400">أرامكو</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-[#35363A] dark:bg-black font-['IBM_Plex_Sans_Arabic'] text-sm text-gray-400 w-full border-t border-white/10 tonal-shift-high">
+<div class="max-w-[1920px] mx-auto">
+<div class="flex flex-col md:flex-row-reverse justify-between items-start px-12 py-16 w-full gap-12">
+<div class="space-y-6 max-w-sm">
+<div class="text-lg font-bold text-[#BC8F46]">صندوق الوقف الصحي</div>
+<p class="leading-relaxed">صندوق وقفي وطني يهدف إلى تعزيز مساهمة المجتمع والقطاع الخاص في التنمية الصحية المستدامة بالمملكة العربية السعودية.</p>
+<div class="flex gap-4">
+<span class="material-symbols-outlined cursor-pointer hover:text-[#BC8F46]">share</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-[#BC8F46]">mail</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-[#BC8F46]">call</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-12 lg:gap-24">
+<div class="space-y-4">
+<h5 class="text-white font-bold">عن الصندوق</h5>
+<ul class="space-y-2">
+<li><a class="hover:text-[#BC8F46] transition-all" href="#">من نحن</a></li>
+<li><a class="hover:text-[#BC8F46] transition-all" href="#">أهدافنا</a></li>
+<li><a class="hover:text-[#BC8F46] transition-all" href="#">مجلس الإدارة</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h5 class="text-white font-bold">الخدمات</h5>
+<ul class="space-y-2">
+<li><a class="hover:text-[#BC8F46] transition-all" href="#">بوابة الأوقاف</a></li>
+<li><a class="hover:text-[#BC8F46] transition-all" href="#">طلب دعم</a></li>
+<li><a class="hover:text-[#BC8F46] transition-all" href="#">تطوع معنا</a></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="border-t border-white/5 px-12 py-8 flex flex-col md:flex-row-reverse justify-between items-center gap-4">
+<div class="flex flex-row-reverse gap-6">
+<a class="hover:text-[#BC8F46] transition-all" href="#">البوابة الوطنية</a>
+<a class="hover:text-[#BC8F46] transition-all" href="#">سياسة الخصوصية</a>
+<a class="hover:text-[#BC8F46] transition-all" href="#">الشروط والأحكام</a>
+<a class="hover:text-[#BC8F46] transition-all" href="#">البيانات المفتوحة</a>
+</div>
+<div class="text-gray-400">
+                    © ٢٠٢٤ صندوق الوقف الصحي. جميع الحقوق محفوظة.
+                </div>
+</div>
+</div>
+</footer>
+</body></html>

@@ -40,38 +40,42 @@ export function Footer() {
   const socialSnapchat = settings["social_snapchat"] || "";
 
   const socials = [
-    { icon: Twitter, label: "X / Twitter", href: socialTwitter },
-    { icon: Linkedin, label: "LinkedIn", href: socialLinkedin },
-    { icon: Facebook, label: "Facebook", href: socialFacebook },
-    { icon: Youtube, label: "YouTube", href: socialYoutube },
-    { CustomIcon: TikTokIcon, label: "TikTok", href: socialTiktok },
-    { CustomIcon: SnapchatIcon, label: "Snapchat", href: socialSnapchat },
+    { icon: Twitter,  label: "X / Twitter", href: socialTwitter },
+    { icon: Linkedin, label: "LinkedIn",     href: socialLinkedin },
+    { icon: Facebook, label: "Facebook",     href: socialFacebook },
+    { icon: Youtube,  label: "YouTube",      href: socialYoutube },
+    { CustomIcon: TikTokIcon,    label: "TikTok",    href: socialTiktok },
+    { CustomIcon: SnapchatIcon,  label: "Snapchat",  href: socialSnapchat },
   ].filter(s => s.href);
 
   return (
-    <footer className="bg-[#1B2B6B] text-white border-t-4 border-[#C8973B]">
+    <footer
+      dir="rtl"
+      style={{ fontFamily: "'IBM Plex Sans Arabic', sans-serif", background: "#1e2435" }}
+      className="text-gray-400 w-full border-t border-white/5"
+    >
+      <div className="max-w-7xl mx-auto px-8 lg:px-16">
+        <div className="flex flex-col md:flex-row justify-between items-start py-16 gap-12">
 
-      <div className="container mx-auto px-6 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
-
-          {/* Brand column */}
-          <div className="md:col-span-4">
-            <Link href="/" className="flex items-center gap-3 mb-5 group">
-              <div className="w-12 h-12">
-                <img src="/logo-nobg.png" alt="شعار ارتكاز" className="w-full h-full object-contain" style={{ filter: "brightness(0) invert(1)" }} />
+          {/* Brand block */}
+          <div className="space-y-6 max-w-sm">
+            <Link href="/" className="flex items-center gap-3 group">
+              <div className="w-11 h-11">
+                <img src="/logo-nobg.png" alt="شعار ارتكاز" className="w-full h-full object-contain" style={{ filter: "brightness(0) invert(1) opacity(0.85)" }} />
               </div>
               <div className="flex flex-col">
-                <span className="font-black text-xl text-white">{siteName}</span>
-                <span className="text-xs text-white/50 mt-0.5">{siteTagline}</span>
+                <span className="text-lg font-bold text-[#C8973B]">{siteName}</span>
+                <span className="text-xs text-white/40 mt-0.5">{siteTagline}</span>
               </div>
             </Link>
-            <p className="text-white/55 text-sm leading-relaxed mb-6 max-w-sm">
+
+            <p className="text-sm leading-relaxed text-gray-500">
               {settings["site_description"] || "جمعية سعودية غير ربحية رائدة في مجال إدارة المخاطر والأزمات، تهدف إلى تعزيز المرونة المجتمعية والمؤسسية من خلال برامج نوعية واستشارات متخصصة."}
             </p>
 
-            {/* Social Icons */}
+            {/* Social */}
             {socials.length > 0 && (
-              <div className="flex items-center gap-2 mb-8">
+              <div className="flex gap-3">
                 {socials.map(({ icon: Icon, CustomIcon, label, href }) => (
                   <a
                     key={label}
@@ -79,7 +83,8 @@ export function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={label}
-                    className="w-9 h-9 rounded-lg bg-white/[0.07] hover:bg-[hsl(37_66%_47%)] flex items-center justify-center text-white/60 hover:text-white transition-all duration-200"
+                    className="w-9 h-9 bg-white/5 hover:bg-[#C8973B] flex items-center justify-center text-gray-500 hover:text-white transition-all duration-200"
+                    style={{ borderRadius: "0.25rem" }}
                   >
                     {CustomIcon
                       ? <CustomIcon className="w-4 h-4" />
@@ -96,126 +101,110 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               title="التحقق من تسجيل الجمعية بالمركز الوطني"
-              className="inline-flex items-center gap-3 border border-white/[0.12] bg-white/[0.04] hover:bg-white/[0.08] hover:border-white/25 rounded-xl px-4 py-3 transition-all group"
+              className="inline-flex items-center gap-3 border border-white/10 bg-white/[0.03] hover:bg-white/[0.07] px-4 py-3 transition-all group"
+              style={{ borderRadius: "0.25rem" }}
             >
               <img
                 src="https://ncnp.gov.sa/Portals/0/Images/Logo/logo-ar.png"
                 alt="المركز الوطني لتنمية القطاع غير الربحي"
-                className="h-8 w-auto object-contain opacity-80 group-hover:opacity-100 transition-opacity"
+                className="h-7 w-auto object-contain opacity-60 group-hover:opacity-90 transition-opacity"
                 onError={e => { (e.currentTarget as HTMLImageElement).style.display = "none"; }}
               />
               <div className="flex flex-col text-right">
-                <span className="text-white/50 text-[10px] leading-tight">مسجلة لدى المركز الوطني</span>
+                <span className="text-white/40 text-[10px] leading-tight">مسجلة لدى المركز الوطني</span>
                 {regNumber && (
-                  <span className="text-[hsl(37_66%_65%)] text-xs font-bold tracking-wide" dir="ltr">
+                  <span className="text-[#C8973B] text-xs font-bold tracking-wide" dir="ltr">
                     {regNumber}
                   </span>
                 )}
               </div>
-              <ExternalLink className="w-3 h-3 text-white/25 group-hover:text-[hsl(37_66%_60%)] transition-colors shrink-0" />
+              <ExternalLink className="w-3 h-3 text-white/20 group-hover:text-[#C8973B] transition-colors shrink-0" />
             </a>
           </div>
 
-          {/* Quick Links */}
-          <div className="md:col-span-4">
-            <h3 className="font-bold text-sm text-white mb-5 pb-3 border-b border-white/[0.10] flex items-center gap-2">
-              <span className="w-1 h-4 bg-[hsl(37_66%_47%)] rounded-full" />
-              روابط سريعة
-            </h3>
-            <ul className="space-y-3">
-              {[
-                { href: "/", label: "الرئيسية" },
-                { href: "/about", label: "عن الجمعية" },
-                { href: "/projects", label: "المشاريع والمبادرات" },
-                { href: "/news", label: "المركز الإعلامي" },
-                { href: "/governance", label: "الحوكمة والشفافية" },
-                { href: "/volunteer", label: "تطوع معنا" },
-                { href: "/contact", label: "تواصل معنا" },
-              ].map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-white/55 hover:text-[hsl(37_66%_60%)] text-sm transition-colors flex items-center gap-2 group"
-                  >
-                    <span className="w-1 h-1 rounded-full bg-white/20 group-hover:bg-[hsl(37_66%_60%)] transition-colors" />
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {/* Links grid */}
+          <div className="grid grid-cols-2 gap-12 lg:gap-20">
+            {/* Quick links */}
+            <div className="space-y-4">
+              <h5 className="text-white font-bold text-sm">روابط سريعة</h5>
+              <ul className="space-y-3">
+                {[
+                  { href: "/",           label: "الرئيسية" },
+                  { href: "/about",      label: "عن الجمعية" },
+                  { href: "/projects",   label: "المشاريع والمبادرات" },
+                  { href: "/news",       label: "المركز الإعلامي" },
+                  { href: "/governance", label: "الحوكمة والشفافية" },
+                  { href: "/volunteer",  label: "تطوع معنا" },
+                  { href: "/contact",    label: "تواصل معنا" },
+                ].map(link => (
+                  <li key={link.href}>
+                    <Link href={link.href} className="text-sm hover:text-[#C8973B] transition-colors">
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-          {/* Contact */}
-          <div className="md:col-span-4">
-            <h3 className="font-bold text-sm text-white mb-5 pb-3 border-b border-white/[0.10] flex items-center gap-2">
-              <span className="w-1 h-4 bg-[hsl(37_66%_47%)] rounded-full" />
-              تواصل معنا
-            </h3>
-            <ul className="space-y-4">
-              {contactAddress && (
-                <li className="flex items-start gap-3 text-white/55 text-sm">
-                  <MapPin className="w-4 h-4 text-[hsl(37_66%_55%)] shrink-0 mt-0.5" />
-                  <span>{contactAddress}</span>
-                </li>
-              )}
-              {contactPhone && (
-                <li className="flex items-center gap-3 text-white/55 text-sm">
-                  <Phone className="w-4 h-4 text-[hsl(37_66%_55%)] shrink-0" />
-                  <a href={`tel:${contactPhone}`} className="hover:text-white transition-colors" dir="ltr">
-                    {contactPhone}
-                  </a>
-                </li>
-              )}
-              {contactEmail && (
-                <li className="flex items-center gap-3 text-white/55 text-sm">
-                  <Mail className="w-4 h-4 text-[hsl(37_66%_55%)] shrink-0" />
-                  <a href={`mailto:${contactEmail}`} className="hover:text-white transition-colors">
-                    {contactEmail}
-                  </a>
-                </li>
-              )}
-            </ul>
+            {/* Contact */}
+            <div className="space-y-4">
+              <h5 className="text-white font-bold text-sm">تواصل معنا</h5>
+              <ul className="space-y-4">
+                {contactAddress && (
+                  <li className="flex items-start gap-3 text-sm">
+                    <MapPin className="w-4 h-4 text-[#C8973B] shrink-0 mt-0.5" />
+                    <span>{contactAddress}</span>
+                  </li>
+                )}
+                {contactPhone && (
+                  <li className="flex items-center gap-3 text-sm">
+                    <Phone className="w-4 h-4 text-[#C8973B] shrink-0" />
+                    <a href={`tel:${contactPhone}`} className="hover:text-[#C8973B] transition-colors" dir="ltr">
+                      {contactPhone}
+                    </a>
+                  </li>
+                )}
+                {contactEmail && (
+                  <li className="flex items-center gap-3 text-sm">
+                    <Mail className="w-4 h-4 text-[#C8973B] shrink-0" />
+                    <a href={`mailto:${contactEmail}`} className="hover:text-[#C8973B] transition-colors">
+                      {contactEmail}
+                    </a>
+                  </li>
+                )}
+              </ul>
 
-            {(settings["working_hours"] || true) && (
-              <div className="mt-6 p-4 bg-white/[0.04] rounded-lg border border-white/[0.08]">
-                <p className="text-white/70 text-xs font-semibold mb-1">ساعات العمل</p>
-                <p className="text-white/45 text-xs whitespace-pre-line">
-                  {settings["working_hours"] || "الأحد – الخميس: ٨ص – ٥م"}
-                </p>
-              </div>
-            )}
+              {(settings["working_hours"] || true) && (
+                <div className="mt-2 p-4 bg-white/[0.04]" style={{ borderRadius: "0.25rem" }}>
+                  <p className="text-white/60 text-xs font-semibold mb-1">ساعات العمل</p>
+                  <p className="text-gray-500 text-xs whitespace-pre-line">
+                    {settings["working_hours"] || "الأحد – الخميس: ٨ص – ٥م"}
+                  </p>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Bottom Bar */}
-      <div className="border-t border-white/[0.08]">
-        <div className="container mx-auto px-6 py-5 flex flex-col sm:flex-row justify-between items-center gap-3 text-white/35 text-xs">
-          <p>
-            جميع الحقوق محفوظة © {new Date().getFullYear()} {siteName}
-          </p>
-          <div className="flex items-center gap-4 flex-wrap justify-center">
-            <Link href="/privacy" className="hover:text-white/60 transition-colors">سياسة الخصوصية</Link>
-            <span>·</span>
-            <Link href="/terms" className="hover:text-white/60 transition-colors">شروط الاستخدام</Link>
+      {/* Bottom bar */}
+      <div className="border-t border-white/5">
+        <div className="max-w-7xl mx-auto px-8 lg:px-16 py-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-gray-600">
+          <div className="flex flex-row-reverse gap-6">
+            <Link href="/privacy" className="hover:text-[#C8973B] transition-colors">سياسة الخصوصية</Link>
+            <Link href="/terms"   className="hover:text-[#C8973B] transition-colors">شروط الاستخدام</Link>
             {settings["show_footer_credit"] !== "false" && (
-              <>
-                <span>·</span>
-                <a
-                  href="https://goc.sa"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-white/60 transition-colors flex items-center gap-1"
-                >
-                  صُنع بـ
-                  <svg className="w-3 h-3 text-red-400 mx-0.5" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-                  </svg>
-                  من خبراء منافذ النمو
-                </a>
-              </>
+              <a href="https://goc.sa" target="_blank" rel="noopener noreferrer"
+                className="hover:text-[#C8973B] transition-colors flex items-center gap-1">
+                صُنع بـ
+                <svg className="w-3 h-3 text-red-400 mx-0.5" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+                من خبراء منافذ النمو
+              </a>
             )}
           </div>
+          <p>جميع الحقوق محفوظة © {new Date().getFullYear()} {siteName}</p>
         </div>
       </div>
     </footer>
