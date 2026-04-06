@@ -54,8 +54,8 @@ export function Footer() {
       style={{ background: "#1e2435" }}
       className="text-gray-400 w-full border-t border-white/5"
     >
-      <div className="max-w-7xl mx-auto px-8 lg:px-16">
-        <div className="flex flex-col md:flex-row justify-between items-start py-16 gap-12">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-16">
+        <div className="flex flex-col md:flex-row justify-between items-start py-10 md:py-16 gap-8 md:gap-12">
 
           {/* Brand block */}
           <div className="space-y-6 max-w-sm">
@@ -123,7 +123,7 @@ export function Footer() {
           </div>
 
           {/* Links grid */}
-          <div className="grid grid-cols-2 gap-12 lg:gap-20">
+          <div className="grid grid-cols-2 gap-8 sm:gap-12 lg:gap-20 w-full md:w-auto">
             {/* Quick links */}
             <div className="space-y-4">
               <h5 className="text-white font-bold text-sm">روابط سريعة</h5>
@@ -189,8 +189,8 @@ export function Footer() {
 
       {/* Bottom bar */}
       <div className="border-t border-white/5">
-        <div className="max-w-7xl mx-auto px-8 lg:px-16 py-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-gray-600">
-          <div className="flex flex-row-reverse gap-6">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-16 py-5 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-gray-600">
+          <div className="flex flex-wrap justify-center sm:flex-row-reverse gap-4 sm:gap-6">
             <Link href="/privacy" className="hover:text-[#C8973B] transition-colors">سياسة الخصوصية</Link>
             <Link href="/terms"   className="hover:text-[#C8973B] transition-colors">شروط الاستخدام</Link>
             {settings["show_footer_credit"] !== "false" && (

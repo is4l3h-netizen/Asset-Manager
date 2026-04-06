@@ -144,7 +144,7 @@ export default function Home() {
       {/* ═══════════════════════════════════════════════════════════
           HERO — "The Sovereign Monolith" full-bleed treatment
       ═══════════════════════════════════════════════════════════ */}
-      <section className="relative h-[820px] flex items-center overflow-hidden">
+      <section className="relative min-h-[580px] h-[60vh] sm:h-[700px] md:h-[820px] flex items-center overflow-hidden">
         {/* Background image */}
         <div className="absolute inset-0 z-0">
           <img
@@ -166,36 +166,36 @@ export default function Home() {
         </div>
 
         {/* Content — right-anchored (RTL) */}
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-8 lg:px-16">
-          <div className="max-w-2xl space-y-7">
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-16">
+          <div className="max-w-2xl space-y-5 sm:space-y-7">
             {/* Vision badge */}
-            <span className="inline-flex items-center gap-2 py-1.5 px-4 border-r-4 border-[#C8973B] bg-white/5 backdrop-blur-sm text-[#C8973B] font-bold text-sm tracking-wide">
-              <IconPalm className="w-4 h-4" />
+            <span className="inline-flex items-center gap-2 py-1.5 px-3 sm:px-4 border-r-4 border-[#C8973B] bg-white/5 backdrop-blur-sm text-[#C8973B] font-bold text-xs sm:text-sm tracking-wide">
+              <IconPalm className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               رؤية ٢٠٣٠ — جمعية سعودية معتمدة
             </span>
 
-            <h1 className="text-5xl md:text-[4.25rem] font-extrabold text-white leading-[1.12] tracking-tight">
+            <h1 className="text-[2rem] sm:text-5xl md:text-[4.25rem] font-extrabold text-white leading-[1.15] sm:leading-[1.12] tracking-tight">
               ارتكاز لبناء<br />
               <span className="text-[#C8973B]">مجتمع آمن ومرن</span>
             </h1>
 
-            <p className="text-lg text-white/75 max-w-xl leading-relaxed">
+            <p className="text-sm sm:text-base md:text-lg text-white/75 max-w-xl leading-relaxed">
               تعمل ارتكاز على تعزيز ثقافة إدارة المخاطر والأزمات في المجتمع السعودي وفق أحدث المعايير العالمية لضمان استدامة الأعمال وسلامة الإنسان.
             </p>
 
-            <div className="flex flex-wrap gap-4 pt-1">
+            <div className="flex flex-wrap gap-3 sm:gap-4 pt-1">
               <Link href="/projects"
-                className="bg-[#C8973B] text-white px-10 py-4 font-bold text-base hover:bg-[#b8832a] active:scale-95 transition-all"
+                className="bg-[#C8973B] text-white px-7 sm:px-10 py-3 sm:py-4 font-bold text-sm sm:text-base hover:bg-[#b8832a] active:scale-95 transition-all"
                 style={{ borderRadius: "0.25rem" }}>
                 اكتشف البرامج
               </Link>
               <Link href="/governance"
-                className="border border-white/25 text-white px-10 py-4 font-bold text-base hover:bg-white/10 transition-all"
+                className="border border-white/25 text-white px-7 sm:px-10 py-3 sm:py-4 font-bold text-sm sm:text-base hover:bg-white/10 transition-all"
                 style={{ borderRadius: "0.25rem" }}>
                 التقرير السنوي
               </Link>
               <Link href="/about"
-                className="text-white/80 flex items-center gap-2 px-4 py-4 font-bold text-base hover:text-[#C8973B] transition-colors">
+                className="text-white/80 flex items-center gap-2 px-3 sm:px-4 py-3 sm:py-4 font-bold text-sm sm:text-base hover:text-[#C8973B] transition-colors">
                 <Play className="w-4 h-4" />
                 تعرف علينا
               </Link>
@@ -221,9 +221,9 @@ export default function Home() {
       {/* ═══════════════════════════════════════════════════════════
           IMPACT KPI — Monolith cards
       ═══════════════════════════════════════════════════════════ */}
-      <section className="py-20 bg-[#faf9fe] px-8 lg:px-16">
+      <section className="py-10 sm:py-14 md:py-20 bg-[#faf9fe] px-5 sm:px-8 lg:px-16">
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
             {[
               { value: stats?.totalBeneficiaries ?? 15000, label: stat1Label,  suffix: "+", featured: true },
               { value: stats?.totalProjects ?? 45,          label: stat2Label,  suffix: "+", featured: false },
@@ -231,17 +231,17 @@ export default function Home() {
             ].map((s, i) => (
               <div
                 key={i}
-                className="bg-white p-9"
+                className="bg-white p-6 sm:p-8 md:p-9"
                 style={{
                   boxShadow: "0 32px 64px -15px rgba(26,37,79,0.06)",
                   borderRight: s.featured ? "4px solid #C8973B" : undefined,
                   borderRadius: "0.25rem",
                 }}
               >
-                <p className="text-slate-500 font-medium mb-3 text-sm">{s.label}</p>
+                <p className="text-slate-500 font-medium mb-2 sm:mb-3 text-xs sm:text-sm">{s.label}</p>
                 {statsLoading
-                  ? <Skeleton className="h-12 w-36 mb-1" />
-                  : <h3 className="text-5xl font-extrabold text-[#1B2B6B]">
+                  ? <Skeleton className="h-10 sm:h-12 w-32 sm:w-36 mb-1" />
+                  : <h3 className="text-4xl sm:text-5xl font-extrabold text-[#1B2B6B]">
                       {s.value.toLocaleString("en-US")}{s.suffix}
                     </h3>
                 }
@@ -254,24 +254,24 @@ export default function Home() {
       {/* ═══════════════════════════════════════════════════════════
           PROGRAM AREAS — Institutional tag strip
       ═══════════════════════════════════════════════════════════ */}
-      <section className="py-20 bg-[#eeedf2] px-8 lg:px-16">
+      <section className="py-10 sm:py-14 md:py-20 bg-[#eeedf2] px-5 sm:px-8 lg:px-16">
         <div className="max-w-7xl mx-auto">
-          <div className="flex justify-between items-end mb-12">
+          <div className="flex flex-wrap justify-between items-end gap-3 mb-8 sm:mb-12">
             <div>
-              <p className="text-[#C8973B] text-xs font-bold tracking-widest uppercase mb-2">مجالات العمل</p>
-              <h2 className="text-4xl font-extrabold text-[#1B2B6B]">{programsTitle}</h2>
+              <p className="text-[#C8973B] text-xs font-bold tracking-widest uppercase mb-1.5 sm:mb-2">مجالات العمل</p>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#1B2B6B]">{programsTitle}</h2>
             </div>
             <Link href="/projects" className="text-[#C8973B] font-bold text-sm flex items-center gap-1.5 hover:opacity-80 transition-opacity">
               استعرض الكل <ArrowLeft className="w-4 h-4" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5">
             {PROGRAM_AREAS.map((area, idx) => (
               <Link
                 key={area.label}
                 href="/projects"
-                className="group bg-white p-7 flex flex-col gap-4 hover:-translate-y-1.5 transition-all duration-300 cursor-pointer"
+                className="group bg-white p-5 sm:p-7 flex flex-col gap-3 sm:gap-4 hover:-translate-y-1.5 transition-all duration-300 cursor-pointer"
                 style={{
                   boxShadow: "0 32px 64px -15px rgba(26,37,79,0.06)",
                   borderRadius: "0.25rem",
@@ -299,12 +299,12 @@ export default function Home() {
       {/* ═══════════════════════════════════════════════════════════
           ACTIVE PROJECTS — Editorial monolith cards
       ═══════════════════════════════════════════════════════════ */}
-      <section className="py-20 bg-[#faf9fe] px-8 lg:px-16">
+      <section className="py-10 sm:py-14 md:py-20 bg-[#faf9fe] px-5 sm:px-8 lg:px-16">
         <div className="max-w-7xl mx-auto">
-          <div className="flex justify-between items-end mb-12">
+          <div className="flex flex-wrap justify-between items-end gap-3 mb-8 sm:mb-12">
             <div>
-              <p className="text-[#C8973B] text-xs font-bold tracking-widest uppercase mb-2">مشاريعنا الحالية</p>
-              <h2 className="text-4xl font-extrabold text-[#1B2B6B]">المبادرات القائمة</h2>
+              <p className="text-[#C8973B] text-xs font-bold tracking-widest uppercase mb-1.5 sm:mb-2">مشاريعنا الحالية</p>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#1B2B6B]">المبادرات القائمة</h2>
             </div>
             <Link href="/projects"
               className="flex items-center gap-2 text-sm font-bold text-[#1B2B6B] hover:text-[#C8973B] transition-colors">
@@ -403,7 +403,7 @@ export default function Home() {
       {/* ═══════════════════════════════════════════════════════════
           TRUST & GOVERNANCE — Dark navy institutional section
       ═══════════════════════════════════════════════════════════ */}
-      <section className="py-24 bg-[#1B2B6B] px-8 lg:px-16 relative overflow-hidden">
+      <section className="py-12 sm:py-16 md:py-24 bg-[#1B2B6B] px-5 sm:px-8 lg:px-16 relative overflow-hidden">
         {/* Gold triangle accent */}
         <div className="absolute inset-0 opacity-10 pointer-events-none">
           <svg width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 100 100">
@@ -415,15 +415,15 @@ export default function Home() {
           style={{ backgroundImage: "radial-gradient(circle at 1.5px 1.5px, #C8973B 1px, transparent 0)", backgroundSize: "32px 32px" }} />
 
         <div className="max-w-7xl mx-auto relative z-10">
-          <div className="flex flex-col lg:flex-row gap-16 items-start">
+          <div className="flex flex-col lg:flex-row gap-10 md:gap-16 items-start">
 
             {/* Left text block */}
             <div className="lg:w-5/12">
-              <p className="text-[#C8973B] text-xs font-bold tracking-widest uppercase mb-4">الحوكمة والشفافية</p>
-              <h2 className="text-4xl font-extrabold text-white mb-6 leading-tight">
+              <p className="text-[#C8973B] text-xs font-bold tracking-widest uppercase mb-3 sm:mb-4">الحوكمة والشفافية</p>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white mb-4 sm:mb-6 leading-tight">
                 ثقة راسخة وحوكمة مؤسسية معتمدة
               </h2>
-              <p className="text-white/65 text-base leading-relaxed mb-10">
+              <p className="text-white/65 text-sm sm:text-base leading-relaxed mb-7 sm:mb-10">
                 تلتزم جمعية ارتكاز بأعلى معايير الحوكمة والشفافية المالية والإدارية، وفق متطلبات المركز الوطني لتنمية القطاع غير الربحي ورؤية المملكة ٢٠٣٠.
               </p>
               <div className="flex flex-wrap gap-4">
@@ -441,21 +441,21 @@ export default function Home() {
             </div>
 
             {/* Right grid */}
-            <div className="lg:w-7/12 grid grid-cols-2 gap-5">
+            <div className="lg:w-7/12 grid grid-cols-2 gap-3 sm:gap-5">
               {TRUST_ITEMS.map(({ icon: Icon, title, desc }) => (
                 <div
                   key={title}
-                  className="bg-white/5 backdrop-blur-sm border border-white/10 p-7 hover:bg-white/10 transition-all"
+                  className="bg-white/5 backdrop-blur-sm border border-white/10 p-4 sm:p-7 hover:bg-white/10 transition-all"
                   style={{ borderRadius: "0.25rem" }}
                 >
                   <div
-                    className="w-10 h-10 flex items-center justify-center mb-5"
+                    className="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center mb-3 sm:mb-5"
                     style={{ background: "rgba(200,151,59,0.15)", borderRadius: "0.25rem" }}
                   >
-                    <Icon className="w-5 h-5 text-[#C8973B]" />
+                    <Icon className="w-4 h-4 sm:w-5 sm:h-5 text-[#C8973B]" />
                   </div>
-                  <h4 className="text-white font-bold mb-2 text-sm">{title}</h4>
-                  <p className="text-white/55 text-xs leading-relaxed">{desc}</p>
+                  <h4 className="text-white font-bold mb-1.5 sm:mb-2 text-xs sm:text-sm">{title}</h4>
+                  <p className="text-white/55 text-[10px] sm:text-xs leading-relaxed">{desc}</p>
                 </div>
               ))}
             </div>
@@ -466,9 +466,9 @@ export default function Home() {
       {/* ═══════════════════════════════════════════════════════════
           PARTNERS — Greyscale institutional strip
       ═══════════════════════════════════════════════════════════ */}
-      <section className="py-20 bg-[#faf9fe] px-8 lg:px-16">
+      <section className="py-10 sm:py-14 md:py-20 bg-[#faf9fe] px-5 sm:px-8 lg:px-16">
         <div className="max-w-7xl mx-auto">
-          <p className="text-center text-xs font-bold tracking-widest text-slate-400 uppercase mb-12">شركاؤنا والجهات الداعمة</p>
+          <p className="text-center text-xs font-bold tracking-widest text-slate-400 uppercase mb-8 sm:mb-12">شركاؤنا والجهات الداعمة</p>
           <div className="flex flex-wrap justify-center items-center gap-5">
             {displayPartners.map(p => (
               <a
@@ -505,12 +505,12 @@ export default function Home() {
       {/* ═══════════════════════════════════════════════════════════
           NEWS — Editorial asymmetric layout
       ═══════════════════════════════════════════════════════════ */}
-      <section className="py-20 bg-[#eeedf2] px-8 lg:px-16">
+      <section className="py-10 sm:py-14 md:py-20 bg-[#eeedf2] px-5 sm:px-8 lg:px-16">
         <div className="max-w-7xl mx-auto">
-          <div className="flex justify-between items-end mb-12">
+          <div className="flex flex-wrap justify-between items-end gap-3 mb-8 sm:mb-12">
             <div>
-              <p className="text-[#C8973B] text-xs font-bold tracking-widest uppercase mb-2">آخر المستجدات</p>
-              <h2 className="text-4xl font-extrabold text-[#1B2B6B]">المركز الإعلامي</h2>
+              <p className="text-[#C8973B] text-xs font-bold tracking-widest uppercase mb-1.5 sm:mb-2">آخر المستجدات</p>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#1B2B6B]">المركز الإعلامي</h2>
             </div>
             <Link href="/news"
               className="flex items-center gap-1.5 text-[#1B2B6B] hover:text-[#C8973B] font-bold text-sm transition-colors">
@@ -520,17 +520,17 @@ export default function Home() {
 
           {newsLoading ? (
             <div className="grid grid-cols-1 lg:grid-cols-10 gap-6">
-              <div className="lg:col-span-6"><Skeleton className="h-[460px] w-full" style={{ borderRadius: "0.25rem" }} /></div>
+              <div className="lg:col-span-6"><Skeleton className="h-[280px] sm:h-[380px] md:h-[460px] w-full" style={{ borderRadius: "0.25rem" }} /></div>
               <div className="lg:col-span-4 space-y-4">
                 {Array(3).fill(0).map((_, i) => <Skeleton key={i} className="h-28 w-full" style={{ borderRadius: "0.25rem" }} />)}
               </div>
             </div>
           ) : (
-            <div className="grid grid-cols-1 lg:grid-cols-10 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-10 gap-4 sm:gap-6">
               {/* Featured story */}
               {featuredNews && (
                 <Link href={`/news/${featuredNews.id}`}
-                  className="lg:col-span-6 relative h-[460px] overflow-hidden group"
+                  className="lg:col-span-6 relative h-[280px] sm:h-[380px] md:h-[460px] overflow-hidden group"
                   style={{ boxShadow: "0 32px 64px -15px rgba(26,37,79,0.12)", borderRadius: "0.25rem" }}>
                   <img
                     src={featuredNews.imageUrl || `${BASE}images/news-conference.png`}
@@ -539,12 +539,12 @@ export default function Home() {
                     onError={(e) => { (e.currentTarget as HTMLImageElement).src = `${BASE}images/news-conference.png`; }}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0a1428] via-[#1B2B6B]/50 to-transparent" />
-                  <div className="absolute bottom-0 p-8 text-white">
-                    <span className="bg-[#C8973B] text-white px-3 py-1 text-xs font-bold mb-4 inline-block"
+                  <div className="absolute bottom-0 p-5 sm:p-8 text-white">
+                    <span className="bg-[#C8973B] text-white px-3 py-1 text-xs font-bold mb-3 sm:mb-4 inline-block"
                       style={{ borderRadius: "0.25rem" }}>
                       {featuredNews.featured ? "خبر رئيسي" : featuredNews.category}
                     </span>
-                    <h3 className="text-2xl font-bold mb-3 leading-tight group-hover:text-[#C8973B] transition-colors">
+                    <h3 className="text-lg sm:text-2xl font-bold mb-2 sm:mb-3 leading-tight group-hover:text-[#C8973B] transition-colors">
                       {featuredNews.title}
                     </h3>
                     <div className="flex items-center gap-3 text-xs text-white/60">
@@ -559,9 +559,9 @@ export default function Home() {
               <div className="lg:col-span-4 flex flex-col gap-3">
                 {sideNews.map((article) => (
                   <Link key={article.id} href={`/news/${article.id}`}
-                    className="group flex gap-4 items-start bg-white p-4 hover:bg-[#1B2B6B] transition-all duration-300"
+                    className="group flex gap-3 sm:gap-4 items-start bg-white p-3 sm:p-4 hover:bg-[#1B2B6B] transition-all duration-300"
                     style={{ borderRadius: "0.25rem", boxShadow: "0 32px 64px -15px rgba(26,37,79,0.06)" }}>
-                    <div className="w-24 h-20 overflow-hidden shrink-0" style={{ borderRadius: "0.25rem" }}>
+                    <div className="w-20 sm:w-24 h-16 sm:h-20 overflow-hidden shrink-0" style={{ borderRadius: "0.25rem" }}>
                       <img
                         src={article.imageUrl || `${BASE}images/news-conference.png`}
                         alt={article.title}

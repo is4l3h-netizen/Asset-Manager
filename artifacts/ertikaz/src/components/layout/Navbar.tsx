@@ -72,8 +72,8 @@ export function Navbar() {
           borderBottom: "1px solid rgba(26,37,79,0.06)",
         }}
       >
-        <div className="max-w-7xl mx-auto px-8">
-          <div className="flex justify-between items-center h-[72px]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8">
+          <div className="flex justify-between items-center h-[64px] sm:h-[72px]">
 
             {/* Logo */}
             <Link href="/" className="flex items-center gap-3 group shrink-0">
