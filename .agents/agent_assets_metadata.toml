@@ -1,0 +1,38 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "-BgMkeZuYnw2SBji1URKS"
+uri = "file://artifacts/ertikaz/public/images/hero-main.png"
+type = "image"
+title = "hero risk management"
+
+[[generated]]
+id = "FoVCn9eIAnMiMJMapIb3R"
+uri = "file://artifacts/ertikaz/public/images/project-emergency.png"
+type = "image"
+title = "emergency training"
+
+[[generated]]
+id = "ddR-ZZctaa9s5GtRRGc_a"
+uri = "file://artifacts/ertikaz/public/images/project-assessment.png"
+type = "image"
+title = "risk assessment"
+
+[[generated]]
+id = "9aXMwoEWgv4ylrJIhgA7G"
+uri = "file://artifacts/ertikaz/public/images/project-training.png"
+type = "image"
+title = "professional training"
+
+[[generated]]
+id = "c0GHnEQ3rBSJUZGMYN9Sj"
+uri = "file://artifacts/ertikaz/public/images/news-conference.png"
+type = "image"
+title = "crisis management conference"
+
+[[generated]]
+id = "JTf-zrSxG4sBD57roSM5_"
+uri = "file://artifacts/ertikaz/public/images/hero-riyadh.png"
+type = "image"
+title = "riyadh skyline"

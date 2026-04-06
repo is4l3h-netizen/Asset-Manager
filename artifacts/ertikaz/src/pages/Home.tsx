@@ -13,14 +13,22 @@ import { format } from "date-fns";
 import { arSA } from "date-fns/locale";
 
 const PROGRAM_AREAS = [
-  { icon: Shield,       label: "تقييم المخاطر",       color: "#1B2B6B" },
-  { icon: Siren,        label: "إدارة الأزمات",        color: "#C8973B" },
-  { icon: GraduationCap,label: "التدريب والتأهيل",     color: "#1B2B6B" },
-  { icon: Brain,        label: "البحث والدراسات",      color: "#C8973B" },
-  { icon: ClipboardList,label: "خطط الطوارئ",          color: "#1B2B6B" },
-  { icon: HeartHandshake,label:"الشراكات المجتمعية",   color: "#C8973B" },
-  { icon: FileSearch,   label: "أبحاث السلامة",        color: "#1B2B6B" },
-  { icon: Award,        label: "معايير الجودة",        color: "#C8973B" },
+  { icon: Shield,        label: "تقييم المخاطر",       color: "#1B2B6B", bg: "#EEF1FB" },
+  { icon: Siren,         label: "إدارة الأزمات",        color: "#C8973B", bg: "#FBF4E8" },
+  { icon: GraduationCap, label: "التدريب والتأهيل",     color: "#1B2B6B", bg: "#EEF1FB" },
+  { icon: Brain,         label: "البحث والدراسات",      color: "#C8973B", bg: "#FBF4E8" },
+  { icon: ClipboardList, label: "خطط الطوارئ",          color: "#1B2B6B", bg: "#EEF1FB" },
+  { icon: HeartHandshake,label: "الشراكات المجتمعية",  color: "#C8973B", bg: "#FBF4E8" },
+  { icon: FileSearch,    label: "أبحاث السلامة",        color: "#1B2B6B", bg: "#EEF1FB" },
+  { icon: Award,         label: "معايير الجودة",        color: "#C8973B", bg: "#FBF4E8" },
+];
+
+const BASE = import.meta.env.BASE_URL;
+
+const PROJECT_FALLBACK_IMAGES = [
+  `${BASE}images/project-emergency.png`,
+  `${BASE}images/project-assessment.png`,
+  `${BASE}images/project-training.png`,
 ];
 
 const PARTNERS = [
@@ -114,34 +122,38 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Right — Rotated card */}
+          {/* Right — Rotated card with photo */}
           <div className="hidden md:block relative">
-            <div className="w-full h-[460px] rounded-xl overflow-hidden shadow-2xl rotate-2 bg-gradient-to-br from-[#1B2B6B] via-[#223278] to-[#0a1640] border border-white/10 relative">
-              {/* Pattern overlay */}
-              <div className="absolute inset-0 opacity-20"
-                style={{ backgroundImage: "radial-gradient(circle at 2px 2px, white 1px, transparent 0)", backgroundSize: "30px 30px" }} />
-              {/* Center logo */}
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="text-center">
-                  <img src="/logo-nobg.png" alt="ارتكاز" className="w-40 h-40 object-contain mx-auto opacity-60" />
-                  <p className="text-white/40 font-bold text-lg mt-4">ارتكاز للمخاطر والأزمات</p>
-                </div>
-              </div>
+            <div className="w-full h-[480px] rounded-2xl overflow-hidden shadow-2xl rotate-2 relative">
+              <img
+                src={`${BASE}images/hero-main.png`}
+                alt="فريق إدارة المخاطر"
+                className="w-full h-full object-cover"
+              />
+              {/* Gradient overlay for depth */}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#1B2B6B]/80 via-transparent to-transparent" />
               {/* Corner stats */}
-              <div className="absolute top-6 left-6 bg-[#C8973B]/20 border border-[#C8973B]/30 rounded-lg p-3 text-white text-center">
+              <div className="absolute top-5 left-5 bg-black/30 backdrop-blur-md border border-white/20 rounded-xl p-3 text-white text-center">
                 <div className="text-2xl font-black text-[#C8973B]">+١٢٠</div>
-                <div className="text-[11px] opacity-70">دورة تدريبية</div>
+                <div className="text-[11px] opacity-80">دورة تدريبية</div>
               </div>
-              <div className="absolute top-6 right-6 bg-white/10 rounded-lg p-3 text-white text-center border border-white/10">
+              <div className="absolute top-5 right-5 bg-black/30 backdrop-blur-md border border-white/20 rounded-xl p-3 text-white text-center">
                 <div className="text-2xl font-black">+٤٥</div>
-                <div className="text-[11px] opacity-70">مشروع وطني</div>
+                <div className="text-[11px] opacity-80">مشروع وطني</div>
+              </div>
+              {/* Bottom label */}
+              <div className="absolute bottom-5 right-5 left-5">
+                <div className="flex items-center gap-3">
+                  <img src="/logo-nobg.png" alt="ارتكاز" className="w-10 h-10 object-contain opacity-90" />
+                  <span className="text-white font-bold text-sm">ارتكاز للمخاطر والأزمات</span>
+                </div>
               </div>
             </div>
             {/* 2030 overlay card */}
-            <div className="absolute -bottom-6 -left-6 w-60 bg-white/10 backdrop-blur-xl rounded-lg p-5 border border-white/10 shadow-xl">
+            <div className="absolute -bottom-6 -left-6 w-60 bg-[#1B2B6B]/80 backdrop-blur-xl rounded-xl p-5 border border-white/10 shadow-xl">
               <div className="text-white space-y-1">
                 <span className="text-4xl font-black text-[#C8973B]">2030</span>
-                <p className="text-xs text-white/60 leading-relaxed">نساهم في تحقيق مستهدفات رؤية المملكة في تعزيز التطوع وجودة الحياة.</p>
+                <p className="text-xs text-white/60 leading-relaxed mt-1">نساهم في تحقيق مستهدفات رؤية المملكة في تعزيز التطوع وجودة الحياة.</p>
               </div>
             </div>
           </div>
@@ -156,13 +168,13 @@ export default function Home() {
               <Link
                 key={area.label}
                 href="/projects"
-                className="bg-white p-5 rounded-2xl text-center shadow-[0_2px_20px_rgba(27,43,107,0.05)] hover:shadow-[0_4px_32px_rgba(27,43,107,0.12)] transition-all group cursor-pointer"
+                className="bg-white p-5 rounded-2xl text-center shadow-[0_2px_20px_rgba(27,43,107,0.05)] hover:shadow-[0_6px_32px_rgba(27,43,107,0.14)] hover:-translate-y-1 transition-all duration-300 group cursor-pointer"
               >
                 <div
-                  className="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3 group-hover:bg-[#C8973B] transition-colors"
-                  style={{ background: area.color + "15" }}
+                  className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-3 group-hover:bg-[#C8973B] transition-all duration-300 shadow-sm"
+                  style={{ background: area.bg }}
                 >
-                  <area.icon className="w-5 h-5 group-hover:text-white transition-colors" style={{ color: area.color }} />
+                  <area.icon className="w-6 h-6 group-hover:text-white transition-colors duration-300" style={{ color: area.color }} />
                 </div>
                 <span className="text-xs font-bold text-[#1B2B6B] block leading-tight group-hover:text-[#C8973B] transition-colors">
                   {area.label}
@@ -242,19 +254,21 @@ export default function Home() {
                     href={`/projects/${project.id}`}
                     className="group bg-white rounded-2xl overflow-hidden shadow-[0_2px_20px_rgba(27,43,107,0.06)] hover:shadow-[0_8px_48px_rgba(27,43,107,0.14)] transition-all flex flex-col"
                   >
-                    {/* Image / Gradient header */}
+                    {/* Image / Fallback photo */}
                     <div className="h-52 relative overflow-hidden">
-                      {(project as any).imageUrl ? (
-                        <img
-                          src={(project as any).imageUrl}
-                          alt={project.title}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                        />
-                      ) : (
-                        <div className="w-full h-full bg-gradient-to-br from-[#1B2B6B] to-[#2d4494] flex items-center justify-center">
-                          <Shield className="w-16 h-16 text-white/20" />
-                        </div>
-                      )}
+                      {(() => {
+                        const imgSrc = (project as any).imageUrl || PROJECT_FALLBACK_IMAGES[(project.id - 1) % 3];
+                        return (
+                          <img
+                            src={imgSrc}
+                            alt={project.title}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            onError={(e) => {
+                              (e.currentTarget as HTMLImageElement).src = PROJECT_FALLBACK_IMAGES[(project.id - 1) % 3];
+                            }}
+                          />
+                        );
+                      })()}
                       <span className="absolute top-4 right-4 bg-[#C8973B] text-white px-3 py-1 rounded-full text-xs font-bold">
                         {project.category || "مبادرة"}
                       </span>
@@ -378,15 +392,12 @@ export default function Home() {
               {featuredNews && (
                 <Link href={`/news/${featuredNews.id}`}
                   className="lg:col-span-6 relative h-[480px] rounded-2xl overflow-hidden group shadow-[0_4px_40px_rgba(27,43,107,0.12)]">
-                  {featuredNews.imageUrl ? (
-                    <img src={featuredNews.imageUrl} alt={featuredNews.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-                  ) : (
-                    <div className="w-full h-full bg-gradient-to-br from-[#1B2B6B] via-[#1f3280] to-[#0a1640]">
-                      <div className="absolute inset-0 opacity-20"
-                        style={{ backgroundImage: "radial-gradient(circle at 2px 2px, white 1px, transparent 0)", backgroundSize: "30px 30px" }} />
-                    </div>
-                  )}
+                  <img
+                    src={featuredNews.imageUrl || `${BASE}images/news-conference.png`}
+                    alt={featuredNews.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    onError={(e) => { (e.currentTarget as HTMLImageElement).src = `${BASE}images/news-conference.png`; }}
+                  />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#1B2B6B] via-[#1B2B6B]/40 to-transparent" />
                   <div className="absolute bottom-0 p-8 text-white">
                     <span className="bg-[#C8973B] px-3 py-1 rounded-full text-xs font-bold mb-4 inline-block">
@@ -410,18 +421,14 @@ export default function Home() {
                 {sideNews.map((article) => (
                   <Link key={article.id} href={`/news/${article.id}`}
                     className="flex gap-4 items-start group cursor-pointer p-3 rounded-2xl hover:bg-[#F2F3F6] transition-colors">
-                    {article.imageUrl ? (
-                      <div className="w-28 h-24 rounded-xl overflow-hidden flex-shrink-0">
-                        <img src={article.imageUrl} alt={article.title}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                      </div>
-                    ) : (
-                      <div className="w-28 h-24 rounded-xl overflow-hidden flex-shrink-0 bg-gradient-to-br from-[#1B2B6B] to-[#2d4494]">
-                        <div className="w-full h-full flex items-center justify-center">
-                          <BookOpen className="w-8 h-8 text-white/30" />
-                        </div>
-                      </div>
-                    )}
+                    <div className="w-28 h-24 rounded-xl overflow-hidden flex-shrink-0">
+                      <img
+                        src={article.imageUrl || `${BASE}images/news-conference.png`}
+                        alt={article.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        onError={(e) => { (e.currentTarget as HTMLImageElement).src = `${BASE}images/news-conference.png`; }}
+                      />
+                    </div>
                     <div className="space-y-1.5 flex-1 min-w-0">
                       <span className="text-[#C8973B] text-[10px] font-black uppercase tracking-wider">{article.category}</span>
                       <h4 className="text-[#1B2B6B] font-bold leading-snug group-hover:text-[#C8973B] transition-colors text-sm line-clamp-2">
