@@ -6,3 +6,4 @@ export * from "./users";
 export * from "./contact";
 export * from "./donations";
 export * from "./volunteers";
+export * from "./partners";

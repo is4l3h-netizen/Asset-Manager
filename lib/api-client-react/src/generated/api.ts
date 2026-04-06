@@ -1681,3 +1681,154 @@ export function useGetNewsCategories<
 
   return { ...query, queryKey: queryOptions.queryKey };
 }
+
+/* ───────────────────────── PARTNERS ───────────────────────────── */
+
+export const getListPartnersUrl = (params?: ListPartnersParams) => {
+  const searchParams = new URLSearchParams();
+  if (params?.category) searchParams.set("category", params.category);
+  if (params?.active !== undefined) searchParams.set("active", String(params.active));
+  const qs = searchParams.toString();
+  return `/api/partners${qs ? `?${qs}` : ""}`;
+};
+
+export const listPartners = async (
+  params?: ListPartnersParams,
+  options?: RequestInit,
+): Promise<Partner[]> => {
+  return customFetch<Partner[]>(getListPartnersUrl(params), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getListPartnersQueryKey = (params?: ListPartnersParams) => {
+  return ["/api/partners", ...(params ? [params] : [])] as const;
+};
+
+export const useListPartners = <
+  TData = Awaited<ReturnType<typeof listPartners>>,
+  TError = ErrorType<unknown>,
+>(
+  params?: ListPartnersParams,
+  options?: {
+    query?: UseQueryOptions<Awaited<ReturnType<typeof listPartners>>, TError, TData>;
+    request?: SecondParameter<typeof customFetch>;
+  },
+): UseQueryResult<TData, TError> => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+  const queryKey = queryOptions?.queryKey ?? getListPartnersQueryKey(params);
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof listPartners>>> = () =>
+    listPartners(params, requestOptions);
+  return useQuery({ queryKey, queryFn, ...queryOptions }) as UseQueryResult<TData, TError>;
+};
+
+export const createPartner = async (
+  body: CreatePartnerBody,
+  options?: RequestInit,
+): Promise<Partner> => {
+  return customFetch<Partner>(`/api/partners`, {
+    ...options,
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(body),
+  });
+};
+
+export const useCreatePartner = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof createPartner>>,
+    TError,
+    { data: CreatePartnerBody },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof createPartner>>,
+  TError,
+  { data: CreatePartnerBody },
+  TContext
+> => {
+  const { mutation: mutationOptions, request: requestOptions } = options ?? {};
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof createPartner>>,
+    { data: CreatePartnerBody }
+  > = ({ data }) => createPartner(data, requestOptions);
+  return useMutation({ mutationFn, ...mutationOptions });
+};
+
+export const updatePartner = async (
+  id: number,
+  body: UpdatePartnerBody,
+  options?: RequestInit,
+): Promise<Partner> => {
+  return customFetch<Partner>(`/api/partners/${id}`, {
+    ...options,
+    method: "PATCH",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(body),
+  });
+};
+
+export const useUpdatePartner = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof updatePartner>>,
+    TError,
+    { id: number; data: UpdatePartnerBody },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof updatePartner>>,
+  TError,
+  { id: number; data: UpdatePartnerBody },
+  TContext
+> => {
+  const { mutation: mutationOptions, request: requestOptions } = options ?? {};
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof updatePartner>>,
+    { id: number; data: UpdatePartnerBody }
+  > = ({ id, data }) => updatePartner(id, data, requestOptions);
+  return useMutation({ mutationFn, ...mutationOptions });
+};
+
+export const deletePartner = async (
+  id: number,
+  options?: RequestInit,
+): Promise<void> => {
+  return customFetch<void>(`/api/partners/${id}`, {
+    ...options,
+    method: "DELETE",
+  });
+};
+
+export const useDeletePartner = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof deletePartner>>,
+    TError,
+    { id: number },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof deletePartner>>,
+  TError,
+  { id: number },
+  TContext
+> => {
+  const { mutation: mutationOptions, request: requestOptions } = options ?? {};
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof deletePartner>>,
+    { id: number }
+  > = ({ id }) => deletePartner(id, requestOptions);
+  return useMutation({ mutationFn, ...mutationOptions });
+};

@@ -301,3 +301,44 @@ export const ListGovernanceDocumentsType = {
 export type GetRecentActivityParams = {
   limit?: number;
 };
+
+export interface Partner {
+  id: number;
+  name: string;
+  nameEn?: string | null;
+  logoUrl?: string | null;
+  websiteUrl?: string | null;
+  category: string;
+  description?: string | null;
+  sortOrder: number;
+  active: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export type ListPartnersParams = {
+  category?: string;
+  active?: boolean;
+};
+
+export interface CreatePartnerBody {
+  name: string;
+  nameEn?: string | null;
+  logoUrl?: string | null;
+  websiteUrl?: string | null;
+  category?: string;
+  description?: string | null;
+  sortOrder?: number;
+  active?: boolean;
+}
+
+export interface UpdatePartnerBody {
+  name?: string;
+  nameEn?: string | null;
+  logoUrl?: string | null;
+  websiteUrl?: string | null;
+  category?: string;
+  description?: string | null;
+  sortOrder?: number;
+  active?: boolean;
+}

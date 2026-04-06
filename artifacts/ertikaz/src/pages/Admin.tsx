@@ -38,6 +38,7 @@ import AdminUsers from "@/components/admin/AdminUsers";
 import AdminGovernance from "@/components/admin/AdminGovernance";
 import AdminDonations from "@/components/admin/AdminDonations";
 import AdminVolunteers from "@/components/admin/AdminVolunteers";
+import AdminPartners from "@/components/admin/AdminPartners";
 import RichEditor from "@/components/admin/RichEditor";
 import ImageUpload from "@/components/admin/ImageUpload";
 import { AdminLayout } from "@/components/admin/AdminLayout";
@@ -176,6 +177,7 @@ export default function Admin() {
       {activeTab === "projects" && <ProjectsAdmin />}
       {activeTab === "news" && <NewsAdmin />}
       {activeTab === "governance" && <AdminGovernance />}
+      {activeTab === "partners" && <AdminPartners />}
       {activeTab === "contact" && <AdminContact />}
       {activeTab === "donations" && <AdminDonations />}
       {activeTab === "volunteers" && <AdminVolunteers />}

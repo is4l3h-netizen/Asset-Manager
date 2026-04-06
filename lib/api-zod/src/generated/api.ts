@@ -392,3 +392,66 @@ export const GetNewsCategoriesResponseItem = zod.string();
 export const GetNewsCategoriesResponse = zod.array(
   GetNewsCategoriesResponseItem,
 );
+
+/**
+ * @summary List partners
+ */
+export const ListPartnersQueryParams = zod.object({
+  category: zod.string().optional(),
+  active: zod.coerce.boolean().optional(),
+});
+
+export const PartnerItem = zod.object({
+  id: zod.number(),
+  name: zod.string(),
+  nameEn: zod.string().nullish(),
+  logoUrl: zod.string().nullish(),
+  websiteUrl: zod.string().nullish(),
+  category: zod.string(),
+  description: zod.string().nullish(),
+  sortOrder: zod.number(),
+  active: zod.boolean(),
+  createdAt: zod.string(),
+  updatedAt: zod.string(),
+});
+
+export const ListPartnersResponse = zod.array(PartnerItem);
+
+/**
+ * @summary Create a partner
+ */
+export const CreatePartnerBody = zod.object({
+  name: zod.string(),
+  nameEn: zod.string().nullish(),
+  logoUrl: zod.string().nullish(),
+  websiteUrl: zod.string().nullish(),
+  category: zod.string().default("government"),
+  description: zod.string().nullish(),
+  sortOrder: zod.number().optional(),
+  active: zod.boolean().optional(),
+});
+
+/**
+ * @summary Update a partner
+ */
+export const UpdatePartnerParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const UpdatePartnerBody = zod.object({
+  name: zod.string().optional(),
+  nameEn: zod.string().nullish(),
+  logoUrl: zod.string().nullish(),
+  websiteUrl: zod.string().nullish(),
+  category: zod.string().optional(),
+  description: zod.string().nullish(),
+  sortOrder: zod.number().optional(),
+  active: zod.boolean().optional(),
+});
+
+/**
+ * @summary Delete a partner
+ */
+export const DeletePartnerParams = zod.object({
+  id: zod.coerce.number(),
+});

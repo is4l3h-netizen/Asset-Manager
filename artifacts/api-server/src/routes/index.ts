@@ -12,6 +12,7 @@ import sitemapRouter from "./sitemap";
 import storageRouter from "./storage";
 import donationsRouter from "./donations";
 import volunteersRouter from "./volunteers";
+import partnersRouter from "./partners";
 
 const router: IRouter = Router();
 
@@ -28,5 +29,6 @@ router.use(sitemapRouter);
 router.use(storageRouter);
 router.use(donationsRouter);
 router.use(volunteersRouter);
+router.use(partnersRouter);
 
 export default router;

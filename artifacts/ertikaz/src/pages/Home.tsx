@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "wouter";
-import { useGetImpactStats, useListNews, useListProjects } from "@workspace/api-client-react";
+import { useGetImpactStats, useListNews, useListProjects, useListPartners } from "@workspace/api-client-react";
 import DonationModal from "@/components/DonationModal";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
@@ -85,13 +85,13 @@ const PROGRAM_AREAS = [
   { CustomIcon: null,            icon: Award,         label: "معايير الجودة",        color: "#C8973B", bg: "#FBF4E8" },
 ];
 
-/* ── Partners ──────────────────────────────────────────────────────── */
-const PARTNERS = [
-  { name: "المركز الوطني لتنمية القطاع غير الربحي", abbr: "NCNP" },
-  { name: "الدفاع المدني السعودي",                   abbr: "SRCD" },
-  { name: "وزارة الداخلية",                           abbr: "MOI" },
-  { name: "هيئة الهلال الأحمر السعودي",              abbr: "SRCA" },
-  { name: "الشبكة الخليجية لإدارة الأزمات",           abbr: "GNCM" },
+/* ── Partners (static fallback when DB is empty) ───────────────────── */
+const STATIC_PARTNERS = [
+  { id: -1, name: "المركز الوطني لتنمية القطاع غير الربحي", nameEn: "NCNP", logoUrl: null, websiteUrl: null, active: true },
+  { id: -2, name: "الدفاع المدني السعودي",                   nameEn: "SRCD", logoUrl: null, websiteUrl: null, active: true },
+  { id: -3, name: "وزارة الداخلية",                           nameEn: "MOI",  logoUrl: null, websiteUrl: null, active: true },
+  { id: -4, name: "هيئة الهلال الأحمر السعودي",              nameEn: "SRCA", logoUrl: null, websiteUrl: null, active: true },
+  { id: -5, name: "الشبكة الخليجية لإدارة الأزمات",           nameEn: "GNCM", logoUrl: null, websiteUrl: null, active: true },
 ];
 
 /* ── Contribution ways ─────────────────────────────────────────────── */
@@ -140,6 +140,8 @@ export default function Home() {
   const { data: stats, isLoading: statsLoading } = useGetImpactStats();
   const { data: newsPage, isLoading: newsLoading } = useListNews({ limit: 4 });
   const { data: projectsPage, isLoading: projectsLoading } = useListProjects({ status: "active", limit: 6 });
+  const { data: partnersData } = useListPartners({ active: true });
+  const displayPartners = (partnersData && partnersData.length > 0) ? partnersData : STATIC_PARTNERS;
 
   const featuredNews = newsPage?.items[0];
   const sideNews = newsPage?.items.slice(1, 4) ?? [];
@@ -427,21 +429,46 @@ export default function Home() {
       </section>
 
       {/* ═══ PARTNERS STRIP ══════════════════════════════════════════ */}
-      <section className="py-12 bg-white border-y border-slate-100">
+      <section className="py-16 bg-white border-y border-slate-100">
         <div className="max-w-7xl mx-auto px-8">
-          <p className="text-center text-xs text-slate-400 font-black tracking-widest uppercase mb-8">شركاؤنا والجهات الداعمة</p>
-          <div className="flex flex-wrap justify-center items-center gap-5">
-            {PARTNERS.map(p => (
-              <div key={p.name}
-                className="flex items-center gap-3 bg-[#F2F3F6] hover:bg-[#EEF1FB] border border-transparent hover:border-[#1B2B6B]/10 px-5 py-3 rounded-2xl transition-all group">
-                {/* Official-looking monogram */}
-                <div className="w-8 h-8 rounded-lg bg-[#1B2B6B] flex items-center justify-center text-white text-[10px] font-black shrink-0">
-                  {p.abbr}
-                </div>
+          <div className="flex items-center justify-center gap-3 mb-10">
+            <div className="h-px flex-1 bg-[#C8973B]/20 max-w-24" />
+            <p className="text-center text-xs text-slate-400 font-black tracking-widest uppercase">شركاؤنا والجهات الداعمة</p>
+            <div className="h-px flex-1 bg-[#C8973B]/20 max-w-24" />
+          </div>
+          <div className="flex flex-wrap justify-center items-stretch gap-4">
+            {displayPartners.map(p => (
+              <a
+                key={p.id}
+                href={p.websiteUrl ?? undefined}
+                target={p.websiteUrl ? "_blank" : undefined}
+                rel="noopener noreferrer"
+                className={`flex items-center gap-3 bg-[#F2F3F6] hover:bg-[#EEF1FB] border border-transparent hover:border-[#1B2B6B]/10 px-5 py-4 rounded-2xl transition-all group ${p.websiteUrl ? "cursor-pointer" : "cursor-default"}`}
+              >
+                {/* Logo or monogram */}
+                {p.logoUrl ? (
+                  <div className="w-12 h-10 flex items-center justify-center shrink-0">
+                    <img
+                      src={p.logoUrl}
+                      alt={p.name}
+                      className="max-w-full max-h-full object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300"
+                      onError={e => {
+                        const wrapper = (e.currentTarget as HTMLImageElement).parentElement;
+                        if (wrapper) {
+                          wrapper.innerHTML = `<div class="w-10 h-10 rounded-xl bg-[#1B2B6B] flex items-center justify-center text-white text-[9px] font-black">${(p.nameEn ?? p.name.slice(0, 4)).slice(0, 4)}</div>`;
+                        }
+                      }}
+                    />
+                  </div>
+                ) : (
+                  <div className="w-10 h-10 rounded-xl bg-[#1B2B6B] flex items-center justify-center text-white text-[9px] font-black shrink-0 group-hover:bg-[#C8973B] transition-colors">
+                    {(p.nameEn ?? p.name).slice(0, 4)}
+                  </div>
+                )}
                 <span className="text-xs font-bold text-[#1B2B6B] group-hover:text-[#C8973B] transition-colors whitespace-nowrap">
                   {p.name}
                 </span>
-              </div>
+              </a>
             ))}
           </div>
         </div>
