@@ -29,7 +29,7 @@ import { useToast } from "@/hooks/use-toast";
 import {
   Lock, Plus, Trash2, Edit, Activity, CheckCircle2, XCircle,
   Briefcase, FileText, FolderOpen, TrendingUp, Users as UsersIcon,
-  BarChart3, Globe, ArrowLeft
+  BarChart3, Globe, ArrowLeft, Mail, HeartHandshake, Building2
 } from "lucide-react";
 import { format } from "date-fns";
 import AdminSettings from "@/components/admin/AdminSettings";
