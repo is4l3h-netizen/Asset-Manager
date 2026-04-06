@@ -92,7 +92,7 @@
   --destructive: 0 84% 60%;
   --destructive-foreground: 0 0% 100%;
 
-  --app-font-sans: 'Tajawal', sans-serif;
+  --app-font-sans: 'Alexandria', 'IBM Plex Sans Arabic', sans-serif;
   --app-font-serif: Georgia, serif;
   --app-font-mono: Menlo, monospace;
   
@@ -140,6 +140,8 @@
 @layer base {
   * {
     @apply border-border;
+    font-feature-settings: "lnum" 1, "tnum" 1;
+    font-variant-numeric: lining-nums tabular-nums;
   }
 
   body {
