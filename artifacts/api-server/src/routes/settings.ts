@@ -68,6 +68,12 @@ const DEFAULT_SETTINGS = [
   { key: "volunteer_page_intro", value: "كن جزءاً من رحلتنا نحو مجتمع أكثر أماناً ومرونة. نرحّب بالمتطوعين من مختلف التخصصات.", label: "مقدمة صفحة التطوع", group: "volunteer" },
   { key: "volunteer_benefits", value: "شهادة تطوع معتمدة|تطوير المهارات المهنية|الانضمام لشبكة خبراء متخصصة|المشاركة في فعاليات وورش العمل", label: "مزايا التطوع (مفصولة بـ |)", group: "volunteer" },
   { key: "volunteer_areas", value: "التدريب والتعليم|البحث والدراسات|التوعية المجتمعية|الإدارة والتنظيم|التقنية والرقمنة|الإعلام والتواصل", label: "مجالات التطوع (مفصولة بـ |)", group: "volunteer" },
+
+  // Legal pages
+  { key: "privacy_policy_content", value: "", label: "محتوى سياسة الخصوصية (HTML)", group: "legal" },
+  { key: "privacy_policy_updated", value: "", label: "تاريخ آخر تحديث — سياسة الخصوصية", group: "legal" },
+  { key: "terms_of_use_content", value: "", label: "محتوى شروط الاستخدام (HTML)", group: "legal" },
+  { key: "terms_of_use_updated", value: "", label: "تاريخ آخر تحديث — شروط الاستخدام", group: "legal" },
 ];
 
 async function ensureDefaults() {

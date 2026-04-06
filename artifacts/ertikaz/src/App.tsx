@@ -13,6 +13,8 @@ import Governance from "@/pages/Governance";
 import Contact from "@/pages/Contact";
 import Volunteer from "@/pages/Volunteer";
 import Admin from "@/pages/Admin";
+import Privacy from "@/pages/Privacy";
+import Terms from "@/pages/Terms";
 import NotFound from "@/pages/not-found";
 import CmsInjector from "@/components/CmsInjector";
 
@@ -31,6 +33,8 @@ function PublicRoutes() {
         <Route path="/governance" component={Governance} />
         <Route path="/volunteer" component={Volunteer} />
         <Route path="/contact" component={Contact} />
+        <Route path="/privacy" component={Privacy} />
+        <Route path="/terms" component={Terms} />
         <Route component={NotFound} />
       </Switch>
     </Layout>

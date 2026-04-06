@@ -195,9 +195,9 @@ export function Footer() {
             جميع الحقوق محفوظة © {new Date().getFullYear()} {siteName}
           </p>
           <div className="flex items-center gap-4">
-            <a href="#" className="hover:text-white/60 transition-colors">سياسة الخصوصية</a>
+            <Link href="/privacy" className="hover:text-white/60 transition-colors">سياسة الخصوصية</Link>
             <span>·</span>
-            <a href="#" className="hover:text-white/60 transition-colors">شروط الاستخدام</a>
+            <Link href="/terms" className="hover:text-white/60 transition-colors">شروط الاستخدام</Link>
           </div>
         </div>
       </div>
