@@ -9,7 +9,6 @@ const navLinks = [
   { href: "/projects",  label: "المبادرات" },
   { href: "/news",      label: "المركز الإعلامي" },
   { href: "/governance",label: "الحوكمة" },
-  { href: "/volunteer", label: "تطوع" },
   { href: "/contact",   label: "اتصل بنا" },
 ];
 
@@ -102,7 +101,7 @@ export function Navbar() {
                 href="/volunteer"
                 className="bg-[#C8973B] text-white px-6 py-2.5 rounded-lg text-sm font-bold hover:bg-[#b8832a] active:scale-95 transition-all shadow-sm"
               >
-                انضم إلينا
+                بوابة التطوع
               </Link>
             </div>
 
@@ -143,7 +142,7 @@ export function Navbar() {
                 onClick={() => setMobileOpen(false)}
                 className="mt-3 flex items-center justify-center bg-[#C8973B] text-white py-3 px-4 rounded-xl font-bold text-sm"
               >
-                انضم إلينا
+                بوابة التطوع
               </Link>
             </nav>
           </div>
