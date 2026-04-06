@@ -3,8 +3,8 @@ import {
   LayoutDashboard, Briefcase, FileText, FolderOpen,
   Mail, Users, Settings,
   Shield, ExternalLink, Menu, X, LogOut,
-  HeartHandshake, HandCoins, Bell, HelpCircle,
-  Sun, Search, Anchor, Building2
+  HeartHandshake, HandCoins, Bell,
+  Search, Anchor, Building2, Plus
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
@@ -67,14 +67,14 @@ export function AdminLayout({
   const SidebarContent = () => (
     <div className="flex flex-col h-full">
       {/* Brand */}
-      <div className="p-6 pb-4">
+      <div className="px-6 pt-6 pb-4">
         <div className="flex items-center gap-3 mb-8">
-          <div className="w-10 h-10 bg-[#C8973B] rounded-xl flex items-center justify-center shrink-0 shadow-lg shadow-[#C8973B]/30">
-            <Anchor className="w-5 h-5 text-white" strokeWidth={2.5} />
+          <div className="w-10 h-10 bg-[#ffdeaa] rounded-lg flex items-center justify-center shrink-0">
+            <Anchor className="w-5 h-5 text-[#1B2B6B]" strokeWidth={2.5} />
           </div>
           <div>
             <h1 className="text-lg font-black text-white tracking-tight leading-tight">ارتكاز</h1>
-            <p className="text-[10px] text-slate-400 leading-tight">نظام إدارة المحتوى</p>
+            <p className="text-[10px] text-slate-400 uppercase tracking-widest leading-tight">الإدارة المؤسسية</p>
           </div>
         </div>
 
@@ -96,13 +96,13 @@ export function AdminLayout({
                       key={item.value}
                       onClick={() => { onTabChange(item.value); setSidebarOpen(false); }}
                       className={cn(
-                        "w-full flex items-center gap-3 px-4 py-3 mx-0 rounded-xl text-sm font-bold transition-all duration-200 text-right",
+                        "w-full flex items-center gap-3 px-4 py-3 text-sm font-bold transition-all duration-200 text-right",
                         isActive
-                          ? "bg-[#C8973B] text-white shadow-lg shadow-[#C8973B]/25"
-                          : "text-slate-300 hover:text-white hover:bg-white/[0.07]"
+                          ? "bg-white/10 text-[#ffdeaa] border-r-4 border-[#ffdeaa]"
+                          : "text-slate-300 hover:text-white hover:bg-white/[0.05] hover:translate-x-0.5 border-r-4 border-transparent"
                       )}
                     >
-                      <item.icon className={cn("w-4 h-4 shrink-0", isActive ? "text-white" : "text-white/40")} />
+                      <item.icon className={cn("w-4 h-4 shrink-0", isActive ? "text-[#ffdeaa]" : "text-white/40")} />
                       <span className="flex-1 text-right">{item.label}</span>
                       {badge > 0 && (
                         <Badge className="h-5 min-w-5 px-1.5 text-[10px] bg-red-500 text-white border-0">
@@ -118,20 +118,24 @@ export function AdminLayout({
         </nav>
       </div>
 
-      {/* Footer */}
-      <div className="mt-auto px-4 py-4 border-t border-white/[0.07] space-y-0.5">
+      {/* CTA Button */}
+      <div className="px-5 mt-4">
         <a
           href="/"
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-3 px-4 py-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-white/[0.07] text-sm font-medium transition-all"
+          className="w-full flex items-center justify-center gap-2 py-3 px-4 bg-[#ffdeaa] text-[#1B2B6B] rounded-lg font-black text-sm active:scale-95 transition-transform"
         >
-          <ExternalLink className="w-4 h-4 shrink-0" />
+          <ExternalLink className="w-4 h-4" />
           <span>عرض الموقع العام</span>
         </a>
+      </div>
+
+      {/* Footer */}
+      <div className="mt-auto px-4 py-4 border-t border-white/[0.07] space-y-0.5">
         <button
           onClick={onLogout}
-          className="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-slate-400 hover:text-red-400 hover:bg-red-500/[0.08] text-sm font-medium transition-all text-right"
+          className="w-full flex items-center gap-3 px-4 py-2.5 text-slate-400 hover:text-red-400 hover:bg-red-500/[0.08] text-sm font-medium transition-all text-right"
         >
           <LogOut className="w-4 h-4 shrink-0" />
           <span>تسجيل الخروج</span>
@@ -141,9 +145,16 @@ export function AdminLayout({
   );
 
   return (
-    <div className="min-h-screen bg-[#F4F5F8] flex" dir="rtl">
+    <div
+      className="min-h-screen flex"
+      dir="rtl"
+      style={{
+        backgroundColor: "#f2f3f6",
+        backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l2.5 7.5L40 10l-7.5 2.5L30 20l-2.5-7.5L20 10l7.5-2.5L30 0z' fill='%231b2b6b' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E")`,
+      }}
+    >
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex w-64 shrink-0 flex-col bg-[#1B2B6B] fixed right-0 top-0 bottom-0 z-30 shadow-2xl shadow-[#1B2B6B]/20">
+      <aside className="hidden lg:flex w-64 shrink-0 flex-col bg-[#1B2B6B] fixed right-0 top-0 bottom-0 z-30 shadow-xl">
         <SidebarContent />
       </aside>
 
@@ -169,8 +180,15 @@ export function AdminLayout({
       {/* Main Content */}
       <div className="flex-1 lg:mr-64 flex flex-col min-h-screen">
         {/* Topbar — Glassmorphism */}
-        <header className="sticky top-0 z-20 bg-white/80 backdrop-blur-xl border-b border-white/60 shadow-sm shadow-slate-200/50 h-16 flex items-center justify-between px-6 lg:px-8">
-          {/* Left: Mobile toggle + Search */}
+        <header
+          className="sticky top-0 z-20 h-16 flex items-center justify-between px-6 lg:px-8 border-b border-white/60 shadow-sm"
+          style={{
+            backgroundColor: "rgba(248,249,252,0.85)",
+            backdropFilter: "blur(24px)",
+            WebkitBackdropFilter: "blur(24px)",
+          }}
+        >
+          {/* Right: Mobile toggle + Search */}
           <div className="flex items-center gap-4">
             <button
               className="lg:hidden p-2 text-slate-500 hover:text-[#1B2B6B] hover:bg-slate-100 rounded-lg transition-colors"
@@ -178,20 +196,20 @@ export function AdminLayout({
             >
               <Menu className="w-5 h-5" />
             </button>
-            {/* Search — desktop only */}
+            {/* Search */}
             <div className="relative hidden md:block">
+              <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
               <input
                 value={searchVal}
                 onChange={e => setSearchVal(e.target.value)}
                 placeholder="البحث في لوحة التحكم..."
-                className="bg-[#F2F3F6] border-0 rounded-full pr-10 pl-4 py-2 text-sm text-[#1B2B6B] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#C8973B]/20 focus:bg-white w-60 transition-all"
+                className="bg-[#f2f3f6] border-0 rounded-lg pr-10 pl-4 py-2 text-sm text-[#1B2B6B] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1B2B6B]/20 focus:bg-white w-72 transition-all"
                 dir="rtl"
               />
-              <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
             </div>
           </div>
 
-          {/* Right: Page label + actions + user */}
+          {/* Left: actions + user */}
           <div className="flex items-center gap-4">
             {/* Current page label — mobile */}
             <div className="flex items-center gap-2 md:hidden">
@@ -199,32 +217,30 @@ export function AdminLayout({
               <span className="text-sm font-bold text-[#1B2B6B]">{currentLabel}</span>
             </div>
 
-            {/* Action buttons */}
-            <div className="hidden sm:flex items-center gap-1">
-              <button className="w-9 h-9 flex items-center justify-center hover:bg-slate-100 rounded-full transition-all text-[#1B2B6B] relative">
-                <Bell className="w-4 h-4" />
-                {unreadMessages > 0 && (
-                  <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-red-500" />
-                )}
-              </button>
-              <button className="w-9 h-9 flex items-center justify-center hover:bg-slate-100 rounded-full transition-all text-[#1B2B6B]">
-                <Sun className="w-4 h-4" />
-              </button>
-              <button className="w-9 h-9 flex items-center justify-center hover:bg-slate-100 rounded-full transition-all text-[#1B2B6B]">
-                <HelpCircle className="w-4 h-4" />
-              </button>
+            {/* Branch selector — desktop */}
+            <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 bg-[#f2f3f6] rounded-lg cursor-pointer hover:bg-[#e7e8eb] transition-colors">
+              <Building2 className="w-4 h-4 text-slate-500" />
+              <span className="text-sm font-medium text-slate-600">الفرع الرئيسي</span>
             </div>
+
+            {/* Bell */}
+            <button className="relative w-9 h-9 flex items-center justify-center hover:bg-[#f2f3f6] rounded-lg transition-all text-[#1B2B6B]">
+              <Bell className="w-4 h-4" />
+              {unreadMessages > 0 && (
+                <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-red-500 border-2 border-white" />
+              )}
+            </button>
 
             {/* Divider */}
             <div className="hidden sm:block h-7 w-px bg-slate-200" />
 
-            {/* User profile */}
+            {/* User */}
             <div className="flex items-center gap-3 cursor-pointer group">
               <div className="text-right hidden sm:block">
-                <p className="text-xs font-bold text-[#1B2B6B] leading-tight">المدير العام</p>
-                <p className="text-[10px] text-slate-400 leading-tight">admin@ertikaz.org.sa</p>
+                <p className="text-sm font-bold text-[#1B2B6B] leading-none">المدير العام</p>
+                <p className="text-[10px] text-slate-400 mt-0.5">admin@ertikaz.org.sa</p>
               </div>
-              <div className="w-8 h-8 rounded-full bg-[#1B2B6B] flex items-center justify-center text-white text-xs font-black group-hover:bg-[#C8973B] transition-colors">
+              <div className="w-9 h-9 rounded-lg bg-[#1B2B6B] flex items-center justify-center text-white text-sm font-black group-hover:bg-[#C8973B] transition-colors border-2 border-[#f2f3f6]">
                 م
               </div>
             </div>
@@ -244,8 +260,8 @@ export function AdminLayout({
 export function AdminPageHeader({ title, subtitle }: { title: string; subtitle?: string }) {
   return (
     <div className="mb-8">
-      <h2 className="text-3xl font-black text-[#1B2B6B] mb-1">{title}</h2>
-      {subtitle && <p className="text-slate-400 text-sm">{subtitle}</p>}
+      <h2 className="text-3xl font-black text-[#001356] mb-1">{title}</h2>
+      {subtitle && <p className="text-slate-500 text-sm font-medium">{subtitle}</p>}
     </div>
   );
 }
@@ -263,11 +279,11 @@ export function AdminCard({
   className?: string;
 }) {
   return (
-    <section className={cn("bg-white rounded-2xl p-7 shadow-[0_2px_24px_rgba(27,43,107,0.06)]", className)}>
+    <section className={cn("bg-white rounded-2xl p-7 border border-slate-200/60 shadow-[0_2px_20px_rgba(25,28,30,0.06)]", className)}>
       {title && (
-        <div className="flex items-center gap-2.5 mb-6">
+        <div className="flex items-center gap-2.5 mb-6 pb-5 border-b border-[#f2f3f6]">
           {icon && <span className="text-[#C8973B]">{icon}</span>}
-          <h3 className="text-lg font-black text-[#1B2B6B]">{title}</h3>
+          <h3 className="text-lg font-black text-[#001356]">{title}</h3>
         </div>
       )}
       {children}
@@ -287,7 +303,7 @@ export function StitchField({ label, children }: { label: string; children: Reac
 
 /* ─── Stitch input className helper ─────────────────────────────── */
 export const stitchInputCls =
-  "w-full bg-[#F2F3F6] border-0 rounded-xl px-4 py-3 text-sm text-[#1B2B6B] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#C8973B]/20 focus:bg-white transition-all";
+  "w-full bg-[#f2f3f6] border-0 rounded-xl px-4 py-3 text-sm text-[#1B2B6B] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1B2B6B]/20 focus:bg-white transition-all";
 
 /* ─── Pill tab bar ───────────────────────────────────────────────── */
 export function StitchTabs({
@@ -300,7 +316,7 @@ export function StitchTabs({
   onChange: (v: string) => void;
 }) {
   return (
-    <div className="flex items-center gap-1 mb-8 bg-[#F2F3F6] p-1.5 rounded-xl w-fit flex-wrap">
+    <div className="flex items-center gap-1 mb-8 bg-[#f2f3f6] p-1.5 rounded-xl w-fit flex-wrap">
       {tabs.map(t => (
         <button
           key={t.value}
@@ -308,7 +324,7 @@ export function StitchTabs({
           className={cn(
             "px-5 py-2.5 rounded-lg text-sm font-bold transition-all",
             active === t.value
-              ? "bg-white shadow-sm text-[#C8973B]"
+              ? "bg-white shadow-sm text-[#001356]"
               : "text-slate-500 hover:text-[#1B2B6B]"
           )}
         >

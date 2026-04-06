@@ -194,95 +194,247 @@ function DashboardOverview() {
   const { data: activity } = useGetRecentActivity({ limit: 6 });
 
   const statCards = [
-    { label: "إجمالي المشاريع", value: stats?.totalProjects ?? "—", icon: Briefcase, accent: "#1B2B6B", lightBg: "#EEF1FB" },
-    { label: "إجمالي المستفيدين", value: stats?.totalBeneficiaries?.toLocaleString("ar-SA") ?? "—", icon: UsersIcon, accent: "#C8973B", lightBg: "#FBF4E8" },
-    { label: "الجلسات التدريبية", value: stats?.totalTrainingSessions ?? "—", icon: TrendingUp, accent: "#10b981", lightBg: "#ecfdf5" },
-    { label: "الأخبار المنشورة", value: stats?.totalNewsArticles ?? "—", icon: FileText, accent: "#8b5cf6", lightBg: "#f5f3ff" },
+    {
+      label: "المشاريع والمبادرات",
+      value: stats?.totalProjects ?? "—",
+      icon: Briefcase,
+      border: "#001356",
+      iconBg: "rgba(0,19,86,0.05)",
+      iconColor: "#001356",
+      trend: "+١٢٪",
+      trendUp: true,
+    },
+    {
+      label: "إجمالي المستفيدين",
+      value: stats?.totalBeneficiaries?.toLocaleString("ar-SA") ?? "—",
+      icon: UsersIcon,
+      border: "#036d36",
+      iconBg: "rgba(3,109,54,0.05)",
+      iconColor: "#036d36",
+      trend: "+٥٪",
+      trendUp: true,
+    },
+    {
+      label: "الجلسات التدريبية",
+      value: stats?.totalTrainingSessions ?? "—",
+      icon: TrendingUp,
+      border: "#c19035",
+      iconBg: "rgba(255,222,170,0.3)",
+      iconColor: "#c19035",
+      trend: "+٨٪",
+      trendUp: true,
+    },
+    {
+      label: "الأخبار المنشورة",
+      value: stats?.totalNewsArticles ?? "—",
+      icon: FileText,
+      border: "#ba1a1a",
+      iconBg: "rgba(186,26,26,0.05)",
+      iconColor: "#ba1a1a",
+      trend: "٠٪",
+      trendUp: false,
+    },
   ];
 
   return (
     <div className="space-y-8">
       {/* Page header */}
-      <div className="flex items-start justify-between">
+      <div className="flex items-end justify-between">
         <div>
-          <h2 className="text-3xl font-black text-[#1B2B6B] mb-1">نظرة عامة</h2>
-          <p className="text-slate-400 text-sm">ملخص أداء المنصة والمحتوى</p>
+          <h2 className="text-3xl font-black text-[#001356] mb-1">لوحة الإحصائيات العامة</h2>
+          <p className="text-slate-500 font-medium text-sm">مرحباً بك مجدداً — إليك ملخص أداء المنصة اليوم</p>
         </div>
-        <div className={`flex items-center gap-2 text-xs px-3 py-2 rounded-xl font-bold ${health?.status === "ok" ? "text-emerald-700 bg-emerald-50" : "text-red-600 bg-red-50"}`}>
-          {health?.status === "ok"
-            ? <><CheckCircle2 className="w-3.5 h-3.5" /> النظام يعمل</>
-            : <><XCircle className="w-3.5 h-3.5" /> خلل في النظام</>
-          }
+        <div className="flex gap-3">
+          <div className={`flex items-center gap-2 text-xs px-3 py-2 rounded-lg font-bold border ${health?.status === "ok" ? "text-emerald-700 bg-emerald-50 border-emerald-200" : "text-red-600 bg-red-50 border-red-200"}`}>
+            {health?.status === "ok"
+              ? <><CheckCircle2 className="w-3.5 h-3.5" /> النظام يعمل</>
+              : <><XCircle className="w-3.5 h-3.5" /> خلل في النظام</>
+            }
+          </div>
+          <a
+            href={`${import.meta.env.BASE_URL}api/sitemap.xml`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 px-4 py-2 bg-white border border-slate-200/60 text-[#001356] rounded-lg font-bold text-sm hover:bg-[#f2f3f6] transition-colors shadow-sm"
+          >
+            <BarChart3 className="w-4 h-4" />
+            خريطة Sitemap
+          </a>
         </div>
       </div>
 
-      {/* Stat Cards */}
+      {/* KPI Cards — Sovereign Excellence style */}
       <div className="grid grid-cols-2 xl:grid-cols-4 gap-5">
         {statCards.map(card => (
-          <div key={card.label} className="bg-white rounded-2xl p-6 shadow-[0_2px_24px_rgba(27,43,107,0.06)] hover:shadow-[0_4px_32px_rgba(27,43,107,0.10)] transition-shadow">
-            <div className="w-11 h-11 rounded-xl flex items-center justify-center mb-4" style={{ background: card.lightBg }}>
-              <card.icon className="w-5 h-5" style={{ color: card.accent }} />
+          <div
+            key={card.label}
+            className="bg-white rounded-2xl p-6 border border-slate-200/60 shadow-[0_2px_20px_rgba(25,28,30,0.06)] relative overflow-hidden"
+            style={{ borderRightWidth: 4, borderRightColor: card.border, borderRightStyle: "solid" }}
+          >
+            {/* Top row */}
+            <div className="flex justify-between items-start mb-4">
+              <div className="p-2 rounded-lg" style={{ background: card.iconBg }}>
+                <card.icon className="w-5 h-5" style={{ color: card.iconColor }} />
+              </div>
+              <span
+                className="text-xs font-bold flex items-center gap-0.5 px-2 py-1 rounded-full"
+                style={{
+                  background: card.trendUp ? "rgba(3,109,54,0.08)" : "rgba(100,100,100,0.08)",
+                  color: card.trendUp ? "#036d36" : "#767681",
+                }}
+              >
+                {card.trendUp ? (
+                  <TrendingUp className="w-3 h-3" />
+                ) : (
+                  <span className="w-3 text-center">—</span>
+                )}
+                {card.trend}
+              </span>
             </div>
-            <div className="text-3xl font-black mb-1" style={{ color: card.accent }}>{card.value}</div>
-            <div className="text-xs text-slate-400 font-medium">{card.label}</div>
+            <p className="text-slate-500 text-sm font-medium">{card.label}</p>
+            <h3 className="text-2xl font-black mt-1" style={{ color: "#001356" }}>{card.value}</h3>
+            {/* Watermark icon */}
+            <div className="absolute -bottom-2 -left-2 opacity-[0.04]">
+              <card.icon className="w-16 h-16" style={{ color: card.border }} />
+            </div>
           </div>
         ))}
       </div>
 
-      {/* Project Status + Activity */}
+      {/* Main grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Project status */}
+        {/* Project status + Quick links */}
         <div className="lg:col-span-2 space-y-5">
-          <h3 className="text-sm font-black text-[#1B2B6B] uppercase tracking-wider">حالة المشاريع</h3>
-          <div className="grid grid-cols-3 gap-4">
-            {[
-              { label: "جارٍ التنفيذ", value: projectStatus?.active ?? 0, color: "#1B2B6B", bg: "#EEF1FB" },
-              { label: "مكتمل", value: projectStatus?.completed ?? 0, color: "#10b981", bg: "#ecfdf5" },
-              { label: "قادم", value: projectStatus?.upcoming ?? 0, color: "#C8973B", bg: "#FBF4E8" },
-            ].map(s => (
-              <div key={s.label} className="bg-white rounded-2xl p-5 text-center shadow-[0_2px_16px_rgba(27,43,107,0.06)]">
-                <div className="text-3xl font-black mb-1" style={{ color: s.color }}>{s.value}</div>
-                <div className="text-xs text-slate-400 font-medium">{s.label}</div>
-              </div>
-            ))}
+          <div className="bg-white rounded-2xl border border-slate-200/60 shadow-[0_2px_20px_rgba(25,28,30,0.06)] overflow-hidden">
+            <div className="px-6 py-4 border-b border-[#f2f3f6] flex justify-between items-center">
+              <h3 className="text-base font-black text-[#001356]">حالة المشاريع</h3>
+              <a href="/" target="_blank" className="flex items-center gap-1.5 text-xs text-[#C8973B] hover:underline font-bold">
+                <Globe className="w-3.5 h-3.5" />
+                عرض الموقع
+              </a>
+            </div>
+            <div className="grid grid-cols-3 divide-x divide-x-reverse divide-[#f2f3f6]">
+              {[
+                { label: "جارٍ التنفيذ", value: projectStatus?.active ?? 0, border: "#001356", color: "#001356" },
+                { label: "مكتمل", value: projectStatus?.completed ?? 0, border: "#036d36", color: "#036d36" },
+                { label: "قادم", value: projectStatus?.upcoming ?? 0, border: "#c19035", color: "#c19035" },
+              ].map(s => (
+                <div
+                  key={s.label}
+                  className="p-6 text-center"
+                  style={{ borderTopWidth: 3, borderTopColor: s.border, borderTopStyle: "solid" }}
+                >
+                  <div className="text-3xl font-black mb-1" style={{ color: s.color }}>{s.value}</div>
+                  <div className="text-xs text-slate-500 font-medium">{s.label}</div>
+                </div>
+              ))}
+            </div>
           </div>
 
-          {/* Quick links */}
-          <div className="grid grid-cols-2 gap-3">
-            <a href="/" target="_blank" className="flex items-center gap-3 p-4 bg-white rounded-xl shadow-[0_2px_12px_rgba(27,43,107,0.05)] hover:shadow-[0_4px_20px_rgba(27,43,107,0.10)] transition-all text-sm font-bold text-[#1B2B6B]">
-              <Globe className="w-5 h-5 text-[#C8973B]" />
-              <span>عرض الموقع العام</span>
-            </a>
-            <a href={`${import.meta.env.BASE_URL}api/sitemap.xml`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 p-4 bg-white rounded-xl shadow-[0_2px_12px_rgba(27,43,107,0.05)] hover:shadow-[0_4px_20px_rgba(27,43,107,0.10)] transition-all text-sm font-bold text-[#1B2B6B]">
-              <BarChart3 className="w-5 h-5 text-[#C8973B]" />
-              <span>خريطة الموقع XML</span>
-            </a>
+          {/* Recent Donations table */}
+          <div className="bg-white rounded-2xl border border-slate-200/60 shadow-[0_2px_20px_rgba(25,28,30,0.06)] overflow-hidden">
+            <div className="px-6 py-4 border-b border-[#f2f3f6] flex justify-between items-center">
+              <h3 className="text-base font-black text-[#001356]">آخر النشاطات</h3>
+              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">مباشر</span>
+            </div>
+            {activity?.length ? (
+              <div>
+                {activity.map((item: any, idx: number) => (
+                  <div
+                    key={item.id}
+                    className={`flex gap-3 px-5 py-3.5 hover:bg-[#f2f3f6] transition-colors ${idx !== 0 ? "border-t border-[#f2f3f6]" : ""}`}
+                  >
+                    <div className="w-7 h-7 rounded-full bg-[#f2f3f6] flex items-center justify-center shrink-0 mt-0.5">
+                      {item.type === "project" && <Briefcase className="w-3.5 h-3.5 text-[#001356]" />}
+                      {item.type === "news" && <FileText className="w-3.5 h-3.5 text-[#001356]" />}
+                      {item.type === "governance" && <FolderOpen className="w-3.5 h-3.5 text-[#001356]" />}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-bold text-[#001356] line-clamp-1">{item.title}</p>
+                      <p className="text-xs text-slate-400 mt-0.5">{format(new Date(item.createdAt), "dd/MM/yyyy")}</p>
+                    </div>
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#f2f3f6] text-slate-500 self-center shrink-0">
+                      {item.type === "project" ? "مشروع" : item.type === "news" ? "خبر" : "حوكمة"}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="px-4 py-10 text-center text-slate-400 text-sm">لا توجد نشاطات حديثة</div>
+            )}
           </div>
         </div>
 
-        {/* Activity feed */}
-        <div>
-          <h3 className="text-sm font-black text-[#1B2B6B] uppercase tracking-wider mb-4 flex items-center gap-2">
-            <Activity className="w-4 h-4 text-[#C8973B]" />
-            آخر النشاطات
-          </h3>
-          <div className="bg-white rounded-2xl shadow-[0_2px_24px_rgba(27,43,107,0.06)] overflow-hidden">
-            {activity?.map((item: any, idx: number) => (
-              <div key={item.id} className={`flex gap-3 px-4 py-3.5 hover:bg-[#F4F5F8] transition-colors ${idx !== 0 ? "border-t border-[#F4F5F8]" : ""}`}>
-                <div className="w-7 h-7 rounded-full bg-[#EEF1FB] flex items-center justify-center shrink-0 mt-0.5">
-                  {item.type === "project" && <Briefcase className="w-3.5 h-3.5 text-[#1B2B6B]" />}
-                  {item.type === "news" && <FileText className="w-3.5 h-3.5 text-[#1B2B6B]" />}
-                  {item.type === "governance" && <FolderOpen className="w-3.5 h-3.5 text-[#1B2B6B]" />}
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p className="text-sm font-bold text-[#1B2B6B] line-clamp-1">{item.title}</p>
-                  <p className="text-xs text-slate-400 mt-0.5">{format(new Date(item.createdAt), "dd/MM/yyyy")}</p>
-                </div>
+        {/* Alerts sidebar */}
+        <div className="space-y-5">
+          {/* System status card */}
+          <div className="bg-white rounded-2xl border border-slate-200/60 shadow-[0_2px_20px_rgba(25,28,30,0.06)] p-6">
+            <h3 className="text-base font-black text-[#001356] mb-5">توزيع المشاريع</h3>
+            {/* Simple donut visualization */}
+            <div className="relative w-40 h-40 mx-auto mb-6">
+              <svg className="w-full h-full -rotate-90" viewBox="0 0 36 36">
+                <circle cx="18" cy="18" r="15.915" fill="transparent" stroke="#f2f3f6" strokeWidth="3" />
+                <circle cx="18" cy="18" r="15.915" fill="transparent" stroke="#001356" strokeWidth="3"
+                  strokeDasharray={`${Math.min((projectStatus?.active ?? 0) / Math.max((projectStatus?.active ?? 0) + (projectStatus?.completed ?? 0) + (projectStatus?.upcoming ?? 0), 1) * 100, 100)} 100`}
+                  strokeDashoffset="0" />
+                <circle cx="18" cy="18" r="15.915" fill="transparent" stroke="#036d36" strokeWidth="3"
+                  strokeDasharray={`${Math.min((projectStatus?.completed ?? 0) / Math.max((projectStatus?.active ?? 0) + (projectStatus?.completed ?? 0) + (projectStatus?.upcoming ?? 0), 1) * 100, 100)} 100`}
+                  strokeDashoffset={`-${Math.min((projectStatus?.active ?? 0) / Math.max((projectStatus?.active ?? 0) + (projectStatus?.completed ?? 0) + (projectStatus?.upcoming ?? 0), 1) * 100, 100)}`} />
+                <circle cx="18" cy="18" r="15.915" fill="transparent" stroke="#ffdeaa" strokeWidth="3"
+                  strokeDasharray={`${Math.min((projectStatus?.upcoming ?? 0) / Math.max((projectStatus?.active ?? 0) + (projectStatus?.completed ?? 0) + (projectStatus?.upcoming ?? 0), 1) * 100, 100)} 100`}
+                  strokeDashoffset={`-${Math.min(((projectStatus?.active ?? 0) + (projectStatus?.completed ?? 0)) / Math.max((projectStatus?.active ?? 0) + (projectStatus?.completed ?? 0) + (projectStatus?.upcoming ?? 0), 1) * 100, 100)}`} />
+              </svg>
+              <div className="absolute inset-0 flex flex-col items-center justify-center">
+                <span className="text-2xl font-black text-[#001356]">
+                  {((projectStatus?.active ?? 0) + (projectStatus?.completed ?? 0) + (projectStatus?.upcoming ?? 0)) || "—"}
+                </span>
+                <span className="text-[10px] text-slate-400">إجمالي</span>
               </div>
-            ))}
-            {!activity?.length && (
-              <div className="px-4 py-10 text-center text-slate-400 text-sm">لا توجد نشاطات حديثة</div>
-            )}
+            </div>
+            <div className="space-y-3">
+              {[
+                { label: "جارٍ التنفيذ", color: "#001356", value: projectStatus?.active ?? 0 },
+                { label: "مكتمل", color: "#036d36", value: projectStatus?.completed ?? 0 },
+                { label: "قادم", color: "#ffdeaa", value: projectStatus?.upcoming ?? 0 },
+              ].map(item => (
+                <div key={item.label} className="flex justify-between items-center text-sm">
+                  <div className="flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full" style={{ background: item.color }} />
+                    <span className="text-slate-600 font-medium">{item.label}</span>
+                  </div>
+                  <span className="font-black text-[#001356]">{item.value}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Quick actions */}
+          <div className="bg-white rounded-2xl border border-slate-200/60 shadow-[0_2px_20px_rgba(25,28,30,0.06)] p-6">
+            <div className="flex justify-between items-center mb-5">
+              <h3 className="text-base font-black text-[#001356]">إجراءات سريعة</h3>
+              <Activity className="w-4 h-4 text-[#C8973B]" />
+            </div>
+            <div className="space-y-3">
+              {[
+                { label: "مراجعة الرسائل الواردة", sub: "لديك رسائل جديدة للمراجعة", border: "#ba1a1a", icon: Mail },
+                { label: "موافقة طلبات التطوع", sub: "طلبات بانتظار الموافقة", border: "#001356", icon: HeartHandshake },
+                { label: "تحديث الشراكات", sub: "مراجعة قائمة الشركاء والداعمين", border: "#036d36", icon: Building2 },
+              ].map(alert => (
+                <div
+                  key={alert.label}
+                  className="p-4 bg-[#f2f3f6] rounded-xl border-r-4 cursor-pointer hover:bg-[#e7e8eb] transition-colors"
+                  style={{ borderRightColor: alert.border }}
+                >
+                  <div className="flex gap-3">
+                    <alert.icon className="w-4 h-4 mt-0.5 shrink-0" style={{ color: alert.border }} />
+                    <div>
+                      <p className="text-sm font-bold text-[#001356]">{alert.label}</p>
+                      <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">{alert.sub}</p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>
