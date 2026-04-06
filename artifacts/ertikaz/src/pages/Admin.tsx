@@ -192,45 +192,21 @@ function DashboardOverview() {
   const { data: activity } = useGetRecentActivity({ limit: 6 });
 
   const statCards = [
-    {
-      label: "إجمالي المشاريع",
-      value: stats?.totalProjects ?? "—",
-      icon: Briefcase,
-      color: "text-blue-600",
-      bg: "bg-blue-50",
-    },
-    {
-      label: "إجمالي المستفيدين",
-      value: stats?.totalBeneficiaries?.toLocaleString("ar-SA") ?? "—",
-      icon: UsersIcon,
-      color: "text-[hsl(37_66%_47%)]",
-      bg: "bg-amber-50",
-    },
-    {
-      label: "الجلسات التدريبية",
-      value: stats?.totalTrainingSessions ?? "—",
-      icon: TrendingUp,
-      color: "text-green-600",
-      bg: "bg-green-50",
-    },
-    {
-      label: "الأخبار المنشورة",
-      value: stats?.totalNewsArticles ?? "—",
-      icon: FileText,
-      color: "text-purple-600",
-      bg: "bg-purple-50",
-    },
+    { label: "إجمالي المشاريع", value: stats?.totalProjects ?? "—", icon: Briefcase, accent: "#1B2B6B", lightBg: "#EEF1FB" },
+    { label: "إجمالي المستفيدين", value: stats?.totalBeneficiaries?.toLocaleString("ar-SA") ?? "—", icon: UsersIcon, accent: "#C8973B", lightBg: "#FBF4E8" },
+    { label: "الجلسات التدريبية", value: stats?.totalTrainingSessions ?? "—", icon: TrendingUp, accent: "#10b981", lightBg: "#ecfdf5" },
+    { label: "الأخبار المنشورة", value: stats?.totalNewsArticles ?? "—", icon: FileText, accent: "#8b5cf6", lightBg: "#f5f3ff" },
   ];
 
   return (
     <div className="space-y-8">
       {/* Page header */}
-      <div className="flex items-center justify-between">
+      <div className="flex items-start justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">نظرة عامة</h1>
-          <p className="text-sm text-gray-500 mt-0.5">ملخص أداء المنصة والمحتوى</p>
+          <h2 className="text-3xl font-black text-[#1B2B6B] mb-1">نظرة عامة</h2>
+          <p className="text-slate-400 text-sm">ملخص أداء المنصة والمحتوى</p>
         </div>
-        <div className={`flex items-center gap-2 text-xs px-3 py-1.5 rounded-full border font-medium ${health?.status === "ok" ? "text-green-700 bg-green-50 border-green-200" : "text-red-600 bg-red-50 border-red-200"}`}>
+        <div className={`flex items-center gap-2 text-xs px-3 py-2 rounded-xl font-bold ${health?.status === "ok" ? "text-emerald-700 bg-emerald-50" : "text-red-600 bg-red-50"}`}>
           {health?.status === "ok"
             ? <><CheckCircle2 className="w-3.5 h-3.5" /> النظام يعمل</>
             : <><XCircle className="w-3.5 h-3.5" /> خلل في النظام</>
@@ -239,59 +215,44 @@ function DashboardOverview() {
       </div>
 
       {/* Stat Cards */}
-      <div className="grid grid-cols-2 xl:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 xl:grid-cols-4 gap-5">
         {statCards.map(card => (
-          <Card key={card.label} className="border-0 shadow-sm hover:shadow-md transition-shadow">
-            <CardContent className="p-5">
-              <div className="flex items-start justify-between mb-3">
-                <div className={`w-10 h-10 rounded-xl ${card.bg} flex items-center justify-center`}>
-                  <card.icon className={`w-5 h-5 ${card.color}`} />
-                </div>
-              </div>
-              <div className={`text-2xl font-black ${card.color} mb-1`}>{card.value}</div>
-              <div className="text-xs text-gray-500 font-medium">{card.label}</div>
-            </CardContent>
-          </Card>
+          <div key={card.label} className="bg-white rounded-2xl p-6 shadow-[0_2px_24px_rgba(27,43,107,0.06)] hover:shadow-[0_4px_32px_rgba(27,43,107,0.10)] transition-shadow">
+            <div className="w-11 h-11 rounded-xl flex items-center justify-center mb-4" style={{ background: card.lightBg }}>
+              <card.icon className="w-5 h-5" style={{ color: card.accent }} />
+            </div>
+            <div className="text-3xl font-black mb-1" style={{ color: card.accent }}>{card.value}</div>
+            <div className="text-xs text-slate-400 font-medium">{card.label}</div>
+          </div>
         ))}
       </div>
 
       {/* Project Status + Activity */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Project status */}
-        <div className="lg:col-span-2 space-y-4">
-          <h2 className="text-base font-bold text-gray-800">حالة المشاريع</h2>
+        <div className="lg:col-span-2 space-y-5">
+          <h3 className="text-sm font-black text-[#1B2B6B] uppercase tracking-wider">حالة المشاريع</h3>
           <div className="grid grid-cols-3 gap-4">
             {[
-              { label: "جارٍ التنفيذ", value: projectStatus?.active ?? 0, color: "text-blue-700", bg: "bg-blue-50", border: "border-blue-100" },
-              { label: "مكتمل", value: projectStatus?.completed ?? 0, color: "text-green-700", bg: "bg-green-50", border: "border-green-100" },
-              { label: "قادم", value: projectStatus?.upcoming ?? 0, color: "text-orange-700", bg: "bg-orange-50", border: "border-orange-100" },
+              { label: "جارٍ التنفيذ", value: projectStatus?.active ?? 0, color: "#1B2B6B", bg: "#EEF1FB" },
+              { label: "مكتمل", value: projectStatus?.completed ?? 0, color: "#10b981", bg: "#ecfdf5" },
+              { label: "قادم", value: projectStatus?.upcoming ?? 0, color: "#C8973B", bg: "#FBF4E8" },
             ].map(s => (
-              <Card key={s.label} className={`border ${s.border} shadow-none`}>
-                <CardContent className={`p-5 text-center ${s.bg}`}>
-                  <div className={`text-3xl font-black ${s.color} mb-1`}>{s.value}</div>
-                  <div className="text-xs text-gray-500 font-medium">{s.label}</div>
-                </CardContent>
-              </Card>
+              <div key={s.label} className="bg-white rounded-2xl p-5 text-center shadow-[0_2px_16px_rgba(27,43,107,0.06)]">
+                <div className="text-3xl font-black mb-1" style={{ color: s.color }}>{s.value}</div>
+                <div className="text-xs text-slate-400 font-medium">{s.label}</div>
+              </div>
             ))}
           </div>
 
           {/* Quick links */}
-          <div className="grid grid-cols-2 gap-3 mt-2">
-            <a
-              href="/"
-              target="_blank"
-              className="flex items-center gap-3 p-4 bg-white border border-gray-100 rounded-xl hover:border-[hsl(228_57%_22%)]/30 hover:shadow-sm transition-all text-sm font-medium text-gray-700"
-            >
-              <Globe className="w-5 h-5 text-[hsl(228_57%_22%)]" />
+          <div className="grid grid-cols-2 gap-3">
+            <a href="/" target="_blank" className="flex items-center gap-3 p-4 bg-white rounded-xl shadow-[0_2px_12px_rgba(27,43,107,0.05)] hover:shadow-[0_4px_20px_rgba(27,43,107,0.10)] transition-all text-sm font-bold text-[#1B2B6B]">
+              <Globe className="w-5 h-5 text-[#C8973B]" />
               <span>عرض الموقع العام</span>
             </a>
-            <a
-              href={`${import.meta.env.BASE_URL}api/sitemap.xml`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-3 p-4 bg-white border border-gray-100 rounded-xl hover:border-[hsl(228_57%_22%)]/30 hover:shadow-sm transition-all text-sm font-medium text-gray-700"
-            >
-              <BarChart3 className="w-5 h-5 text-[hsl(228_57%_22%)]" />
+            <a href={`${import.meta.env.BASE_URL}api/sitemap.xml`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 p-4 bg-white rounded-xl shadow-[0_2px_12px_rgba(27,43,107,0.05)] hover:shadow-[0_4px_20px_rgba(27,43,107,0.10)] transition-all text-sm font-bold text-[#1B2B6B]">
+              <BarChart3 className="w-5 h-5 text-[#C8973B]" />
               <span>خريطة الموقع XML</span>
             </a>
           </div>
@@ -299,30 +260,28 @@ function DashboardOverview() {
 
         {/* Activity feed */}
         <div>
-          <h2 className="text-base font-bold text-gray-800 mb-4 flex items-center gap-2">
-            <Activity className="w-4 h-4 text-[hsl(37_66%_47%)]" />
+          <h3 className="text-sm font-black text-[#1B2B6B] uppercase tracking-wider mb-4 flex items-center gap-2">
+            <Activity className="w-4 h-4 text-[#C8973B]" />
             آخر النشاطات
-          </h2>
-          <Card className="border-0 shadow-sm overflow-hidden">
-            <div className="divide-y divide-gray-50">
-              {activity?.map((item: any) => (
-                <div key={item.id} className="flex gap-3 px-4 py-3 hover:bg-gray-50/50 transition-colors">
-                  <div className="w-7 h-7 rounded-full bg-[hsl(228_57%_22%)]/10 flex items-center justify-center shrink-0 mt-0.5">
-                    {item.type === "project" && <Briefcase className="w-3.5 h-3.5 text-[hsl(228_57%_22%)]" />}
-                    {item.type === "news" && <FileText className="w-3.5 h-3.5 text-[hsl(228_57%_22%)]" />}
-                    {item.type === "governance" && <FolderOpen className="w-3.5 h-3.5 text-[hsl(228_57%_22%)]" />}
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-sm font-medium text-gray-800 line-clamp-1">{item.title}</p>
-                    <p className="text-xs text-gray-400 mt-0.5">{format(new Date(item.createdAt), "dd/MM/yyyy")}</p>
-                  </div>
+          </h3>
+          <div className="bg-white rounded-2xl shadow-[0_2px_24px_rgba(27,43,107,0.06)] overflow-hidden">
+            {activity?.map((item: any, idx: number) => (
+              <div key={item.id} className={`flex gap-3 px-4 py-3.5 hover:bg-[#F4F5F8] transition-colors ${idx !== 0 ? "border-t border-[#F4F5F8]" : ""}`}>
+                <div className="w-7 h-7 rounded-full bg-[#EEF1FB] flex items-center justify-center shrink-0 mt-0.5">
+                  {item.type === "project" && <Briefcase className="w-3.5 h-3.5 text-[#1B2B6B]" />}
+                  {item.type === "news" && <FileText className="w-3.5 h-3.5 text-[#1B2B6B]" />}
+                  {item.type === "governance" && <FolderOpen className="w-3.5 h-3.5 text-[#1B2B6B]" />}
                 </div>
-              ))}
-              {!activity?.length && (
-                <div className="px-4 py-10 text-center text-gray-400 text-sm">لا توجد نشاطات حديثة</div>
-              )}
-            </div>
-          </Card>
+                <div className="flex-1 min-w-0">
+                  <p className="text-sm font-bold text-[#1B2B6B] line-clamp-1">{item.title}</p>
+                  <p className="text-xs text-slate-400 mt-0.5">{format(new Date(item.createdAt), "dd/MM/yyyy")}</p>
+                </div>
+              </div>
+            ))}
+            {!activity?.length && (
+              <div className="px-4 py-10 text-center text-slate-400 text-sm">لا توجد نشاطات حديثة</div>
+            )}
+          </div>
         </div>
       </div>
     </div>
@@ -331,10 +290,10 @@ function DashboardOverview() {
 
 function SectionHeader({ title, subtitle, action }: { title: string; subtitle?: string; action?: ReactNode }) {
   return (
-    <div className="flex items-start justify-between mb-6">
+    <div className="flex items-start justify-between mb-7">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">{title}</h1>
-        {subtitle && <p className="text-sm text-gray-500 mt-0.5">{subtitle}</p>}
+        <h2 className="text-3xl font-black text-[#1B2B6B] mb-1">{title}</h2>
+        {subtitle && <p className="text-slate-400 text-sm">{subtitle}</p>}
       </div>
       {action}
     </div>
@@ -384,7 +343,7 @@ function ProjectsAdmin() {
         title="المشاريع والمبادرات"
         subtitle={`${projects?.items.length ?? 0} مشروع إجمالاً`}
         action={
-          <Button onClick={openCreate} className="bg-[hsl(228_57%_22%)] hover:bg-[hsl(228_57%_18%)]">
+          <Button onClick={openCreate} className="bg-[#C8973B] hover:bg-[#b8872b] text-white rounded-xl px-5 font-bold shadow-lg shadow-[#C8973B]/20">
             <Plus className="w-4 h-4 ml-2" /> إضافة مشروع
           </Button>
         }
@@ -481,7 +440,7 @@ function ProjectsAdmin() {
 
             <div className="flex justify-end gap-3 pt-2">
               <Button type="button" variant="outline" onClick={() => setIsOpen(false)}>إلغاء</Button>
-              <Button type="submit" disabled={createMutation.isPending || updateMutation.isPending} className="bg-[hsl(228_57%_22%)] hover:bg-[hsl(228_57%_18%)] min-w-24">
+              <Button type="submit" disabled={createMutation.isPending || updateMutation.isPending} className="bg-[#C8973B] hover:bg-[#b8872b] text-white rounded-xl min-w-24 font-bold">
                 {createMutation.isPending || updateMutation.isPending ? "جاري الحفظ..." : "حفظ"}
               </Button>
             </div>
@@ -568,7 +527,7 @@ function NewsAdmin() {
         title="المركز الإعلامي"
         subtitle={`${news?.items.length ?? 0} خبر ومقالة`}
         action={
-          <Button onClick={openCreate} className="bg-[hsl(228_57%_22%)] hover:bg-[hsl(228_57%_18%)]">
+          <Button onClick={openCreate} className="bg-[#C8973B] hover:bg-[#b8872b] text-white rounded-xl px-5 font-bold shadow-lg shadow-[#C8973B]/20">
             <Plus className="w-4 h-4 ml-2" /> إضافة خبر
           </Button>
         }
@@ -626,7 +585,7 @@ function NewsAdmin() {
             </div>
             <div className="flex justify-end gap-3 pt-2">
               <Button type="button" variant="outline" onClick={() => setIsOpen(false)}>إلغاء</Button>
-              <Button type="submit" disabled={createMutation.isPending || updateMutation.isPending} className="bg-[hsl(228_57%_22%)] hover:bg-[hsl(228_57%_18%)] min-w-24">
+              <Button type="submit" disabled={createMutation.isPending || updateMutation.isPending} className="bg-[#C8973B] hover:bg-[#b8872b] text-white rounded-xl min-w-24 font-bold">
                 {createMutation.isPending || updateMutation.isPending ? "جاري الحفظ..." : "حفظ"}
               </Button>
             </div>

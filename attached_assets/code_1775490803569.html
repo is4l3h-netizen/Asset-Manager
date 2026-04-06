@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline-variant": "#d3c4b1",
+                    "secondary-fixed-dim": "#b8c3ff",
+                    "surface-variant": "#e1e2e5",
+                    "on-primary-fixed": "#271900",
+                    "surface-tint": "#7d5700",
+                    "inverse-on-surface": "#f0f1f4",
+                    "on-tertiary-fixed-variant": "#34437e",
+                    "on-error": "#ffffff",
+                    "tertiary": "#4c5b98",
+                    "primary-fixed-dim": "#f3be5e",
+                    "on-tertiary": "#ffffff",
+                    "surface": "#f8f9fc",
+                    "surface-container-highest": "#e1e2e5",
+                    "tertiary-fixed": "#dde1ff",
+                    "error-container": "#ffdad6",
+                    "surface-container": "#edeef1",
+                    "primary": "#7d5700",
+                    "tertiary-container": "#8d9cdd",
+                    "on-primary-container": "#4a3200",
+                    "inverse-surface": "#2e3133",
+                    "surface-bright": "#f8f9fc",
+                    "on-surface-variant": "#4f4537",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary-fixed": "#011551",
+                    "surface-dim": "#d9dadd",
+                    "secondary-container": "#a6b5fe",
+                    "on-secondary-fixed-variant": "#334283",
+                    "tertiary-fixed-dim": "#b7c4ff",
+                    "on-secondary-fixed": "#001355",
+                    "inverse-primary": "#f3be5e",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary": "#4b5a9c",
+                    "on-primary": "#ffffff",
+                    "surface-container-high": "#e7e8eb",
+                    "surface-container-low": "#f2f3f6",
+                    "on-surface": "#191c1e",
+                    "on-background": "#191c1e",
+                    "error": "#ba1a1a",
+                    "on-error-container": "#93000a",
+                    "background": "#f8f9fc",
+                    "secondary-fixed": "#dde1ff",
+                    "on-tertiary-container": "#22326c",
+                    "on-secondary-container": "#364585",
+                    "on-primary-fixed-variant": "#5f4100",
+                    "primary-fixed": "#ffdeaa",
+                    "primary-container": "#c8973b",
+                    "outline": "#817565"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "12px",
+                    "xl": "16px",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["IBM Plex Sans Arabic"],
+                    "body": ["IBM Plex Sans Arabic"],
+                    "label": ["IBM Plex Sans Arabic"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'IBM Plex Sans Arabic', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- SideNavBar (Execution from JSON) -->
+<aside class="flex flex-col h-screen fixed right-0 top-0 z-50 bg-[#1B2B6B] dark:bg-[#0F172A] w-64 border-l-0 shadow-2xl shadow-[#1B2B6B]/20">
+<div class="p-6">
+<div class="flex items-center gap-3 mb-8">
+<div class="w-10 h-10 bg-[#C8973B] rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white" data-icon="anchor">anchor</span>
+</div>
+<div>
+<h1 class="text-2xl font-black text-white tracking-tight">ارتكاز</h1>
+<p class="text-[10px] text-slate-300">نظام إدارة المحتوى</p>
+</div>
+</div>
+<nav class="space-y-2">
+<a class="flex items-center gap-3 text-slate-300 hover:text-white px-4 py-3 mx-2 hover:bg-white/10 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-bold text-lg">نظرة عامة</span>
+</a>
+<a class="flex items-center gap-3 text-slate-300 hover:text-white px-4 py-3 mx-2 hover:bg-white/10 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-bold text-lg">إدارة المحتوى</span>
+</a>
+<a class="flex items-center gap-3 text-slate-300 hover:text-white px-4 py-3 mx-2 hover:bg-white/10 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings_suggest">settings_suggest</span>
+<span class="font-bold text-lg">العمليات</span>
+</a>
+<a class="flex items-center gap-3 bg-[#C8973B] text-white rounded-lg px-4 py-3 mx-2" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-bold text-lg">النظام</span>
+</a>
+</nav>
+</div>
+<div class="mt-auto p-4 border-t border-white/10">
+<button class="w-full text-right flex items-center gap-3 text-slate-300 hover:text-white px-4 py-3 mx-2 hover:bg-white/10 transition-colors duration-200">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-bold text-lg">تسجيل الخروج</span>
+</button>
+</div>
+</aside>
+<!-- TopNavBar (Execution from JSON) -->
+<header class="fixed top-0 left-0 right-64 h-16 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl flex items-center justify-between px-8 z-40 shadow-sm shadow-slate-200/50">
+<div class="flex items-center gap-4">
+<div class="relative">
+<input class="bg-surface-container-low border-none rounded-full px-10 py-2 text-sm focus:ring-2 focus:ring-[#C8973B]/20 w-64" placeholder="البحث..." type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-slate-400" data-icon="search">search</span>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center hover:bg-slate-50 dark:hover:bg-slate-800 rounded-full transition-all duration-300 ease-in-out text-[#1B2B6B]">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center hover:bg-slate-50 dark:hover:bg-slate-800 rounded-full transition-all duration-300 ease-in-out text-[#1B2B6B]">
+<span class="material-symbols-outlined" data-icon="dark_mode">dark_mode</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center hover:bg-slate-50 dark:hover:bg-slate-800 rounded-full transition-all duration-300 ease-in-out text-[#1B2B6B]">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+</div>
+<div class="h-8 w-[1px] bg-slate-200"></div>
+<div class="flex items-center gap-3">
+<div class="text-left">
+<p class="text-xs font-bold text-[#1B2B6B]">المدير العام</p>
+<p class="text-[10px] text-slate-500">أحمد بن محمد</p>
+</div>
+<img alt="صورة المشرف" class="w-8 h-8 rounded-full object-cover" data-alt="professional portrait of a middle-aged businessman wearing a dark suit with a neutral office background in soft focus" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBC7wMNkisC3Ximl95D_C7TAoYNVgfFnNG4X64ut9drWnxlb3FF7UVigVQOck2UXxndrpCaCPvw63HDYEWQpvvy6aJzT9Av-eOuHkJ6vHxE9ollR0r7K_C773JQxSoNKJqWWCm4kpLsnG78TlLjSHCYTD_ISxcrhfey8wFkq0neEWy2ijETHubXbV5Dd1lgZj_raTqAlAO0bBgBfSE2K4wImSpu3jlHX1gA63VYpZSEmEoVk5fyt7oH4BGmoLN3CYLqWRZQY5npjbw"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="pr-64 pt-16 min-h-screen bg-surface">
+<div class="p-8 max-w-7xl mx-auto">
+<!-- Page Header -->
+<div class="mb-10">
+<h2 class="text-4xl font-bold text-[#1B2B6B] mb-2">إعدادات النظام</h2>
+<p class="text-slate-500">تخصيص الهوية البصرية، محركات البحث، ومعلومات التواصل لنظام ارتكاز.</p>
+</div>
+<!-- Tabs -->
+<div class="flex items-center gap-1 mb-8 bg-surface-container-low p-1.5 rounded-xl w-fit">
+<button class="px-6 py-2.5 rounded-lg bg-white shadow-sm text-[#C8973B] font-bold text-sm transition-all">الإعدادات العامة</button>
+<button class="px-6 py-2.5 rounded-lg text-slate-500 hover:text-[#1B2B6B] font-medium text-sm transition-all">معلومات التواصل</button>
+<button class="px-6 py-2.5 rounded-lg text-slate-500 hover:text-[#1B2B6B] font-medium text-sm transition-all">تحسين محركات البحث</button>
+<button class="px-6 py-2.5 rounded-lg text-slate-500 hover:text-[#1B2B6B] font-medium text-sm transition-all">المظهر</button>
+</div>
+<div class="grid grid-cols-12 gap-8">
+<!-- Main Form Section -->
+<div class="col-span-12 lg:col-span-8 space-y-8">
+<!-- Section: General Settings -->
+<section class="bg-surface-container-lowest rounded-xl p-8 shadow-sm">
+<div class="flex items-center gap-3 mb-8">
+<span class="material-symbols-outlined text-[#C8973B]" data-icon="web">web</span>
+<h3 class="text-xl font-bold text-[#1B2B6B]">الإعدادات العامة</h3>
+</div>
+<div class="space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="text-sm font-bold text-[#1B2B6B]">عنوان الموقع</label>
+<input class="w-full bg-surface-container-low border-none rounded-lg p-3 text-sm focus:bg-white focus:ring-2 focus:ring-[#C8973B]/20 transition-all" type="text" value="نظام ارتكاز لإدارة المحتوى"/>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-bold text-[#1B2B6B]">لغة الموقع الافتراضية</label>
+<select class="w-full bg-surface-container-low border-none rounded-lg p-3 text-sm focus:bg-white focus:ring-2 focus:ring-[#C8973B]/20 transition-all">
+<option>العربية (RTL)</option>
+<option>English (LTR)</option>
+</select>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-bold text-[#1B2B6B]">وصف الموقع</label>
+<textarea class="w-full bg-surface-container-low border-none rounded-lg p-3 text-sm focus:bg-white focus:ring-2 focus:ring-[#C8973B]/20 transition-all" rows="3">نظام متكامل لإدارة الأزمات والمخاطر، يوفر أدوات تحليلية وتواصلية متقدمة.</textarea>
+</div>
+<div class="p-6 border-2 border-dashed border-slate-200 rounded-xl flex flex-col items-center justify-center bg-surface-container-low/30">
+<span class="material-symbols-outlined text-4xl text-slate-300 mb-2" data-icon="cloud_upload">cloud_upload</span>
+<p class="text-sm font-medium text-[#1B2B6B]">تحميل شعار الموقع</p>
+<p class="text-xs text-slate-400 mt-1">PNG, SVG up to 2MB</p>
+<button class="mt-4 px-4 py-2 bg-white border border-slate-200 rounded-lg text-xs font-bold text-[#1B2B6B] hover:bg-slate-50 transition-colors">اختيار ملف</button>
+</div>
+</div>
+</section>
+<!-- Section: Contact & Social -->
+<section class="bg-surface-container-lowest rounded-xl p-8 shadow-sm">
+<div class="flex items-center gap-3 mb-8">
+<span class="material-symbols-outlined text-[#C8973B]" data-icon="contact_support">contact_support</span>
+<h3 class="text-xl font-bold text-[#1B2B6B]">معلومات التواصل</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="text-sm font-bold text-[#1B2B6B]">بريد التواصل الأساسي</label>
+<div class="relative">
+<input class="w-full bg-surface-container-low border-none rounded-lg pr-10 p-3 text-sm focus:bg-white focus:ring-2 focus:ring-[#C8973B]/20 transition-all" type="email" value="contact@ertikaz.gov.sa"/>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm" data-icon="mail">mail</span>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-bold text-[#1B2B6B]">رقم الهاتف</label>
+<div class="relative">
+<input class="w-full bg-surface-container-low border-none rounded-lg pr-10 p-3 text-sm focus:bg-white focus:ring-2 focus:ring-[#C8973B]/20 transition-all" dir="ltr" type="tel" value="+966 11 000 0000"/>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm" data-icon="call">call</span>
+</div>
+</div>
+</div>
+<div class="mt-8 space-y-4">
+<p class="text-sm font-bold text-[#1B2B6B]">روابط التواصل الاجتماعي</p>
+<div class="flex flex-col gap-3">
+<div class="flex items-center gap-3 bg-surface-container-low p-3 rounded-lg">
+<div class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center">
+<span class="material-symbols-outlined text-sm" data-icon="share">share</span>
+</div>
+<input class="flex-1 bg-transparent border-none p-0 text-sm focus:ring-0" placeholder="https://twitter.com/ertikaz" type="text"/>
+</div>
+<div class="flex items-center gap-3 bg-surface-container-low p-3 rounded-lg">
+<div class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center">
+<span class="material-symbols-outlined text-sm" data-icon="public">public</span>
+</div>
+<input class="flex-1 bg-transparent border-none p-0 text-sm focus:ring-0" placeholder="https://linkedin.com/company/ertikaz" type="text"/>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Sidebar Content Section -->
+<div class="col-span-12 lg:col-span-4 space-y-8">
+<!-- Appearance Card (Requested) -->
+<section class="bg-surface-container-lowest rounded-xl p-8 shadow-sm border-t-4 border-[#C8973B]">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-[#C8973B]" data-icon="palette">palette</span>
+<h3 class="text-xl font-bold text-[#1B2B6B]">المظهر</h3>
+</div>
+<div class="space-y-6">
+<div class="space-y-3">
+<label class="text-sm font-medium text-slate-500">اللون الأساسي (Primary)</label>
+<div class="flex items-center gap-3 p-3 bg-surface-container-low rounded-lg">
+<div class="w-10 h-10 rounded shadow-inner" style="background-color: #1B2B6B;"></div>
+<span class="text-xs font-mono text-[#1B2B6B]">#1B2B6B</span>
+<button class="mr-auto text-xs font-bold text-[#C8973B]">تغيير</button>
+</div>
+</div>
+<div class="space-y-3">
+<label class="text-sm font-medium text-slate-500">لون التمييز (Accent)</label>
+<div class="flex items-center gap-3 p-3 bg-surface-container-low rounded-lg">
+<div class="w-10 h-10 rounded shadow-inner" style="background-color: #C8973B;"></div>
+<span class="text-xs font-mono text-[#1B2B6B]">#C8973B</span>
+<button class="mr-auto text-xs font-bold text-[#C8973B]">تغيير</button>
+</div>
+</div>
+<hr class="border-slate-100"/>
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<span class="text-sm font-medium text-slate-700">الوضع الداكن تلقائياً</span>
+<div class="w-10 h-5 bg-slate-200 rounded-full relative">
+<div class="absolute left-1 top-1 w-3 h-3 bg-white rounded-full"></div>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-sm font-medium text-slate-700">تفعيل Glassmorphism</span>
+<div class="w-10 h-5 bg-[#C8973B] rounded-full relative">
+<div class="absolute right-1 top-1 w-3 h-3 bg-white rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SEO Quick View -->
+<section class="bg-[#1B2B6B] text-white rounded-xl p-8 shadow-xl relative overflow-hidden">
+<!-- Decorative glow -->
+<div class="absolute -top-10 -right-10 w-32 h-32 bg-[#C8973B] opacity-20 blur-3xl"></div>
+<div class="relative z-10">
+<h3 class="text-lg font-bold mb-4">أداء محركات البحث</h3>
+<div class="flex items-end gap-2 mb-6">
+<span class="text-4xl font-black">92%</span>
+<span class="text-xs text-green-400 pb-2 flex items-center"><span class="material-symbols-outlined text-xs" data-icon="trending_up">trending_up</span> +4%</span>
+</div>
+<p class="text-sm text-slate-300 leading-relaxed mb-6">لقد قمت بتحسين 85% من الكلمات الدالة المطلوبة لرفع تصنيف الموقع.</p>
+<button class="w-full py-3 bg-[#C8973B] text-white rounded-lg font-bold text-sm shadow-lg shadow-[#C8973B]/20 hover:scale-[1.02] active:scale-[0.98] transition-all">
+                                تحديث خريطة الموقع
+                            </button>
+</div>
+</section>
+</div>
+</div>
+<!-- Footer Action Bar (Sticky) -->
+<div class="fixed bottom-8 left-8 right-72 z-30">
+<div class="bg-white/80 backdrop-blur-md p-4 rounded-2xl shadow-xl flex items-center justify-between border border-white/40">
+<div class="flex items-center gap-4 text-slate-500 text-sm">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span>آخر حفظ تلقائي قبل دقيقتين</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="px-8 py-3 text-[#1B2B6B] font-bold hover:bg-slate-50 rounded-xl transition-colors">إلغاء التعديلات</button>
+<button class="px-10 py-3 bg-[#1B2B6B] text-white font-bold rounded-xl shadow-lg shadow-[#1B2B6B]/20 hover:scale-[1.02] active:scale-[0.98] transition-all">حفظ الإعدادات</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

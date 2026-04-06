@@ -1,9 +1,7 @@
 import { useState, useEffect } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { Mail, Trash2, Eye, CheckCheck, Clock } from "lucide-react";
+import { AdminPageHeader } from "./AdminLayout";
 
 const API_BASE = import.meta.env.BASE_URL + "api";
 const ADMIN_TOKEN = "ertikaz-admin-2024";
@@ -44,15 +42,24 @@ async function deleteMessage(id: number): Promise<void> {
   });
 }
 
-const StatusBadge = ({ status }: { status: MessageStatus }) => {
-  const map: Record<MessageStatus, { label: string; variant: "default" | "secondary" | "outline" }> = {
-    unread: { label: "غير مقروءة", variant: "default" },
-    read: { label: "مقروءة", variant: "secondary" },
-    replied: { label: "تم الرد", variant: "outline" },
-  };
-  const { label, variant } = map[status];
-  return <Badge variant={variant}>{label}</Badge>;
+const STATUS_STYLES: Record<MessageStatus, string> = {
+  unread: "bg-blue-100 text-blue-700",
+  read: "bg-slate-100 text-slate-600",
+  replied: "bg-emerald-100 text-emerald-700",
 };
+
+const STATUS_LABELS: Record<MessageStatus, string> = {
+  unread: "غير مقروءة",
+  read: "مقروءة",
+  replied: "تم الرد",
+};
+
+const FILTERS = [
+  { value: "all", label: "الكل" },
+  { value: "unread", label: "غير مقروءة" },
+  { value: "read", label: "مقروءة" },
+  { value: "replied", label: "تم الرد" },
+] as const;
 
 export default function AdminContact() {
   const { toast } = useToast();
@@ -89,118 +96,131 @@ export default function AdminContact() {
   const unreadCount = messages.filter(m => m.status === "unread").length;
 
   return (
-    <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <h2 className="text-xl font-bold flex items-center gap-2">
-          <Mail size={20} /> صندوق الرسائل
-          {unreadCount > 0 && (
-            <Badge className="bg-red-500">{unreadCount}</Badge>
-          )}
-        </h2>
+    <div dir="rtl">
+      <div className="flex items-start justify-between mb-8">
+        <AdminPageHeader
+          title="صندوق الرسائل"
+          subtitle={`${messages.length} رسالة — ${unreadCount} غير مقروءة`}
+        />
+        {unreadCount > 0 && (
+          <span className="mt-2 bg-red-500 text-white text-xs font-bold px-3 py-1.5 rounded-full">{unreadCount} جديد</span>
+        )}
       </div>
 
-      <div className="flex gap-2">
-        {(["all", "unread", "read", "replied"] as const).map(f => (
-          <Button
-            key={f}
-            variant={filter === f ? "default" : "outline"}
-            size="sm"
-            onClick={() => setFilter(f)}
+      {/* Filter tabs */}
+      <div className="flex items-center gap-1 mb-6 bg-[#F2F3F6] p-1.5 rounded-xl w-fit">
+        {FILTERS.map(f => (
+          <button
+            key={f.value}
+            onClick={() => setFilter(f.value as any)}
+            className={`px-4 py-2 rounded-lg text-sm font-bold transition-all ${
+              filter === f.value ? "bg-white shadow-sm text-[#C8973B]" : "text-slate-500 hover:text-[#1B2B6B]"
+            }`}
           >
-            {f === "all" ? "الكل" : f === "unread" ? "غير مقروءة" : f === "read" ? "مقروءة" : "تم الرد"}
-            {f === "unread" && unreadCount > 0 && (
-              <span className="mr-1 bg-red-500 text-white text-xs rounded-full px-1">{unreadCount}</span>
+            {f.label}
+            {f.value === "unread" && unreadCount > 0 && (
+              <span className="mr-1.5 bg-red-500 text-white text-[10px] rounded-full px-1.5">{unreadCount}</span>
             )}
-          </Button>
+          </button>
         ))}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="space-y-2">
+      <div className="grid grid-cols-1 lg:grid-cols-5 gap-5">
+        {/* Messages list */}
+        <div className="lg:col-span-2 space-y-2.5">
           {loading ? (
-            <div className="text-center py-8 text-muted-foreground">جاري التحميل...</div>
+            <div className="flex items-center justify-center py-16">
+              <div className="w-7 h-7 rounded-full border-2 border-[#C8973B] border-t-transparent animate-spin" />
+            </div>
           ) : filtered.length === 0 ? (
-            <div className="text-center py-8 text-muted-foreground">لا توجد رسائل</div>
+            <div className="text-center py-16 text-slate-400">
+              <Mail className="w-10 h-10 mx-auto mb-3 opacity-20" />
+              <p className="text-sm">لا توجد رسائل</p>
+            </div>
           ) : filtered.map(msg => (
-            <Card
+            <div
               key={msg.id}
-              className={`cursor-pointer transition-all ${selected?.id === msg.id ? "border-primary shadow-md" : ""} ${msg.status === "unread" ? "border-r-4 border-r-blue-500" : ""}`}
               onClick={() => { setSelected(msg); if (msg.status === "unread") handleStatus(msg.id, "read"); }}
+              className={`cursor-pointer bg-white rounded-2xl p-4 shadow-[0_2px_12px_rgba(27,43,107,0.05)] hover:shadow-[0_4px_20px_rgba(27,43,107,0.10)] transition-all ${
+                selected?.id === msg.id ? "ring-2 ring-[#C8973B]" : ""
+              } ${msg.status === "unread" ? "border-r-4 border-r-[#1B2B6B]" : ""}`}
             >
-              <CardContent className="p-3">
-                <div className="flex items-start justify-between gap-2">
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2 mb-1">
-                      <span className="font-semibold text-sm truncate">{msg.name}</span>
-                      <StatusBadge status={msg.status} />
-                    </div>
-                    <p className="text-sm text-muted-foreground truncate">{msg.subject}</p>
-                    <p className="text-xs text-muted-foreground mt-1">
-                      {new Date(msg.createdAt).toLocaleDateString("ar-SA")}
-                    </p>
+              <div className="flex items-start justify-between gap-2">
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2 mb-1.5">
+                    <span className="font-black text-[#1B2B6B] text-sm truncate">{msg.name}</span>
+                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${STATUS_STYLES[msg.status]}`}>
+                      {STATUS_LABELS[msg.status]}
+                    </span>
                   </div>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    className="text-red-500 p-1 h-auto"
-                    onClick={e => { e.stopPropagation(); handleDelete(msg.id); }}
-                  >
-                    <Trash2 size={14} />
-                  </Button>
+                  <p className="text-sm text-slate-500 truncate">{msg.subject}</p>
+                  <p className="text-xs text-slate-400 mt-1">{new Date(msg.createdAt).toLocaleDateString("ar-SA")}</p>
                 </div>
-              </CardContent>
-            </Card>
+                <button
+                  onClick={e => { e.stopPropagation(); handleDelete(msg.id); }}
+                  className="w-7 h-7 rounded-full hover:bg-red-50 flex items-center justify-center text-slate-300 hover:text-red-400 transition-colors shrink-0"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </div>
           ))}
         </div>
 
-        <div>
+        {/* Message detail */}
+        <div className="lg:col-span-3">
           {selected ? (
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-base">{selected.subject}</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-3">
-                <div className="grid grid-cols-2 gap-2 text-sm">
-                  <div>
-                    <span className="text-muted-foreground">المرسل:</span>
-                    <p className="font-medium">{selected.name}</p>
+            <div className="bg-white rounded-2xl p-6 shadow-[0_2px_24px_rgba(27,43,107,0.06)] sticky top-24">
+              <h3 className="text-lg font-black text-[#1B2B6B] mb-5">{selected.subject}</h3>
+
+              <div className="grid grid-cols-2 gap-4 mb-5">
+                {[
+                  { label: "المرسل", value: selected.name },
+                  { label: "البريد الإلكتروني", value: selected.email, link: `mailto:${selected.email}` },
+                  ...(selected.phone ? [{ label: "الهاتف", value: selected.phone, link: `tel:${selected.phone}` }] : []),
+                  { label: "التاريخ", value: new Date(selected.createdAt).toLocaleString("ar-SA") },
+                ].map(field => (
+                  <div key={field.label}>
+                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">{field.label}</p>
+                    {field.link ? (
+                      <a href={field.link} className="text-sm font-bold text-[#1B2B6B] hover:text-[#C8973B] transition-colors">{field.value}</a>
+                    ) : (
+                      <p className="text-sm font-bold text-[#1B2B6B]">{field.value}</p>
+                    )}
                   </div>
-                  <div>
-                    <span className="text-muted-foreground">البريد:</span>
-                    <a href={`mailto:${selected.email}`} className="text-primary hover:underline block">{selected.email}</a>
-                  </div>
-                  {selected.phone && (
-                    <div>
-                      <span className="text-muted-foreground">الهاتف:</span>
-                      <a href={`tel:${selected.phone}`} className="block">{selected.phone}</a>
-                    </div>
-                  )}
-                  <div>
-                    <span className="text-muted-foreground">التاريخ:</span>
-                    <p>{new Date(selected.createdAt).toLocaleString("ar-SA")}</p>
-                  </div>
-                </div>
-                <div className="border-t pt-3">
-                  <p className="text-sm text-muted-foreground mb-1">الرسالة:</p>
-                  <p className="text-sm whitespace-pre-wrap bg-muted/40 p-3 rounded">{selected.message}</p>
-                </div>
-                <div className="flex gap-2 pt-2">
-                  <Button size="sm" variant="outline" onClick={() => window.open(`mailto:${selected.email}?subject=رد: ${selected.subject}`)}>
-                    <Mail size={14} className="ml-1" /> رد بالبريد
-                  </Button>
-                  <Button size="sm" variant="outline" onClick={() => handleStatus(selected.id, "replied")}>
-                    <CheckCheck size={14} className="ml-1" /> تم الرد
-                  </Button>
-                  <Button size="sm" variant="destructive" onClick={() => handleDelete(selected.id)}>
-                    <Trash2 size={14} />
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
+                ))}
+              </div>
+
+              <div className="bg-[#F4F5F8] rounded-xl p-4 mb-5">
+                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">الرسالة</p>
+                <p className="text-sm text-slate-600 whitespace-pre-wrap leading-relaxed">{selected.message}</p>
+              </div>
+
+              <div className="flex gap-2.5">
+                <button
+                  onClick={() => window.open(`mailto:${selected.email}?subject=رد: ${selected.subject}`)}
+                  className="flex items-center gap-2 px-4 py-2 bg-[#1B2B6B] text-white text-sm font-bold rounded-xl hover:bg-[#152258] transition-colors"
+                >
+                  <Mail className="w-3.5 h-3.5" /> رد بالبريد
+                </button>
+                <button
+                  onClick={() => handleStatus(selected.id, "replied")}
+                  className="flex items-center gap-2 px-4 py-2 bg-emerald-50 text-emerald-700 text-sm font-bold rounded-xl hover:bg-emerald-100 transition-colors"
+                >
+                  <CheckCheck className="w-3.5 h-3.5" /> تم الرد
+                </button>
+                <button
+                  onClick={() => handleDelete(selected.id)}
+                  className="flex items-center gap-2 px-4 py-2 bg-red-50 text-red-600 text-sm font-bold rounded-xl hover:bg-red-100 transition-colors"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </div>
           ) : (
-            <div className="flex flex-col items-center justify-center h-48 text-muted-foreground border rounded-lg">
-              <Eye size={32} className="mb-2 opacity-30" />
-              <p className="text-sm">اختر رسالة لعرضها</p>
+            <div className="flex flex-col items-center justify-center h-72 bg-white rounded-2xl shadow-[0_2px_16px_rgba(27,43,107,0.05)]">
+              <Eye className="w-12 h-12 text-slate-200 mb-3" />
+              <p className="text-sm text-slate-400">اختر رسالة لعرضها</p>
             </div>
           )}
         </div>
