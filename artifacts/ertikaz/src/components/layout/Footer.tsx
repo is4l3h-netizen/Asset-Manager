@@ -124,7 +124,7 @@ export function Footer() {
                   onError={e => { (e.currentTarget as HTMLImageElement).style.display = "none"; }}
                 />
                 <div className="flex flex-col text-right flex-1">
-                  <span className="text-white/40 text-[10px] leading-tight">مسجلة لدى المركز الوطني</span>
+                  <span className="text-white/40 text-[10px] leading-tight">مسجلة لدى المركز الوطني برقم :</span>
                   {regNumber && (
                     <span className="text-[#C8973B] text-xs font-bold tracking-wide" dir="ltr">
                       {regNumber}
