@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "wouter";
-import { useGetImpactStats, useListNews, useListProjects, useListPartners } from "@workspace/api-client-react";
+import { useGetImpactStats, useListNews, useListProjects, useListPartners, useListProgramAreas } from "@workspace/api-client-react";
 import DonationModal from "@/components/DonationModal";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useSiteSettings } from "@/hooks/useSiteSettings";
@@ -115,6 +115,7 @@ export default function Home() {
   const { data: newsPage, isLoading: newsLoading } = useListNews({ limit: 4 });
   const { data: projectsPage, isLoading: projectsLoading } = useListProjects({ status: "active", limit: 6 });
   const { data: partnersData } = useListPartners({ active: true });
+  const { data: programAreasData } = useListProgramAreas({ active: true });
   const displayPartners = (partnersData && partnersData.length > 0) ? partnersData : STATIC_PARTNERS;
   const { settings } = useSiteSettings();
 
@@ -261,37 +262,66 @@ export default function Home() {
               <p className="text-[#C8973B] text-xs font-bold tracking-widest uppercase mb-1.5 sm:mb-2">مجالات العمل</p>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#1B2B6B]">{programsTitle}</h2>
             </div>
-            <Link href="/projects" className="text-[#C8973B] font-bold text-sm flex items-center gap-1.5 hover:opacity-80 transition-opacity">
+            <Link href="/programs" className="text-[#C8973B] font-bold text-sm flex items-center gap-1.5 hover:opacity-80 transition-opacity">
               استعرض الكل <ArrowLeft className="w-4 h-4" />
             </Link>
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5">
-            {PROGRAM_AREAS.map((area, idx) => (
-              <Link
-                key={area.label}
-                href="/projects"
-                className="group bg-white p-5 sm:p-7 flex flex-col gap-3 sm:gap-4 hover:-translate-y-1.5 transition-all duration-300 cursor-pointer"
-                style={{
-                  boxShadow: "0 32px 64px -15px rgba(26,37,79,0.06)",
-                  borderRadius: "0.25rem",
-                  borderBottom: idx % 2 === 0 ? "3px solid #C8973B" : "3px solid #1B2B6B",
-                }}
-              >
-                <div
-                  className="w-12 h-12 flex items-center justify-center"
-                  style={{ background: area.bg, borderRadius: "0.25rem" }}
-                >
-                  {area.CustomIcon
-                    ? <area.CustomIcon className="w-6 h-6" style={{ color: area.color }} />
-                    : <area.icon className="w-6 h-6" style={{ color: area.color }} />
-                  }
-                </div>
-                <span className="text-sm font-bold text-[#1B2B6B] leading-snug group-hover:text-[#C8973B] transition-colors">
-                  {area.label}
-                </span>
-              </Link>
-            ))}
+            {programAreasData && programAreasData.length > 0
+              ? programAreasData.map((area, idx) => (
+                  <Link
+                    key={area.id}
+                    href={`/programs/${area.slug}`}
+                    className="group bg-white p-5 sm:p-7 flex flex-col gap-3 sm:gap-4 hover:-translate-y-1.5 transition-all duration-300 cursor-pointer"
+                    style={{
+                      boxShadow: "0 32px 64px -15px rgba(26,37,79,0.06)",
+                      borderRadius: "0.25rem",
+                      borderBottom: `3px solid ${area.color}`,
+                    }}
+                  >
+                    <div
+                      className="w-12 h-12 flex items-center justify-center"
+                      style={{ background: idx % 2 === 0 ? "#EEF1FB" : "#FBF4E8", borderRadius: "0.25rem" }}
+                    >
+                      <Shield className="w-6 h-6" style={{ color: area.color }} />
+                    </div>
+                    <div>
+                      <span className="text-sm font-bold text-[#1B2B6B] leading-snug group-hover:text-[#C8973B] transition-colors block">
+                        {area.title}
+                      </span>
+                      {area.subtitle && (
+                        <span className="text-xs text-slate-400 mt-0.5 block line-clamp-1">{area.subtitle}</span>
+                      )}
+                    </div>
+                  </Link>
+                ))
+              : PROGRAM_AREAS.map((area, idx) => (
+                  <Link
+                    key={area.label}
+                    href="/programs"
+                    className="group bg-white p-5 sm:p-7 flex flex-col gap-3 sm:gap-4 hover:-translate-y-1.5 transition-all duration-300 cursor-pointer"
+                    style={{
+                      boxShadow: "0 32px 64px -15px rgba(26,37,79,0.06)",
+                      borderRadius: "0.25rem",
+                      borderBottom: idx % 2 === 0 ? "3px solid #C8973B" : "3px solid #1B2B6B",
+                    }}
+                  >
+                    <div
+                      className="w-12 h-12 flex items-center justify-center"
+                      style={{ background: area.bg, borderRadius: "0.25rem" }}
+                    >
+                      {area.CustomIcon
+                        ? <area.CustomIcon className="w-6 h-6" style={{ color: area.color }} />
+                        : <area.icon className="w-6 h-6" style={{ color: area.color }} />
+                      }
+                    </div>
+                    <span className="text-sm font-bold text-[#1B2B6B] leading-snug group-hover:text-[#C8973B] transition-colors">
+                      {area.label}
+                    </span>
+                  </Link>
+                ))
+            }
           </div>
         </div>
       </section>

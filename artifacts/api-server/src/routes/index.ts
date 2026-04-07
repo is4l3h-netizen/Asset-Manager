@@ -13,6 +13,7 @@ import storageRouter from "./storage";
 import donationsRouter from "./donations";
 import volunteersRouter from "./volunteers";
 import partnersRouter from "./partners";
+import programAreasRouter from "./programAreas";
 
 const router: IRouter = Router();
 
@@ -30,5 +31,6 @@ router.use(storageRouter);
 router.use(donationsRouter);
 router.use(volunteersRouter);
 router.use(partnersRouter);
+router.use(programAreasRouter);
 
 export default router;

@@ -342,3 +342,58 @@ export interface UpdatePartnerBody {
   sortOrder?: number;
   active?: boolean;
 }
+
+export interface ProgramArea {
+  id: number;
+  title: string;
+  slug: string;
+  subtitle?: string | null;
+  description: string;
+  content?: string | null;
+  iconName: string;
+  color: string;
+  imageUrl?: string | null;
+  objectives?: string | null;
+  targetAudience?: string | null;
+  outcomes?: string | null;
+  sortOrder: number;
+  active: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CreateProgramAreaBody {
+  title: string;
+  slug: string;
+  subtitle?: string | null;
+  description: string;
+  content?: string | null;
+  iconName?: string;
+  color?: string;
+  imageUrl?: string | null;
+  objectives?: string | null;
+  targetAudience?: string | null;
+  outcomes?: string | null;
+  sortOrder?: number;
+  active?: boolean;
+}
+
+export interface UpdateProgramAreaBody {
+  title?: string;
+  slug?: string;
+  subtitle?: string | null;
+  description?: string;
+  content?: string | null;
+  iconName?: string;
+  color?: string;
+  imageUrl?: string | null;
+  objectives?: string | null;
+  targetAudience?: string | null;
+  outcomes?: string | null;
+  sortOrder?: number;
+  active?: boolean;
+}
+
+export type ListProgramAreasParams = {
+  active?: boolean;
+};

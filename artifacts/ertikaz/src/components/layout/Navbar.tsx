@@ -7,6 +7,7 @@ import DonationModal from "@/components/DonationModal";
 const navLinks = [
   { href: "/",          label: "الرئيسية" },
   { href: "/about",     label: "عن الجمعية" },
+  { href: "/programs",  label: "برامجنا" },
   { href: "/projects",  label: "المبادرات" },
   { href: "/news",      label: "المركز الإعلامي" },
   { href: "/governance",label: "الحوكمة" },

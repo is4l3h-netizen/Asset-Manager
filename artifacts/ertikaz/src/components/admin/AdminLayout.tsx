@@ -29,6 +29,7 @@ const NAV_GROUPS: { label?: string; items: NavItem[] }[] = [
       { icon: FileText, label: "المركز الإعلامي", value: "news" },
       { icon: FolderOpen, label: "الحوكمة والشفافية", value: "governance" },
       { icon: Building2, label: "الشركاء والداعمون", value: "partners" },
+      { icon: Anchor, label: "مجالات العمل", value: "program-areas" },
     ],
   },
   {

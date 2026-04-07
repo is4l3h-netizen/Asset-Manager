@@ -12,6 +12,8 @@ import NewsDetail from "@/pages/NewsDetail";
 import Governance from "@/pages/Governance";
 import Contact from "@/pages/Contact";
 import Volunteer from "@/pages/Volunteer";
+import ProgramAreas from "@/pages/ProgramAreas";
+import ProgramAreaDetail from "@/pages/ProgramAreaDetail";
 import Admin from "@/pages/Admin";
 import Privacy from "@/pages/Privacy";
 import Terms from "@/pages/Terms";
@@ -31,6 +33,8 @@ function PublicRoutes() {
         <Route path="/news" component={News} />
         <Route path="/news/:id" component={NewsDetail} />
         <Route path="/governance" component={Governance} />
+        <Route path="/programs" component={ProgramAreas} />
+        <Route path="/programs/:slug" component={ProgramAreaDetail} />
         <Route path="/volunteer" component={Volunteer} />
         <Route path="/contact" component={Contact} />
         <Route path="/privacy" component={Privacy} />

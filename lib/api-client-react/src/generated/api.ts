@@ -1832,3 +1832,136 @@ export const useDeletePartner = <
   > = ({ id }) => deletePartner(id, requestOptions);
   return useMutation({ mutationFn, ...mutationOptions });
 };
+
+// ─── Program Areas ─────────────────────────────────────────────────────────
+
+import type {
+  ProgramArea,
+  CreateProgramAreaBody,
+  UpdateProgramAreaBody,
+  ListProgramAreasParams,
+} from "./api.schemas";
+
+export const listProgramAreas = async (
+  params?: ListProgramAreasParams,
+  options?: RequestInit,
+): Promise<ProgramArea[]> => {
+  const normalizedParams = new URLSearchParams();
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) normalizedParams.append(key, value === null ? "null" : value.toString());
+  });
+  const qs = normalizedParams.toString();
+  return customFetch<ProgramArea[]>(qs ? `/api/program-areas?${qs}` : `/api/program-areas`, { ...options, method: "GET" });
+};
+
+export const useListProgramAreas = <
+  TData = Awaited<ReturnType<typeof listProgramAreas>>,
+  TError = ErrorType<unknown>,
+>(
+  params?: ListProgramAreasParams,
+  options?: {
+    query?: UseQueryOptions<Awaited<ReturnType<typeof listProgramAreas>>, TError, TData>;
+    request?: SecondParameter<typeof customFetch>;
+  },
+): UseQueryResult<TData, TError> & { queryKey: QueryKey } => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+  const queryKey = queryOptions?.queryKey ?? [`/api/program-areas`, ...(params ? [params] : [])];
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof listProgramAreas>>> = ({ signal }) =>
+    listProgramAreas(params, { signal, ...requestOptions });
+  const query = useQuery({ queryKey, queryFn, ...queryOptions }) as UseQueryResult<TData, TError> & { queryKey: QueryKey };
+  return { ...query, queryKey: query.queryKey ?? queryKey };
+};
+
+export const getProgramArea = async (id: number, options?: RequestInit): Promise<ProgramArea> => {
+  return customFetch<ProgramArea>(`/api/program-areas/${id}`, { ...options, method: "GET" });
+};
+
+export const useGetProgramArea = <
+  TData = Awaited<ReturnType<typeof getProgramArea>>,
+  TError = ErrorType<unknown>,
+>(
+  id: number,
+  options?: {
+    query?: UseQueryOptions<Awaited<ReturnType<typeof getProgramArea>>, TError, TData>;
+    request?: SecondParameter<typeof customFetch>;
+  },
+): UseQueryResult<TData, TError> & { queryKey: QueryKey } => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+  const queryKey = queryOptions?.queryKey ?? [`/api/program-areas/${id}`];
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof getProgramArea>>> = ({ signal }) =>
+    getProgramArea(id, { signal, ...requestOptions });
+  const query = useQuery({ queryKey, queryFn, enabled: !!id, ...queryOptions }) as UseQueryResult<TData, TError> & { queryKey: QueryKey };
+  return { ...query, queryKey: query.queryKey ?? queryKey };
+};
+
+export const getProgramAreaBySlug = async (slug: string, options?: RequestInit): Promise<ProgramArea> => {
+  return customFetch<ProgramArea>(`/api/program-areas/by-slug/${slug}`, { ...options, method: "GET" });
+};
+
+export const useGetProgramAreaBySlug = <
+  TData = Awaited<ReturnType<typeof getProgramAreaBySlug>>,
+  TError = ErrorType<unknown>,
+>(
+  slug: string,
+  options?: {
+    query?: UseQueryOptions<Awaited<ReturnType<typeof getProgramAreaBySlug>>, TError, TData>;
+    request?: SecondParameter<typeof customFetch>;
+  },
+): UseQueryResult<TData, TError> & { queryKey: QueryKey } => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+  const queryKey = queryOptions?.queryKey ?? [`/api/program-areas/by-slug/${slug}`];
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof getProgramAreaBySlug>>> = ({ signal }) =>
+    getProgramAreaBySlug(slug, { signal, ...requestOptions });
+  const query = useQuery({ queryKey, queryFn, enabled: !!slug, ...queryOptions }) as UseQueryResult<TData, TError> & { queryKey: QueryKey };
+  return { ...query, queryKey: query.queryKey ?? queryKey };
+};
+
+export const createProgramArea = async (body: CreateProgramAreaBody, options?: RequestInit): Promise<ProgramArea> => {
+  return customFetch<ProgramArea>(`/api/program-areas`, {
+    ...options, method: "POST",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(body),
+  });
+};
+
+export const useCreateProgramArea = <TError = ErrorType<unknown>, TContext = unknown>(options?: {
+  mutation?: UseMutationOptions<Awaited<ReturnType<typeof createProgramArea>>, TError, { data: CreateProgramAreaBody }, TContext>;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<Awaited<ReturnType<typeof createProgramArea>>, TError, { data: CreateProgramAreaBody }, TContext> => {
+  const { mutation: mutationOptions, request: requestOptions } = options ?? {};
+  const mutationFn: MutationFunction<Awaited<ReturnType<typeof createProgramArea>>, { data: CreateProgramAreaBody }> =
+    ({ data }) => createProgramArea(data, requestOptions);
+  return useMutation({ mutationFn, ...mutationOptions });
+};
+
+export const updateProgramArea = async (id: number, body: UpdateProgramAreaBody, options?: RequestInit): Promise<ProgramArea> => {
+  return customFetch<ProgramArea>(`/api/program-areas/${id}`, {
+    ...options, method: "PATCH",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(body),
+  });
+};
+
+export const useUpdateProgramArea = <TError = ErrorType<unknown>, TContext = unknown>(options?: {
+  mutation?: UseMutationOptions<Awaited<ReturnType<typeof updateProgramArea>>, TError, { id: number; data: UpdateProgramAreaBody }, TContext>;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<Awaited<ReturnType<typeof updateProgramArea>>, TError, { id: number; data: UpdateProgramAreaBody }, TContext> => {
+  const { mutation: mutationOptions, request: requestOptions } = options ?? {};
+  const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateProgramArea>>, { id: number; data: UpdateProgramAreaBody }> =
+    ({ id, data }) => updateProgramArea(id, data, requestOptions);
+  return useMutation({ mutationFn, ...mutationOptions });
+};
+
+export const deleteProgramArea = async (id: number, options?: RequestInit): Promise<void> => {
+  return customFetch<void>(`/api/program-areas/${id}`, { ...options, method: "DELETE" });
+};
+
+export const useDeleteProgramArea = <TError = ErrorType<unknown>, TContext = unknown>(options?: {
+  mutation?: UseMutationOptions<Awaited<ReturnType<typeof deleteProgramArea>>, TError, { id: number }, TContext>;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<Awaited<ReturnType<typeof deleteProgramArea>>, TError, { id: number }, TContext> => {
+  const { mutation: mutationOptions, request: requestOptions } = options ?? {};
+  const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteProgramArea>>, { id: number }> =
+    ({ id }) => deleteProgramArea(id, requestOptions);
+  return useMutation({ mutationFn, ...mutationOptions });
+};

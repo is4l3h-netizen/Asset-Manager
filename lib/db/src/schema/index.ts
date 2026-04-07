@@ -7,3 +7,4 @@ export * from "./contact";
 export * from "./donations";
 export * from "./volunteers";
 export * from "./partners";
+export * from "./programAreas";
