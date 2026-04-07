@@ -556,84 +556,316 @@ export default function AdminGovernance() {
     setTimeout(() => setAiCopied(false), 2500);
   };
 
+  // ─── Smart Arabic content formatter ─────────────────────────────
+  const formatDocContent = (raw: string): string => {
+    const esc = (t: string) => t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    const lines = raw.split("\n");
+    let html = "";
+    for (const line of lines) {
+      const t = line.trim();
+      if (!t) { html += `<div class="spacer"></div>`; continue; }
+      // Chapter/Section heading
+      if (/^(الفصل|المحور|القسم|الباب)\s+(الأول|الثاني|الثالث|الرابع|الخامس|السادس|السابع|الثامن|التاسع|العاشر|الحادي|الثاني\s+عشر|\d+)/.test(t)) {
+        html += `<div class="ch-head"><span class="ch-icon">◈</span> ${esc(t)}</div>`;
+      }
+      // Article heading: "المادة X"
+      else if (/^المادة\s+/.test(t)) {
+        html += `<div class="art-head"><span class="art-num">◆</span>${esc(t)}</div>`;
+      }
+      // Sub-clause heading: "البند" "الفقرة" "أولاً" "ثانياً" etc.
+      else if (/^(البند|الفقرة|أولاً|ثانياً|ثالثاً|رابعاً|خامساً|سادساً|سابعاً|ثامناً|تاسعاً|عاشراً)\s*[:\-–]/.test(t)) {
+        html += `<div class="sub-head">▸ ${esc(t)}</div>`;
+      }
+      // Numbered list item: "1." "1-" "1)"
+      else if (/^\d+[\.\-\)]\s/.test(t)) {
+        const num = t.match(/^(\d+)/)?.[1] || "";
+        const rest = t.replace(/^\d+[\.\-\)]\s*/, "");
+        html += `<div class="list-item"><span class="li-num">${num}</span><span class="li-text">${esc(rest)}</span></div>`;
+      }
+      // Bullet/dash item
+      else if (/^[-–•▪◆▸]\s/.test(t)) {
+        html += `<div class="bullet-item"><span class="bullet-dot">◆</span><span>${esc(t.replace(/^[-–•▪◆▸]\s*/,""))}</span></div>`;
+      }
+      // Version/issuance line (usually first line)
+      else if (/^الإصدار/.test(t) || /^\d{4}\s*م/.test(t)) {
+        html += `<div class="version-tag">${esc(t)}</div>`;
+      }
+      // Regular paragraph
+      else {
+        html += `<p class="body-p">${esc(t)}</p>`;
+      }
+    }
+    return html;
+  };
+
   // ─── Professional HTML document builder ──────────────────────────
   const buildFullDocHtml = (title: string, content: string): string => {
+    const org = lh.orgName || "الجمعية";
+    const year = new Date().getFullYear();
+    const hijri = year + 621; // approximate
     const logoImg = logoBase64
-      ? `<img src="${logoBase64}" alt="شعار الجمعية" style="height:70px;object-fit:contain;filter:none;" />`
-      : `<div style="width:70px;height:70px;background:#1B2B6B;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#ffdeaa;font-weight:bold;font-size:10pt;">شعار</div>`;
+      ? `<img src="${logoBase64}" alt="${org}" class="cover-logo" />`
+      : `<div class="logo-placeholder">◈</div>`;
+    const logoSmall = logoBase64
+      ? `<img src="${logoBase64}" alt="${org}" class="hdr-logo" />`
+      : "";
+
+    const formattedBody = formatDocContent(content);
+
+    // Geometric SVG pattern for cover background
+    const geoPattern = `
+      <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" style="position:absolute;top:0;left:0;opacity:0.07">
+        <defs>
+          <pattern id="gp" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse">
+            <polygon points="40,2 78,20 78,60 40,78 2,60 2,20" fill="none" stroke="#C8973B" stroke-width="1.5"/>
+            <polygon points="40,14 66,27 66,53 40,66 14,53 14,27" fill="none" stroke="#C8973B" stroke-width="0.7"/>
+            <circle cx="40" cy="40" r="4" fill="none" stroke="#C8973B" stroke-width="0.7"/>
+            <line x1="40" y1="2" x2="40" y2="14" stroke="#C8973B" stroke-width="0.5"/>
+            <line x1="40" y1="66" x2="40" y2="78" stroke="#C8973B" stroke-width="0.5"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#gp)"/>
+      </svg>`;
+
+    // Corner decoration SVG
+    const cornerDeco = `
+      <svg width="120" height="120" viewBox="0 0 120 120" style="position:absolute;top:0;right:0;opacity:0.25">
+        <polygon points="0,0 120,0 120,120" fill="#C8973B"/>
+        <polygon points="20,0 120,0 120,100" fill="#1B2B6B" opacity="0.5"/>
+        <polygon points="0,0 60,0 60,60" fill="none" stroke="#ffdeaa" stroke-width="1"/>
+      </svg>
+      <svg width="120" height="120" viewBox="0 0 120 120" style="position:absolute;bottom:0;left:0;opacity:0.25">
+        <polygon points="120,120 0,120 0,0" fill="#C8973B"/>
+        <polygon points="100,120 0,120 0,20" fill="#1B2B6B" opacity="0.5"/>
+      </svg>`;
 
     return `<!DOCTYPE html>
 <html dir="rtl" lang="ar">
 <head>
   <meta charset="utf-8"/>
-  <title>${title}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>${title} — ${org}</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { direction: rtl; font-family: 'Cairo', Arial, sans-serif; background: #fff; color: #1a1a1a; }
-    .page { max-width: 210mm; margin: 0 auto; padding: 15mm 20mm; }
-    /* ── Header ── */
-    .kalesha { border-bottom: 4px solid #C8973B; padding-bottom: 14px; margin-bottom: 18px; }
-    .kalesha-inner { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
-    .kalesha-logo { flex-shrink: 0; }
-    .kalesha-org { flex: 1; }
-    .kalesha-org-name { font-size: 16pt; font-weight: 900; color: #1B2B6B; line-height: 1.3; margin-bottom: 3px; }
-    .kalesha-tagline { font-size: 9pt; color: #666; margin-bottom: 6px; }
-    .kalesha-regs { display: flex; gap: 12px; flex-wrap: wrap; }
-    .kalesha-reg { font-size: 8pt; color: #1B2B6B; font-weight: 700; background: #EEF1F9; padding: 2px 8px; border-radius: 2px; }
-    .kalesha-contact { text-align: left; font-size: 8pt; color: #555; line-height: 2; flex-shrink: 0; }
-    .kalesha-contact span { display: block; }
-    .kalesha-bar { height: 3px; background: linear-gradient(to left, #1B2B6B, #C8973B); margin-top: 10px; border-radius: 2px; }
-    /* ── Doc title ── */
-    .doc-title-wrap { text-align: center; margin: 22px 0 18px; }
-    .doc-title { font-size: 17pt; font-weight: 900; color: #1B2B6B; border-bottom: 2px solid #C8973B; display: inline-block; padding-bottom: 6px; padding-right: 20px; padding-left: 20px; }
-    .doc-version { font-size: 8.5pt; color: #888; margin-top: 6px; }
-    /* ── Body ── */
-    .doc-body { font-size: 11pt; line-height: 2.1; white-space: pre-wrap; text-align: justify; }
-    /* ── Footer ── */
-    .doc-footer { margin-top: 30px; border-top: 1px solid #ddd; padding-top: 10px; display: flex; justify-content: space-between; font-size: 8pt; color: #999; }
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;900&family=Tajawal:wght@400;500;700;900&display=swap');
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { direction: rtl; }
+    body { font-family: 'Cairo', 'Tajawal', Arial, sans-serif; background: #f0f2f5; color: #1a1a1a; }
+
+    /* ══ COVER PAGE ══ */
+    .cover {
+      width: 210mm; min-height: 297mm; margin: 0 auto;
+      background: linear-gradient(160deg, #0d1e50 0%, #1B2B6B 45%, #0f2244 100%);
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 20mm 18mm; page-break-after: always;
+    }
+    .cover-geo { position: absolute; inset: 0; pointer-events: none; }
+    .cover-top-bar {
+      position: absolute; top: 0; left: 0; right: 0; height: 8px;
+      background: linear-gradient(to left, #C8973B, #ffdeaa, #C8973B);
+    }
+    .cover-bottom-bar {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 8px;
+      background: linear-gradient(to left, #C8973B, #ffdeaa, #C8973B);
+    }
+    .cover-side-line {
+      position: absolute; top: 20mm; bottom: 20mm; right: 12mm;
+      width: 2px; background: linear-gradient(to bottom, transparent, #C8973B88, #C8973B, #C8973B88, transparent);
+    }
+    .cover-logo-wrap {
+      width: 140px; height: 140px; border-radius: 50%;
+      background: rgba(255,255,255,0.08); border: 2px solid rgba(200,151,59,0.4);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px; box-shadow: 0 0 60px rgba(200,151,59,0.15);
+    }
+    .cover-logo { max-width: 110px; max-height: 110px; object-fit: contain; filter: brightness(0) invert(1); }
+    .logo-placeholder { font-size: 52pt; color: #C8973B; font-weight: 900; }
+    .cover-divider { width: 200px; height: 2px; background: linear-gradient(to left, transparent, #C8973B, #ffdeaa, #C8973B, transparent); margin: 14px 0; }
+    .cover-org-name {
+      font-size: 18pt; font-weight: 900; color: #fff; text-align: center;
+      line-height: 1.5; letter-spacing: 0.5px; text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+      margin-bottom: 6px;
+    }
+    .cover-tagline { font-size: 10pt; color: #C8973B; text-align: center; font-weight: 500; margin-bottom: 24px; }
+    .cover-doc-title {
+      font-size: 22pt; font-weight: 900; color: #fff; text-align: center;
+      line-height: 1.4; background: rgba(200,151,59,0.15);
+      border: 1.5px solid rgba(200,151,59,0.4);
+      padding: 14px 30px; margin: 8px 0 20px;
+      position: relative; width: 100%;
+    }
+    .cover-doc-title::before { content: ""; position: absolute; top: -2px; right: 20px; left: 20px; height: 2px; background: #C8973B; }
+    .cover-doc-title::after  { content: ""; position: absolute; bottom: -2px; right: 20px; left: 20px; height: 2px; background: #C8973B; }
+    .cover-badges { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin: 10px 0 20px; }
+    .cover-badge {
+      font-size: 8.5pt; padding: 5px 14px; border: 1px solid rgba(200,151,59,0.5);
+      color: #ffdeaa; background: rgba(200,151,59,0.12); font-weight: 600;
+    }
+    .cover-version { font-size: 9pt; color: rgba(255,255,255,0.55); text-align: center; }
+    .cover-footer-bar {
+      position: absolute; bottom: 14mm; left: 18mm; right: 18mm;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 8pt; color: rgba(255,255,255,0.4);
+      border-top: 1px solid rgba(200,151,59,0.2); padding-top: 8px;
+    }
+
+    /* ══ BODY PAGES ══ */
+    .body-page {
+      width: 210mm; margin: 8mm auto; background: #fff;
+      padding: 16mm 18mm 12mm;
+      box-shadow: 0 4px 40px rgba(0,0,0,0.12);
+      position: relative;
+    }
+    /* Running header */
+    .run-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 8px; margin-bottom: 14px;
+      border-bottom: 3px solid transparent;
+      border-image: linear-gradient(to left, #1B2B6B, #C8973B) 1;
+    }
+    .run-header-org { font-size: 8.5pt; font-weight: 700; color: #1B2B6B; }
+    .run-header-doc { font-size: 8pt; color: #C8973B; font-weight: 600; }
+    .hdr-logo { height: 28px; object-fit: contain; filter: none; }
+    /* Left margin accent */
+    .body-page::before {
+      content: ""; position: absolute; top: 20mm; bottom: 8mm; right: 6mm;
+      width: 3px; background: linear-gradient(to bottom, #1B2B6B, #C8973B, #1B2B6B);
+      opacity: 0.25; border-radius: 3px;
+    }
+
+    /* ══ CONTENT STYLES ══ */
+    .ch-head {
+      background: linear-gradient(135deg, #1B2B6B 0%, #0d1e50 100%);
+      color: #ffdeaa; font-size: 13.5pt; font-weight: 900;
+      padding: 12px 18px; margin: 22px 0 12px;
+      display: flex; align-items: center; gap: 10px;
+      border-right: 5px solid #C8973B;
+      box-shadow: 0 3px 12px rgba(27,43,107,0.2);
+      page-break-after: avoid;
+    }
+    .ch-icon { font-size: 14pt; color: #C8973B; flex-shrink: 0; }
+    .art-head {
+      display: flex; align-items: center; gap: 10px;
+      background: linear-gradient(to left, #EEF1F9, #f8f9ff);
+      border-right: 4px solid #1B2B6B;
+      font-size: 12pt; font-weight: 900; color: #1B2B6B;
+      padding: 9px 14px; margin: 16px 0 8px;
+      page-break-after: avoid;
+    }
+    .art-num { color: #C8973B; font-size: 14pt; flex-shrink: 0; }
+    .sub-head {
+      font-size: 11pt; font-weight: 700; color: #1B2B6B;
+      padding: 6px 10px; margin: 12px 0 6px;
+      border-right: 3px solid #C8973B;
+      background: rgba(200,151,59,0.06);
+      page-break-after: avoid;
+    }
+    .body-p {
+      font-size: 11pt; line-height: 2.1; text-align: justify;
+      color: #2a2a2a; margin: 6px 0; padding-right: 4px;
+    }
+    .list-item {
+      display: flex; align-items: baseline; gap: 10px;
+      margin: 5px 0 5px 10px; font-size: 10.5pt; line-height: 2;
+    }
+    .li-num {
+      min-width: 24px; height: 24px; background: #1B2B6B; color: #ffdeaa;
+      font-size: 8.5pt; font-weight: 700; display: inline-flex;
+      align-items: center; justify-content: center; flex-shrink: 0;
+      border-radius: 50%; margin-top: 4px;
+    }
+    .li-text { flex: 1; text-align: justify; }
+    .bullet-item {
+      display: flex; align-items: baseline; gap: 10px;
+      margin: 4px 0 4px 14px; font-size: 10.5pt; line-height: 2; color: #333;
+    }
+    .bullet-dot { color: #C8973B; font-size: 8pt; flex-shrink: 0; margin-top: 6px; }
+    .version-tag {
+      text-align: center; font-size: 9pt; color: #888; margin: 8px 0;
+      padding: 4px 12px; background: #faf9fe; border: 1px solid #eee;
+      display: inline-block; width: 100%;
+    }
+    .spacer { height: 6px; }
+
+    /* ══ RUNNING FOOTER ══ */
+    .run-footer {
+      margin-top: 20px; padding-top: 8px;
+      border-top: 1px solid rgba(27,43,107,0.15);
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 7.5pt; color: #aaa;
+    }
+    .run-footer .org-f { color: #1B2B6B; font-weight: 600; }
+    .run-footer .conf { color: #C8973B; font-weight: 600; }
+
+    /* ══ PRINT ══ */
     @media print {
-      @page { size: A4; margin: 15mm 18mm; }
-      body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      .page { padding: 0; max-width: 100%; }
+      body { background: #fff; }
+      @page { size: A4; margin: 0; }
+      .cover { width: 100%; min-height: 100vh; page-break-after: always; box-shadow: none; }
+      .body-page { width: 100%; margin: 0; padding: 12mm 18mm 10mm; box-shadow: none; page-break-inside: auto; }
+      .ch-head { page-break-after: avoid; }
+      .art-head { page-break-after: avoid; }
+      body { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    }
+    @media screen {
+      .cover { min-height: 90vh; box-shadow: 0 8px 60px rgba(0,0,0,0.3); margin-bottom: 8mm; }
     }
   </style>
 </head>
 <body>
-<div class="page">
-  <div class="kalesha">
-    <div class="kalesha-inner">
-      <div class="kalesha-logo">${logoImg}</div>
-      <div class="kalesha-org">
-        <div class="kalesha-org-name">${lh.orgName || "الجمعية"}</div>
-        ${lh.tagline ? `<div class="kalesha-tagline">${lh.tagline}</div>` : ""}
-        <div class="kalesha-regs">
-          ${lh.regNumber ? `<span class="kalesha-reg">رقم التسجيل: ${lh.regNumber}</span>` : ""}
-          ${lh.licenseNumber ? `<span class="kalesha-reg">ترخيص جمع التبرعات: ${lh.licenseNumber}</span>` : ""}
-        </div>
-      </div>
-      <div class="kalesha-contact">
-        ${lh.phone ? `<span>📞 ${lh.phone}</span>` : ""}
-        ${lh.email ? `<span>✉ ${lh.email}</span>` : ""}
-        ${lh.website ? `<span>🌐 ${lh.website}</span>` : ""}
-        ${(lh.address || lh.city) ? `<span>📍 ${[lh.address, lh.city, lh.country].filter(Boolean).join("، ")}</span>` : ""}
-      </div>
-    </div>
-    <div class="kalesha-bar"></div>
+
+<!-- ══════════════════════════════ COVER ══════════════════════════════ -->
+<div class="cover">
+  <div class="cover-geo">${geoPattern}</div>
+  <div class="cover-top-bar"></div>
+  <div class="cover-bottom-bar"></div>
+  <div class="cover-side-line"></div>
+  ${cornerDeco}
+
+  <div class="cover-logo-wrap">${logoImg}</div>
+
+  <div class="cover-org-name">${org}</div>
+  ${lh.tagline ? `<div class="cover-tagline">${lh.tagline}</div>` : ""}
+
+  <div class="cover-divider"></div>
+
+  <div class="cover-doc-title">${title}</div>
+
+  <div class="cover-badges">
+    ${lh.regNumber ? `<span class="cover-badge">رقم التسجيل: ${lh.regNumber}</span>` : ""}
+    ${lh.licenseNumber ? `<span class="cover-badge">ترخيص جمع التبرعات: ${lh.licenseNumber}</span>` : ""}
+    <span class="cover-badge">الإصدار الأول</span>
+    <span class="cover-badge">${year} م — ${hijri} هـ (تقريبي)</span>
   </div>
 
-  <div class="doc-title-wrap">
-    <div class="doc-title">${title}</div>
-    <div class="doc-version">الإصدار الأول | ${new Date().getFullYear()} م</div>
-  </div>
+  <div class="cover-version">سري — للاستخدام الداخلي فقط</div>
 
-  <div class="doc-body">${content.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</div>
-
-  <div class="doc-footer">
-    <span>${lh.orgName || ""}</span>
-    <span>${title} — ${new Date().getFullYear()} م</span>
+  <div class="cover-footer-bar">
+    <span>${[lh.address, lh.city, lh.country].filter(Boolean).join("، ") || ""}</span>
+    <span>${[lh.phone && `☏ ${lh.phone}`, lh.email && `✉ ${lh.email}`].filter(Boolean).join("   ")}</span>
+    <span>${lh.website || ""}</span>
   </div>
 </div>
+
+<!-- ══════════════════════════════ BODY ══════════════════════════════ -->
+<div class="body-page">
+  <div class="run-header">
+    <div class="run-header-org">${org}</div>
+    ${logoSmall}
+    <div class="run-header-doc">${title}</div>
+  </div>
+
+  <div class="doc-body">
+    ${formattedBody}
+  </div>
+
+  <div class="run-footer">
+    <span class="org-f">${org}</span>
+    <span class="conf">وثيقة رسمية — ${year} م</span>
+    <span>${title}</span>
+  </div>
+</div>
+
 </body>
 </html>`;
   };
