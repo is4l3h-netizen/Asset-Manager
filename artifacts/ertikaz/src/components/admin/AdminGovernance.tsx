@@ -99,12 +99,48 @@ export default function AdminGovernance() {
   const [aiCopied, setAiCopied] = useState(false);
   const aiOutputRef = useRef<HTMLTextAreaElement>(null);
 
+  // Letterhead / كليشة
+  const [letterheadOpen, setLetterheadOpen] = useState(false);
+  const [lh, setLh] = useState({
+    orgName: "",
+    tagline: "",
+    regNumber: "",
+    licenseNumber: "",
+    phone: "",
+    email: "",
+    address: "",
+    website: "",
+    city: "الرياض",
+    country: "المملكة العربية السعودية",
+  });
+  const updateLh = (k: keyof typeof lh, v: string) => setLh(prev => ({ ...prev, [k]: v }));
+
   const load = async () => {
     setLoading(true);
     const data = await fetchSections();
     setSections(data);
     setLoading(false);
   };
+
+  // Pre-populate letterhead from site settings
+  useEffect(() => {
+    fetch(`${API_BASE}/settings`)
+      .then(r => r.json())
+      .then((settings: Record<string, string>) => {
+        setLh(prev => ({
+          ...prev,
+          orgName: settings["org_name"] || prev.orgName,
+          tagline: settings["site_tagline"] || prev.tagline,
+          regNumber: settings["registration_number"] || prev.regNumber,
+          licenseNumber: settings["donation_license_number"] || prev.licenseNumber,
+          phone: settings["contact_phone"] || prev.phone,
+          email: settings["contact_email"] || prev.email,
+          address: settings["contact_address"] || prev.address,
+          website: settings["site_url"] || prev.website,
+        }));
+      })
+      .catch(() => {});
+  }, []);
 
   useEffect(() => { load(); }, []);
 
@@ -317,7 +353,21 @@ export default function AdminGovernance() {
           "Content-Type": "application/json",
           "Authorization": `Bearer ${ADMIN_TOKEN}`,
         },
-        body: JSON.stringify({ docType: aiDocType, extraContext: aiContext }),
+        body: JSON.stringify({
+          docType: aiDocType,
+          extraContext: [
+            lh.orgName && `اسم الجمعية: ${lh.orgName}`,
+            lh.tagline && `الشعار الفرعي: ${lh.tagline}`,
+            lh.regNumber && `رقم التسجيل: ${lh.regNumber}`,
+            lh.licenseNumber && `رقم ترخيص جمع التبرعات: ${lh.licenseNumber}`,
+            lh.phone && `الهاتف: ${lh.phone}`,
+            lh.email && `البريد الإلكتروني: ${lh.email}`,
+            lh.address && `العنوان: ${lh.address}`,
+            lh.city && `المدينة: ${lh.city}`,
+            lh.website && `الموقع الإلكتروني: ${lh.website}`,
+            aiContext && `ملاحظات إضافية: ${aiContext}`,
+          ].filter(Boolean).join("\n"),
+        }),
       });
       if (!res.body) throw new Error("No stream");
       const reader = res.body.getReader();
@@ -353,6 +403,44 @@ export default function AdminGovernance() {
     setTimeout(() => setAiCopied(false), 2500);
   };
 
+  const buildLetterheadHTML = (forWord = false) => {
+    const fontImport = forWord ? "" : `@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');`;
+    const fontFamily = forWord ? "Arial, sans-serif" : "'Cairo', Arial, sans-serif";
+    return `
+      <style>
+        ${fontImport}
+        .lh-wrap { border-bottom: 3px solid #C8973B; padding-bottom: 12pt; margin-bottom: 16pt; direction: rtl; }
+        .lh-top { display: flex; justify-content: space-between; align-items: flex-start; }
+        .lh-name { font-family: ${fontFamily}; font-size: 15pt; font-weight: bold; color: #1B2B6B; margin: 0 0 4pt; }
+        .lh-tag { font-family: ${fontFamily}; font-size: 9pt; color: #888; margin: 0 0 6pt; }
+        .lh-meta { font-family: ${fontFamily}; font-size: 8.5pt; color: #555; line-height: 1.8; }
+        .lh-badge { background: #1B2B6B; color: #ffdeaa; padding: 3pt 8pt; font-family: ${fontFamily}; font-size: 8pt; font-weight: bold; display: inline-block; margin-top: 6pt; }
+        .lh-divider { height: 2px; background: linear-gradient(to left, #1B2B6B, #C8973B); margin: 8pt 0; }
+        .lh-reg { font-family: ${fontFamily}; font-size: 8pt; color: #1B2B6B; font-weight: bold; margin-top: 4pt; }
+      </style>
+      <div class="lh-wrap">
+        <div class="lh-top">
+          <div>
+            ${lh.orgName ? `<p class="lh-name">${lh.orgName}</p>` : ""}
+            ${lh.tagline ? `<p class="lh-tag">${lh.tagline}</p>` : ""}
+            ${lh.regNumber ? `<p class="lh-reg">رقم التسجيل: ${lh.regNumber}</p>` : ""}
+            ${lh.licenseNumber ? `<p class="lh-reg">ترخيص جمع التبرعات: ${lh.licenseNumber}</p>` : ""}
+          </div>
+          <div style="text-align:left;">
+            <p class="lh-meta">
+              ${lh.phone ? `📞 ${lh.phone}<br/>` : ""}
+              ${lh.email ? `✉ ${lh.email}<br/>` : ""}
+              ${lh.website ? `🌐 ${lh.website}<br/>` : ""}
+              ${lh.address ? `📍 ${lh.address}` : ""}
+              ${lh.city ? ` — ${lh.city}` : ""}
+              ${lh.country ? ` — ${lh.country}` : ""}
+            </p>
+          </div>
+        </div>
+        <div class="lh-divider"></div>
+      </div>`;
+  };
+
   const downloadDocx = () => {
     if (!aiOutput) return;
     const title = DOC_TYPES.find(d => d.key === aiDocType)?.title || "وثيقة";
@@ -364,10 +452,9 @@ export default function AdminGovernance() {
         <meta charset="utf-8"/>
         <title>${title}</title>
         <style>
-          body { font-family: Arial, sans-serif; direction: rtl; font-size: 12pt; margin: 2cm; line-height: 1.8; }
-          h1 { font-size: 16pt; color: #1B2B6B; text-align: center; margin-bottom: 20pt; }
-          p { margin: 6pt 0; text-align: justify; }
-          pre { white-space: pre-wrap; font-family: Arial; direction: rtl; }
+          body { font-family: Arial, sans-serif; direction: rtl; font-size: 12pt; margin: 2cm; line-height: 1.8; color: #1a1a1a; }
+          h1 { font-size: 15pt; color: #1B2B6B; text-align: center; margin: 16pt 0; }
+          pre { white-space: pre-wrap; font-family: Arial; direction: rtl; font-size: 11pt; line-height: 1.9; }
         </style>
         <!--[if gte mso 9]>
         <xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom>
@@ -375,6 +462,7 @@ export default function AdminGovernance() {
         <![endif]-->
       </head>
       <body>
+        ${buildLetterheadHTML(true)}
         <h1>${title}</h1>
         <pre>${aiOutput.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</pre>
       </body></html>`;
@@ -399,14 +487,15 @@ export default function AdminGovernance() {
         @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
         * { box-sizing: border-box; }
         body { font-family: 'Cairo', Arial, sans-serif; direction: rtl; margin: 2cm; line-height: 1.9; font-size: 12pt; color: #1a1a1a; }
-        h1 { font-size: 17pt; color: #1B2B6B; text-align: center; border-bottom: 2px solid #C8973B; padding-bottom: 10px; margin-bottom: 20pt; }
+        h1 { font-size: 15pt; color: #1B2B6B; text-align: center; margin: 14pt 0; }
         pre { white-space: pre-wrap; font-family: 'Cairo', Arial, sans-serif; direction: rtl; font-size: 11pt; line-height: 2; }
         @media print { @page { margin: 2cm; size: A4; } body { margin: 0; } }
       </style>
     </head><body>
+      ${buildLetterheadHTML(false)}
       <h1>${title}</h1>
       <pre>${aiOutput.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</pre>
-      <script>setTimeout(() => { window.print(); window.close(); }, 800);<\/script>
+      <script>setTimeout(() => { window.print(); window.close(); }, 900);<\/script>
     </body></html>`);
     win.document.close();
   };
@@ -479,6 +568,76 @@ export default function AdminGovernance() {
             <span className="text-xs text-muted-foreground mr-auto">متوافق مع متطلبات المركز الوطني لتنمية القطاع غير الربحي</span>
           </div>
           <CardContent className="p-5 space-y-4">
+
+            {/* ── Letterhead editor ── */}
+            <div className="border border-slate-200 overflow-hidden" style={{ borderRadius: "0.25rem" }}>
+              <button
+                className="w-full flex items-center justify-between px-4 py-2.5 text-sm bg-slate-50 hover:bg-slate-100 transition-colors"
+                onClick={() => setLetterheadOpen(v => !v)}
+              >
+                <span className="flex items-center gap-2 font-bold text-slate-700">
+                  <FileText size={14} className="text-[#C8973B]" />
+                  كليشة المستند — بيانات الجمعية
+                </span>
+                <span className="flex items-center gap-1.5 text-xs text-slate-400">
+                  {lh.orgName
+                    ? <span className="text-[#1B2B6B] font-semibold">{lh.orgName}</span>
+                    : "اضغط لتعديل بيانات الترويسة"
+                  }
+                  <ChevronDown size={13} className={`transition-transform ${letterheadOpen ? "rotate-180" : ""}`} />
+                </span>
+              </button>
+
+              {letterheadOpen && (
+                <div className="p-4 space-y-3 bg-white border-t border-slate-100">
+                  {/* Preview strip */}
+                  <div className="flex items-start justify-between gap-4 p-3 rounded border border-[#1B2B6B]/10 bg-[#faf9fe] text-right" style={{ fontFamily: "sans-serif" }}>
+                    <div className="flex-1">
+                      <p className="font-bold text-[#1B2B6B] text-sm">{lh.orgName || "اسم الجمعية"}</p>
+                      {lh.tagline && <p className="text-[10px] text-slate-500">{lh.tagline}</p>}
+                      {lh.regNumber && <p className="text-[9px] text-[#1B2B6B] font-semibold">رقم التسجيل: {lh.regNumber}</p>}
+                      {lh.licenseNumber && <p className="text-[9px] text-[#1B2B6B] font-semibold">ترخيص التبرعات: {lh.licenseNumber}</p>}
+                    </div>
+                    <div className="text-[9px] text-slate-500 leading-relaxed text-left shrink-0">
+                      {lh.phone && <div>📞 {lh.phone}</div>}
+                      {lh.email && <div>✉ {lh.email}</div>}
+                      {lh.city && <div>📍 {lh.city}{lh.country ? ` — ${lh.country}` : ""}</div>}
+                    </div>
+                  </div>
+                  <div className="h-px bg-gradient-to-l from-[#1B2B6B] to-[#C8973B]" />
+
+                  {/* Fields */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {[
+                      { k: "orgName" as const, label: "الاسم الرسمي للجمعية", placeholder: "جمعية ارتكاز لإدارة المخاطر والأزمات" },
+                      { k: "tagline" as const, label: "الشعار الفرعي", placeholder: "جمعية تخصصية غير ربحية" },
+                      { k: "regNumber" as const, label: "رقم التسجيل", placeholder: "1234567890" },
+                      { k: "licenseNumber" as const, label: "رقم ترخيص جمع التبرعات", placeholder: "اختياري" },
+                      { k: "phone" as const, label: "الهاتف", placeholder: "+966 11 ..." },
+                      { k: "email" as const, label: "البريد الإلكتروني", placeholder: "info@ertikaz.org.sa" },
+                      { k: "website" as const, label: "الموقع الإلكتروني", placeholder: "www.ertikaz.org.sa" },
+                      { k: "address" as const, label: "العنوان", placeholder: "حي النخيل، طريق الملك فهد" },
+                      { k: "city" as const, label: "المدينة", placeholder: "الرياض" },
+                      { k: "country" as const, label: "الدولة", placeholder: "المملكة العربية السعودية" },
+                    ].map(f => (
+                      <div key={f.k} className="space-y-1">
+                        <label className="text-[11px] font-bold text-slate-500">{f.label}</label>
+                        <Input
+                          value={lh[f.k]}
+                          onChange={e => updateLh(f.k, e.target.value)}
+                          placeholder={f.placeholder}
+                          className="h-8 text-sm"
+                          dir="rtl"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                  <p className="text-[11px] text-slate-400">
+                    ✓ هذه البيانات تُضمَّن تلقائياً في ترويسة المستند عند التحميل بصيغة Word أو PDF، وتُمرَّر للذكاء الاصطناعي عند التوليد.
+                  </p>
+                </div>
+              )}
+            </div>
 
             {/* Doc type selector */}
             <div className="space-y-2">
