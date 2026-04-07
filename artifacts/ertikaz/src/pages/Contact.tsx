@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { useSiteSettings } from "@/hooks/useSiteSettings";
 import { Mail, Phone, MapPin, Send, CheckCircle2 } from "lucide-react";
+import HumanVerify from "@/components/HumanVerify";
 
 const API_BASE = import.meta.env.BASE_URL + "api";
 
@@ -26,12 +27,14 @@ export default function Contact() {
   const [sending, setSending] = useState(false);
   const [form, setForm] = useState({ name: "", email: "", phone: "", subject: SUBJECTS[0], message: "" });
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [humanVerified, setHumanVerified] = useState(false);
 
   const validate = () => {
     const e: Record<string, string> = {};
     if (!form.name.trim()) e.name = "الاسم مطلوب";
     if (!form.email.trim() || !/\S+@\S+\.\S+/.test(form.email)) e.email = "بريد إلكتروني صحيح مطلوب";
     if (!form.message.trim()) e.message = "الرسالة مطلوبة";
+    if (!humanVerified) e.captcha = "يرجى إتمام التحقق البشري";
     setErrors(e);
     return Object.keys(e).length === 0;
   };
@@ -177,7 +180,10 @@ export default function Contact() {
                       {errors.message && <p className="text-xs text-red-500">{errors.message}</p>}
                     </div>
 
-                    <Button type="submit" className="w-full" size="lg" disabled={sending}>
+                    <HumanVerify onVerify={setHumanVerified} />
+                    {errors.captcha && <p className="text-xs text-red-500 -mt-2">{errors.captcha}</p>}
+
+                    <Button type="submit" className="w-full" size="lg" disabled={sending || !humanVerified}>
                       <Send size={16} className="ml-2" />
                       {sending ? "جاري الإرسال..." : "إرسال الرسالة"}
                     </Button>

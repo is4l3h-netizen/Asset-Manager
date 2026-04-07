@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "wouter";
 import { Heart, Star, Users, BookOpen, Award, CheckCircle2, ChevronLeft, Clock, Send } from "lucide-react";
+import HumanVerify from "@/components/HumanVerify";
 import { useSiteSettings } from "@/hooks/useSiteSettings";
 import { useToast } from "@/hooks/use-toast";
 
@@ -18,6 +19,7 @@ export default function Volunteer() {
   const { toast } = useToast();
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [humanVerified, setHumanVerified] = useState(false);
 
   const title = settings["volunteer_page_title"] || "تطوّع معنا";
   const intro = settings["volunteer_page_intro"] || "كن جزءاً من رحلتنا نحو مجتمع أكثر أماناً ومرونة.";
@@ -53,6 +55,10 @@ export default function Volunteer() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!humanVerified) {
+      toast({ title: "يرجى إتمام التحقق البشري أولاً", variant: "destructive" });
+      return;
+    }
     setSubmitting(true);
     try {
       const res = await fetch(`${API_BASE}/volunteer`, {
@@ -268,9 +274,11 @@ export default function Volunteer() {
                   </div>
                 </div>
 
+                <HumanVerify onVerify={setHumanVerified} />
+
                 <button
                   type="submit"
-                  disabled={submitting}
+                  disabled={submitting || !humanVerified}
                   className="w-full bg-[hsl(228_57%_22%)] hover:bg-[hsl(228_57%_18%)] text-white font-black py-4 rounded-xl transition-colors flex items-center justify-center gap-3 disabled:opacity-60"
                 >
                   {submitting ? (

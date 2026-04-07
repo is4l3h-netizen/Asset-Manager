@@ -6,6 +6,7 @@ import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { useSiteSettings } from "@/hooks/useSiteSettings";
 import { Heart, Shield, Loader2 } from "lucide-react";
+import HumanVerify from "@/components/HumanVerify";
 
 const API_BASE = import.meta.env.BASE_URL + "api";
 
@@ -35,6 +36,7 @@ export default function DonationModal({ open, onClose, project }: DonationModalP
   const [donorEmail, setDonorEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [step, setStep] = useState<"amount" | "info">("amount");
+  const [humanVerified, setHumanVerified] = useState(false);
 
   const effectiveAmount = customAmount ? parseInt(customAmount) : amount;
 
@@ -59,6 +61,10 @@ export default function DonationModal({ open, onClose, project }: DonationModalP
   const handlePay = async () => {
     if (!donorName.trim() || !donorEmail.trim()) {
       toast({ title: "يرجى تعبئة جميع الحقول", variant: "destructive" });
+      return;
+    }
+    if (!humanVerified) {
+      toast({ title: "يرجى إتمام التحقق البشري", variant: "destructive" });
       return;
     }
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -107,6 +113,7 @@ export default function DonationModal({ open, onClose, project }: DonationModalP
     setAmount(defaultAmount);
     setDonorName("");
     setDonorEmail("");
+    setHumanVerified(false);
     onClose();
   };
 
@@ -219,6 +226,8 @@ export default function DonationModal({ open, onClose, project }: DonationModalP
                 />
               </div>
             </div>
+
+            <HumanVerify onVerify={setHumanVerified} />
 
             {/* Payment methods */}
             <div className="border border-dashed rounded-xl p-3">
