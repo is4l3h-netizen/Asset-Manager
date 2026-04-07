@@ -504,20 +504,6 @@ export default function Home() {
         <div className="absolute top-0 left-0 w-2 h-full bg-[#C8973B]" />
         <div className="absolute top-0 left-2 w-0.5 h-full bg-[#C8973B]/30" />
 
-        {/* ── Top broadcast bar ── */}
-        <div className="relative border-b border-white/[0.06] px-5 sm:px-8 lg:px-16 py-4">
-          <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2">
-              <Radio className="w-3.5 h-3.5 text-[#C8973B]" />
-              <span className="text-white/50 text-xs font-bold tracking-widest uppercase">آخر المستجدات</span>
-            </div>
-            <Link href="/news"
-              className="flex items-center gap-1.5 text-[#C8973B] hover:text-[#ffdeaa] font-bold text-xs tracking-wide transition-colors">
-              المركز الإعلامي الكامل
-              <ArrowLeft className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-        </div>
 
         <div className="relative px-5 sm:px-8 lg:px-16 py-10 sm:py-14 md:py-18">
           <div className="max-w-7xl mx-auto">
