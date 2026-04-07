@@ -8,7 +8,7 @@ import { useToast } from "@/hooks/use-toast";
 import {
   FolderOpen, Plus, Trash2, Edit2, FileText, ChevronDown, ChevronUp,
   Upload, Check, X, Loader2, Pencil, FilePlus, Sparkles, Copy, CheckCheck,
-  ChevronRight, RotateCcw
+  ChevronRight, RotateCcw, FileDown
 } from "lucide-react";
 
 interface DocType { key: string; title: string; }
@@ -353,6 +353,64 @@ export default function AdminGovernance() {
     setTimeout(() => setAiCopied(false), 2500);
   };
 
+  const downloadDocx = () => {
+    if (!aiOutput) return;
+    const title = DOC_TYPES.find(d => d.key === aiDocType)?.title || "وثيقة";
+    const htmlContent = `
+      <html xmlns:o="urn:schemas-microsoft-com:office:office"
+            xmlns:w="urn:schemas-microsoft-com:office:word"
+            xmlns="http://www.w3.org/TR/REC-html40">
+      <head>
+        <meta charset="utf-8"/>
+        <title>${title}</title>
+        <style>
+          body { font-family: Arial, sans-serif; direction: rtl; font-size: 12pt; margin: 2cm; line-height: 1.8; }
+          h1 { font-size: 16pt; color: #1B2B6B; text-align: center; margin-bottom: 20pt; }
+          p { margin: 6pt 0; text-align: justify; }
+          pre { white-space: pre-wrap; font-family: Arial; direction: rtl; }
+        </style>
+        <!--[if gte mso 9]>
+        <xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom>
+        <w:DoNotOptimizeForBrowser/></w:WordDocument></xml>
+        <![endif]-->
+      </head>
+      <body>
+        <h1>${title}</h1>
+        <pre>${aiOutput.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</pre>
+      </body></html>`;
+    const blob = new Blob(["\ufeff", htmlContent], { type: "application/msword;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${title}.doc`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const downloadPdf = () => {
+    if (!aiOutput) return;
+    const title = DOC_TYPES.find(d => d.key === aiDocType)?.title || "وثيقة";
+    const win = window.open("", "_blank");
+    if (!win) return;
+    win.document.write(`<!DOCTYPE html><html><head>
+      <meta charset="utf-8"/>
+      <title>${title}</title>
+      <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
+        * { box-sizing: border-box; }
+        body { font-family: 'Cairo', Arial, sans-serif; direction: rtl; margin: 2cm; line-height: 1.9; font-size: 12pt; color: #1a1a1a; }
+        h1 { font-size: 17pt; color: #1B2B6B; text-align: center; border-bottom: 2px solid #C8973B; padding-bottom: 10px; margin-bottom: 20pt; }
+        pre { white-space: pre-wrap; font-family: 'Cairo', Arial, sans-serif; direction: rtl; font-size: 11pt; line-height: 2; }
+        @media print { @page { margin: 2cm; size: A4; } body { margin: 0; } }
+      </style>
+    </head><body>
+      <h1>${title}</h1>
+      <pre>${aiOutput.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</pre>
+      <script>setTimeout(() => { window.print(); window.close(); }, 800);<\/script>
+    </body></html>`);
+    win.document.close();
+  };
+
   const years = [...new Set(sections.map(s => s.year))].sort((a, b) => b - a);
 
   const statusIcon = (status: UploadItem["status"]) => {
@@ -480,17 +538,38 @@ export default function AdminGovernance() {
             {/* Output */}
             {(aiOutput || aiGenerating) && (
               <div className="space-y-2">
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
                   <Label className="text-xs font-bold text-[#1B2B6B]">
                     {aiGenerating ? "جاري توليد الوثيقة..." : `الوثيقة المُولَّدة — ${selectedDocTitle}`}
                   </Label>
                   {aiOutput && !aiGenerating && (
-                    <Button variant="ghost" size="sm" onClick={copyOutput} className="gap-1.5 text-xs h-7">
-                      {aiCopied
-                        ? <><CheckCheck size={13} className="text-green-500" /> تم النسخ</>
-                        : <><Copy size={13} /> نسخ النص</>
-                      }
-                    </Button>
+                    <div className="flex items-center gap-1.5">
+                      <Button variant="ghost" size="sm" onClick={copyOutput} className="gap-1.5 text-xs h-7 px-2">
+                        {aiCopied
+                          ? <><CheckCheck size={12} className="text-green-500" /> تم النسخ</>
+                          : <><Copy size={12} /> نسخ</>
+                        }
+                      </Button>
+                      <div className="w-px h-4 bg-slate-200" />
+                      <button
+                        onClick={downloadDocx}
+                        className="flex items-center gap-1.5 text-xs h-7 px-2.5 border border-[#1B2B6B]/20 hover:bg-[#1B2B6B]/5 text-[#1B2B6B] font-semibold transition-colors"
+                        style={{ borderRadius: "0.25rem" }}
+                        title="تحميل كملف Word"
+                      >
+                        <FileDown size={12} />
+                        DOCX
+                      </button>
+                      <button
+                        onClick={downloadPdf}
+                        className="flex items-center gap-1.5 text-xs h-7 px-2.5 border border-[#C8973B]/30 hover:bg-[#C8973B]/5 text-[#C8973B] font-semibold transition-colors"
+                        style={{ borderRadius: "0.25rem" }}
+                        title="طباعة / تحميل PDF"
+                      >
+                        <FileDown size={12} />
+                        PDF
+                      </button>
+                    </div>
                   )}
                 </div>
                 <div className="relative">
@@ -513,7 +592,7 @@ export default function AdminGovernance() {
                 </div>
                 {aiOutput && !aiGenerating && (
                   <p className="text-[11px] text-muted-foreground">
-                    يمكنك تعديل النص أعلاه مباشرةً، ثم نسخه وحفظه كملف PDF أو Word لرفعه في الأقسام أدناه.
+                    يمكنك تعديل النص مباشرةً ← ثم تحميله بصيغة <strong>DOCX</strong> (Word) أو <strong>PDF</strong> ← ثم رفعه في الأقسام أدناه.
                   </p>
                 )}
               </div>
