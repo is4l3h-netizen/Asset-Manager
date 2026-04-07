@@ -87,6 +87,9 @@ export default function AdminGovernance() {
   const [renameValue, setRenameValue] = useState("");
   const [renamingSaving, setRenamingSaving] = useState(false);
 
+  // Add-mode menu
+  const [addMenuOpen, setAddMenuOpen] = useState(false);
+
   // AI document generator
   const [aiOpen, setAiOpen] = useState(false);
   const [aiDocType, setAiDocType] = useState(DOC_TYPES[0].key);
@@ -367,20 +370,44 @@ export default function AdminGovernance() {
         <h2 className="text-xl font-bold flex items-center gap-2">
           <FolderOpen size={20} /> إدارة الحوكمة والشفافية
         </h2>
-        <div className="flex items-center gap-2">
+        <div className="relative">
           <Button
-            variant="outline"
             size="sm"
-            className="gap-1.5 border-[#1B2B6B]/30 text-[#1B2B6B] hover:bg-[#1B2B6B]/5"
-            onClick={() => setAiOpen(v => !v)}
+            className="gap-1.5 bg-[#1B2B6B] hover:bg-[#1B2B6B]/90"
+            onClick={() => setAddMenuOpen(v => !v)}
           >
-            <Sparkles size={14} className="text-[#C8973B]" />
-            كتابة بالذكاء الاصطناعي
-            <ChevronDown size={13} className={`transition-transform ${aiOpen ? "rotate-180" : ""}`} />
+            <Plus size={15} />
+            إضافة وثيقة
+            <ChevronDown size={13} className={`transition-transform ${addMenuOpen ? "rotate-180" : ""}`} />
           </Button>
-          <Button onClick={openCreateSection} size="sm">
-            <Plus size={15} className="ml-1" /> إضافة قسم
-          </Button>
+          {addMenuOpen && (
+            <>
+              <div className="fixed inset-0 z-10" onClick={() => setAddMenuOpen(false)} />
+              <div className="absolute left-0 top-full mt-1.5 w-52 bg-white border border-slate-200 shadow-lg z-20 overflow-hidden"
+                style={{ borderRadius: "0.35rem" }}>
+                <button
+                  className="w-full flex items-center gap-3 px-4 py-3 text-sm hover:bg-[#1B2B6B]/5 transition-colors text-right border-b border-slate-100"
+                  onClick={() => { setAiOpen(true); setAddMenuOpen(false); }}
+                >
+                  <Sparkles size={15} className="text-[#C8973B] shrink-0" />
+                  <div>
+                    <div className="font-bold text-[#1B2B6B]">بالذكاء الاصطناعي</div>
+                    <div className="text-[10px] text-slate-400 leading-tight">توليد تلقائي بالعربية</div>
+                  </div>
+                </button>
+                <button
+                  className="w-full flex items-center gap-3 px-4 py-3 text-sm hover:bg-[#1B2B6B]/5 transition-colors text-right"
+                  onClick={() => { openCreateSection(); setAddMenuOpen(false); }}
+                >
+                  <Edit2 size={15} className="text-slate-500 shrink-0" />
+                  <div>
+                    <div className="font-bold text-slate-700">يدوياً</div>
+                    <div className="text-[10px] text-slate-400 leading-tight">إضافة قسم أو رفع ملف</div>
+                  </div>
+                </button>
+              </div>
+            </>
+          )}
         </div>
       </div>
 
