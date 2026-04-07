@@ -5,8 +5,12 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { ArrowRight, Calendar, Tag, Shield, Share2 } from "lucide-react";
 import { format } from "date-fns";
 import { arSA } from "date-fns/locale";
+import { useSiteSettings } from "@/hooks/useSiteSettings";
 
 export default function NewsDetail() {
+  const { settings } = useSiteSettings();
+  const orgName = settings["org_name"] || "جمعية ارتكاز لإدارة المخاطر والأزمات";
+
   const params = useParams();
   const id = parseInt(params.id || "0", 10);
   
@@ -87,7 +91,7 @@ export default function NewsDetail() {
         
         <div className="mt-12 pt-8 border-t border-border flex items-center justify-between">
           <div className="font-bold text-primary flex items-center gap-2">
-            <Shield className="w-5 h-5 text-accent" /> جمعية ارتكاز للمخاطر والأزمات
+            <Shield className="w-5 h-5 text-accent" /> {orgName}
           </div>
           <Button variant="outline" size="sm" className="gap-2">
             <Share2 className="w-4 h-4" /> مشاركة الخبر

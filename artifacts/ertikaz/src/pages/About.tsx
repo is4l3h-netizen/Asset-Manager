@@ -20,7 +20,7 @@ export default function About() {
   const workAreasRaw = settings["about_work_areas"] || "تقييم المخاطر المؤسسية|إدارة الأزمات والطوارئ|التدريب وبناء القدرات|البحث والدراسات المتخصصة";
   const chairmanName = settings["about_chairman_name"] || "د. محمد بن عبدالله الغامدي";
   const chairmanTitle = settings["about_chairman_title"] || "رئيس مجلس إدارة جمعية ارتكاز";
-  const chairmanMessage = settings["about_chairman_message"] || "بسم الله الرحمن الرحيم، يسعدني أن أُرحّب بكم في منصة جمعية ارتكاز للمخاطر والأزمات.";
+  const chairmanMessage = settings["about_chairman_message"] || "بسم الله الرحمن الرحيم، يسعدني أن أُرحّب بكم في منصة جمعية ارتكاز لإدارة المخاطر والأزمات.";
   const chairmanImage = settings["about_chairman_image"] || "";
 
   const boardMembersRaw = settings["about_board_members"] || "[]";

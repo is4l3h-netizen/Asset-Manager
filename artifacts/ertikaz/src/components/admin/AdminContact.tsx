@@ -120,7 +120,7 @@ export default function AdminContact() {
 
   const openReply = (msg: ContactMessage) => {
     setSelected(msg);
-    setReplyText(`السيد/ة ${msg.name} المحترم/ة،\n\nشكراً لتواصلك مع جمعية ارتكاز للمخاطر والأزمات.\n\n`);
+    setReplyText(`السيد/ة ${msg.name} المحترم/ة،\n\nشكراً لتواصلك مع جمعية ارتكاز لإدارة المخاطر والأزمات.\n\n`);
     setReplyOpen(true);
   };
 

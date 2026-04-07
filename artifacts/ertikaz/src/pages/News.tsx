@@ -5,10 +5,14 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Search, CalendarDays, BookOpen, Shield, Star, ArrowLeft } from "lucide-react";
 import { format } from "date-fns";
 import { arSA } from "date-fns/locale";
+import { useSiteSettings } from "@/hooks/useSiteSettings";
 
 const years = ["الكل", "2025", "2024", "2023", "2022"];
 
 export default function News() {
+  const { settings } = useSiteSettings();
+  const orgName = settings["org_name"] || "جمعية ارتكاز لإدارة المخاطر والأزمات";
+
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("الكل");
   const [selectedYear, setSelectedYear] = useState("الكل");
@@ -39,7 +43,7 @@ export default function News() {
           <p className="text-[hsl(37_66%_60%)] text-xs font-bold tracking-widest uppercase mb-3">الأخبار</p>
           <h1 className="text-3xl md:text-4xl font-black text-white mb-3">المركز الإعلامي</h1>
           <p className="text-white/55 max-w-xl text-sm leading-relaxed">
-            تابع أحدث الأخبار، الفعاليات، والأنشطة الخاصة بجمعية ارتكاز للمخاطر والأزمات.
+            تابع أحدث الأخبار، الفعاليات، والأنشطة الخاصة بـ{orgName}.
           </p>
         </div>
       </div>

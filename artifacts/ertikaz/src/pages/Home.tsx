@@ -529,7 +529,7 @@ export default function Home() {
                 <span className="text-[#C8973B]"> الإعلامي</span>
               </h2>
               <p className="text-white/40 text-sm mt-2 max-w-md">
-                تابع أحدث أخبار وبيانات جمعية ارتكاز للمخاطر والأزمات
+                تابع أحدث أخبار وبيانات {settings["org_name"] || "جمعية ارتكاز لإدارة المخاطر والأزمات"}
               </p>
             </div>
 

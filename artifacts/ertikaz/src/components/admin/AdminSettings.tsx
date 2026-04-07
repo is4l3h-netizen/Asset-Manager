@@ -449,8 +449,9 @@ export default function AdminSettings() {
           <div className="col-span-12 lg:col-span-8 space-y-6">
             <AdminCard icon={<Globe className="w-5 h-5" />} title="المعلومات العامة">
               <div className="space-y-5">
+                <SF label="الاسم الرسمي الكامل للجمعية" keyName="org_name" settings={settings} onChange={update} />
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                  <SF label="اسم الموقع" keyName="site_name" settings={settings} onChange={update} />
+                  <SF label="اسم الموقع المختصر" keyName="site_name" settings={settings} onChange={update} />
                   <SF label="الشعار الفرعي" keyName="site_tagline" settings={settings} onChange={update} />
                 </div>
                 <SF label="وصف الموقع" keyName="site_description" settings={settings} onChange={update} multiline />
@@ -815,7 +816,7 @@ export default function AdminSettings() {
                 <button
                   type="button"
                   onClick={() => update("privacy_policy_content", `<h2>سياسة الخصوصية</h2>
-<p>نحن في جمعية ارتكاز للمخاطر والأزمات نلتزم بحماية خصوصيتك وأمان بياناتك الشخصية.</p>
+<p>نحن في جمعية ارتكاز لإدارة المخاطر والأزمات نلتزم بحماية خصوصيتك وأمان بياناتك الشخصية.</p>
 <h3>البيانات التي نجمعها</h3>
 <p>قد نجمع المعلومات التالية عند تفاعلك مع موقعنا:</p>
 <ul>
@@ -889,7 +890,7 @@ export default function AdminSettings() {
                 <button
                   type="button"
                   onClick={() => update("terms_of_use_content", `<h2>شروط الاستخدام</h2>
-<p>مرحباً بك في موقع جمعية ارتكاز للمخاطر والأزمات. باستخدامك لهذا الموقع، فإنك توافق على الشروط والأحكام التالية:</p>
+<p>مرحباً بك في موقع جمعية ارتكاز لإدارة المخاطر والأزمات. باستخدامك لهذا الموقع، فإنك توافق على الشروط والأحكام التالية:</p>
 <h3>١. القبول بالشروط</h3>
 <p>باستخدامك لهذا الموقع، فإنك تقر بقراءة هذه الشروط وفهمها والموافقة عليها. إذا كنت لا توافق على هذه الشروط، يُرجى عدم استخدام الموقع.</p>
 <h3>٢. استخدام الموقع</h3>
@@ -900,7 +901,7 @@ export default function AdminSettings() {
   <li>محاولة الوصول غير المصرح به إلى أنظمة الموقع.</li>
 </ul>
 <h3>٣. الملكية الفكرية</h3>
-<p>جميع المحتويات المنشورة على هذا الموقع — بما فيها النصوص والصور والشعارات — هي ملك لجمعية ارتكاز للمخاطر والأزمات ومحمية بموجب قوانين حقوق النشر والملكية الفكرية. لا يجوز نسخها أو توزيعها دون إذن مسبق.</p>
+<p>جميع المحتويات المنشورة على هذا الموقع — بما فيها النصوص والصور والشعارات — هي ملك لجمعية ارتكاز لإدارة المخاطر والأزمات ومحمية بموجب قوانين حقوق النشر والملكية الفكرية. لا يجوز نسخها أو توزيعها دون إذن مسبق.</p>
 <h3>٤. إخلاء المسؤولية</h3>
 <p>تُقدَّم المعلومات على هذا الموقع لأغراض تثقيفية وتوعوية فقط. لا تتحمل الجمعية مسؤولية أي قرارات تُتخذ بناءً على هذه المعلومات.</p>
 <h3>٥. تعديل الشروط</h3>
@@ -979,7 +980,7 @@ export default function AdminSettings() {
                 rows={5}
                 dir="rtl"
                 className={stitchInputCls + " resize-none"}
-                placeholder="جمعية ارتكاز للمخاطر والأزمات جمعية أهلية سعودية غير ربحية..."
+                placeholder="جمعية ارتكاز لإدارة المخاطر والأزمات جمعية أهلية سعودية غير ربحية..."
               />
             </StitchField>
             <StitchField label="الرؤية">

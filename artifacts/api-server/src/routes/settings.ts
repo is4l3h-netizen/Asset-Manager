@@ -6,7 +6,8 @@ import { requireAdminAuth } from "../middleware/adminAuth";
 const router: IRouter = Router();
 
 const DEFAULT_SETTINGS = [
-  { key: "site_name", value: "ارتكاز للمخاطر والأزمات", label: "اسم الموقع", group: "general" },
+  { key: "site_name", value: "ارتكاز لإدارة المخاطر والأزمات", label: "اسم الموقع", group: "general" },
+  { key: "org_name", value: "جمعية ارتكاز لإدارة المخاطر والأزمات", label: "الاسم الرسمي الكامل للجمعية", group: "general" },
   { key: "site_tagline", value: "جمعية سعودية غير ربحية", label: "الشعار الفرعي", group: "general" },
   { key: "site_description", value: "جمعية سعودية غير ربحية رائدة في مجال إدارة المخاطر والأزمات", label: "وصف الموقع", group: "general" },
   { key: "contact_phone", value: "+966 11 234 5678", label: "رقم الهاتف", group: "contact" },
@@ -28,7 +29,7 @@ const DEFAULT_SETTINGS = [
   { key: "google_tag_manager_id", value: "", label: "Google Tag Manager ID", group: "integrations" },
   { key: "google_site_verification", value: "", label: "Google Site Verification", group: "integrations" },
   { key: "google_search_console", value: "", label: "Google Search Console", group: "integrations" },
-  { key: "seo_title_template", value: "{title} | ارتكاز للمخاطر والأزمات", label: "قالب عنوان الصفحة", group: "seo" },
+  { key: "seo_title_template", value: "{title} | ارتكاز لإدارة المخاطر والأزمات", label: "قالب عنوان الصفحة", group: "seo" },
   { key: "seo_og_image", value: "/logo.png", label: "صورة المشاركة الافتراضية", group: "seo" },
   { key: "sitemap_enabled", value: "true", label: "تفعيل خريطة الموقع", group: "seo" },
   { key: "robots_txt", value: "User-agent: *\nAllow: /\nSitemap: /sitemap.xml", label: "ملف robots.txt", group: "seo" },
@@ -57,7 +58,7 @@ const DEFAULT_SETTINGS = [
   { key: "about_work_areas", value: "تقييم المخاطر المؤسسية|إدارة الأزمات والطوارئ|التدريب وبناء القدرات|البحث والدراسات المتخصصة|الشراكات المجتمعية والحكومية|خطط استمرارية الأعمال", label: "مجالات العمل (مفصولة بـ |)", group: "about" },
   { key: "about_chairman_name", value: "د. محمد بن عبدالله الغامدي", label: "اسم رئيس مجلس الإدارة", group: "about" },
   { key: "about_chairman_title", value: "رئيس مجلس إدارة جمعية ارتكاز", label: "لقب رئيس مجلس الإدارة", group: "about" },
-  { key: "about_chairman_message", value: "بسم الله الرحمن الرحيم، يسعدني أن أُرحّب بكم في منصة جمعية ارتكاز للمخاطر والأزمات، الجمعية التي أُسست لتكون صرحاً وطنياً راسخاً في مجال إدارة المخاطر والأزمات. إننا في ارتكاز نؤمن إيماناً راسخاً بأن بناء مجتمع آمن ومرن لا يتحقق إلا بتضافر الجهود وتكاتف الطاقات، ونسعى جاهدين إلى أن نكون شركاء حقيقيين في مسيرة التنمية الوطنية.", label: "كلمة رئيس مجلس الإدارة", group: "about" },
+  { key: "about_chairman_message", value: "بسم الله الرحمن الرحيم، يسعدني أن أُرحّب بكم في منصة جمعية ارتكاز لإدارة المخاطر والأزمات، الجمعية التي أُسست لتكون صرحاً وطنياً راسخاً في مجال إدارة المخاطر والأزمات. إننا في ارتكاز نؤمن إيماناً راسخاً بأن بناء مجتمع آمن ومرن لا يتحقق إلا بتضافر الجهود وتكاتف الطاقات، ونسعى جاهدين إلى أن نكون شركاء حقيقيين في مسيرة التنمية الوطنية.", label: "كلمة رئيس مجلس الإدارة", group: "about" },
   { key: "about_chairman_image", value: "", label: "صورة رئيس مجلس الإدارة", group: "about" },
   { key: "about_board_members", value: "[]", label: "أعضاء مجلس الإدارة (JSON)", group: "about" },
   { key: "about_team_members", value: "[]", label: "فريق العمل التنفيذي (JSON)", group: "about" },
