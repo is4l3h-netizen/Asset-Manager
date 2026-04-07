@@ -172,7 +172,7 @@ export default function Home() {
             {/* Vision badge */}
             <span className="inline-flex items-center gap-2 py-1.5 px-3 sm:px-4 border-r-4 border-[#C8973B] bg-white/5 backdrop-blur-sm text-[#C8973B] font-bold text-xs sm:text-sm tracking-wide">
               <IconPalm className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-              جمعية سعودية غير ربحية مرخصة · منسجمة مع رؤية ٢٠٣٠
+              نعمل بالتوازي مع مستهدفات رؤية المملكة 2030
             </span>
 
             <h1 className="text-[2rem] sm:text-5xl md:text-[4.25rem] font-extrabold text-white leading-[1.15] sm:leading-[1.12] tracking-tight">
