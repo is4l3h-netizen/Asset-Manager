@@ -507,18 +507,9 @@ export default function Home() {
         {/* ── Top broadcast bar ── */}
         <div className="relative border-b border-white/[0.06] px-5 sm:px-8 lg:px-16 py-4">
           <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-4">
-              {/* Live pulse indicator */}
-              <span className="flex items-center gap-2 bg-red-600/90 text-white text-[10px] font-black px-2.5 py-1 tracking-widest"
-                style={{ borderRadius: "0.2rem" }}>
-                <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                مباشر
-              </span>
-              <div className="h-4 w-px bg-white/15" />
-              <div className="flex items-center gap-2">
-                <Radio className="w-3.5 h-3.5 text-[#C8973B]" />
-                <span className="text-white/50 text-xs font-bold tracking-widest uppercase">آخر المستجدات</span>
-              </div>
+            <div className="flex items-center gap-2">
+              <Radio className="w-3.5 h-3.5 text-[#C8973B]" />
+              <span className="text-white/50 text-xs font-bold tracking-widest uppercase">آخر المستجدات</span>
             </div>
             <Link href="/news"
               className="flex items-center gap-1.5 text-[#C8973B] hover:text-[#ffdeaa] font-bold text-xs tracking-wide transition-colors">
