@@ -494,45 +494,6 @@ export default function Home() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════
-          PARTNERS — Greyscale institutional strip
-      ═══════════════════════════════════════════════════════════ */}
-      <section className="py-10 sm:py-14 md:py-20 bg-[#faf9fe] px-5 sm:px-8 lg:px-16">
-        <div className="max-w-7xl mx-auto">
-          <p className="text-center text-xs font-bold tracking-widest text-slate-400 uppercase mb-8 sm:mb-12">شركاؤنا والجهات الداعمة</p>
-          <div className="flex flex-wrap justify-center items-center gap-5">
-            {displayPartners.map(p => (
-              <a
-                key={p.id}
-                href={p.websiteUrl ?? undefined}
-                target={p.websiteUrl ? "_blank" : undefined}
-                rel="noopener noreferrer"
-                className="group flex items-center gap-3 bg-[#eeedf2] hover:bg-[#e3e2e7] px-6 py-4 transition-all"
-                style={{ borderRadius: "0.25rem", cursor: p.websiteUrl ? "pointer" : "default" }}
-              >
-                {p.logoUrl ? (
-                  <img
-                    src={p.logoUrl}
-                    alt={p.name}
-                    className="w-10 h-8 object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300"
-                  />
-                ) : (
-                  <div
-                    className="w-9 h-9 bg-[#1B2B6B] group-hover:bg-[#C8973B] flex items-center justify-center text-white text-[8px] font-black shrink-0 transition-colors"
-                    style={{ borderRadius: "0.25rem" }}
-                  >
-                    {(p.nameEn ?? p.name).slice(0, 4)}
-                  </div>
-                )}
-                <span className="text-xs font-bold text-slate-600 group-hover:text-[#1B2B6B] transition-colors whitespace-nowrap">
-                  {p.name}
-                </span>
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ═══════════════════════════════════════════════════════════
           NEWS — Broadcast-magazine immersive dark section
       ═══════════════════════════════════════════════════════════ */}
       <section className="relative overflow-hidden bg-[#0b1a3e]">
@@ -710,6 +671,61 @@ export default function Home() {
 
         {/* Bottom gold line */}
         <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#C8973B]/40 to-transparent" />
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════════
+          PARTNERS — Logo showcase strip
+      ═══════════════════════════════════════════════════════════ */}
+      <section className="py-12 sm:py-16 bg-white border-t border-[#eeedf2]">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-16">
+          {/* Header */}
+          <div className="flex items-center gap-4 justify-center mb-10 sm:mb-14">
+            <div className="flex-1 h-px bg-gradient-to-l from-[#C8973B]/30 to-transparent" />
+            <div className="text-center">
+              <p className="text-[10px] font-black tracking-[0.2em] text-[#C8973B] uppercase mb-1">شركاؤنا</p>
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#1B2B6B]">الجهات الداعمة والشريكة</h2>
+            </div>
+            <div className="flex-1 h-px bg-gradient-to-r from-[#C8973B]/30 to-transparent" />
+          </div>
+
+          {/* Logo grid */}
+          <div className="flex flex-wrap justify-center items-center gap-6 sm:gap-8 md:gap-10">
+            {displayPartners.map(p => (
+              <a
+                key={p.id}
+                href={p.websiteUrl ?? undefined}
+                target={p.websiteUrl ? "_blank" : undefined}
+                rel="noopener noreferrer"
+                title={p.name}
+                className="group flex flex-col items-center gap-2.5 transition-all duration-300"
+                style={{ cursor: p.websiteUrl ? "pointer" : "default" }}
+              >
+                <div className="flex items-center justify-center w-28 h-16 sm:w-32 sm:h-20 bg-[#f5f4f9] hover:bg-[#eeedf2] transition-colors duration-300 px-4"
+                  style={{ borderRadius: "0.25rem" }}>
+                  {p.logoUrl ? (
+                    <img
+                      src={p.logoUrl}
+                      alt={p.name}
+                      className="max-h-10 sm:max-h-12 w-auto max-w-full object-contain filter grayscale group-hover:grayscale-0 opacity-60 group-hover:opacity-100 transition-all duration-300"
+                    />
+                  ) : (
+                    <div className="flex flex-col items-center gap-1">
+                      <div
+                        className="w-10 h-10 bg-[#1B2B6B] group-hover:bg-[#C8973B] flex items-center justify-center text-white text-[9px] font-black transition-colors duration-300"
+                        style={{ borderRadius: "0.2rem" }}
+                      >
+                        {(p.nameEn ?? p.name).slice(0, 3).toUpperCase()}
+                      </div>
+                    </div>
+                  )}
+                </div>
+                <span className="text-[11px] font-bold text-slate-400 group-hover:text-[#1B2B6B] transition-colors text-center leading-tight max-w-[8rem]">
+                  {p.name}
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
       </section>
 
       {donationProject && (
