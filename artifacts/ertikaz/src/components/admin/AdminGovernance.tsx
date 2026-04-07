@@ -8,25 +8,53 @@ import { useToast } from "@/hooks/use-toast";
 import {
   FolderOpen, Plus, Trash2, Edit2, FileText, ChevronDown, ChevronUp,
   Upload, Check, X, Loader2, Pencil, FilePlus, Sparkles, Copy, CheckCheck,
-  ChevronRight, RotateCcw, FileDown
+  ChevronRight, RotateCcw, FileDown, Layers, CloudUpload, SquareCheck, Square,
+  CheckSquare
 } from "lucide-react";
 
-interface DocType { key: string; title: string; }
+interface DocType { key: string; title: string; group: string; section: string; }
 
 const DOC_TYPES: DocType[] = [
-  { key: "governance_charter", title: "ميثاق الحوكمة المؤسسية" },
-  { key: "board_regulations", title: "لائحة مجلس الإدارة" },
-  { key: "risk_management_policy", title: "سياسة إدارة المخاطر المؤسسية" },
-  { key: "transparency_policy", title: "سياسة الشفافية والإفصاح" },
-  { key: "conflict_of_interest", title: "سياسة تعارض المصالح" },
-  { key: "fundraising_policy", title: "سياسة جمع التبرعات" },
-  { key: "committees_regulations", title: "لائحة اللجان الفرعية" },
-  { key: "internal_control", title: "سياسة الرقابة الداخلية" },
-  { key: "volunteers_charter", title: "ميثاق المتطوعين ولائحة التطوع" },
-  { key: "annual_report_template", title: "قالب التقرير السنوي للحوكمة" },
-  { key: "business_continuity", title: "خطة الاستمرارية المؤسسية" },
-  { key: "crisis_emergency_plan", title: "خطة الطوارئ والأزمات المؤسسية" },
+  // الحوكمة والهيكل المؤسسي
+  { key: "governance_charter", title: "ميثاق الحوكمة المؤسسية", group: "الحوكمة والهيكل المؤسسي", section: "وثائق الحوكمة الأساسية" },
+  { key: "board_regulations", title: "لائحة مجلس الإدارة", group: "الحوكمة والهيكل المؤسسي", section: "وثائق الحوكمة الأساسية" },
+  { key: "committees_regulations", title: "لائحة اللجان الفرعية", group: "الحوكمة والهيكل المؤسسي", section: "وثائق الحوكمة الأساسية" },
+  { key: "conflict_of_interest", title: "سياسة تعارض المصالح", group: "الحوكمة والهيكل المؤسسي", section: "وثائق الحوكمة الأساسية" },
+  { key: "annual_report_template", title: "قالب التقرير السنوي للحوكمة", group: "الحوكمة والهيكل المؤسسي", section: "وثائق الحوكمة الأساسية" },
+  { key: "membership_manual", title: "دليل العضويات", group: "الحوكمة والهيكل المؤسسي", section: "وثائق الحوكمة الأساسية" },
+  // الشفافية والإفصاح
+  { key: "transparency_policy", title: "سياسة الشفافية والإفصاح", group: "الشفافية والإفصاح", section: "سياسات الشفافية" },
+  { key: "document_retention_policy", title: "سياسة الاحتفاظ بالوثائق وإتلافها", group: "الشفافية والإفصاح", section: "سياسات الشفافية" },
+  { key: "whistleblowing_policy", title: "سياسة الإبلاغ عن المخالفات وحماية مقدمي البلاغات", group: "الشفافية والإفصاح", section: "سياسات الشفافية" },
+  // السياسات المالية
+  { key: "financial_regulations", title: "اللائحة المالية للجمعية", group: "السياسات المالية", section: "السياسات والإجراءات المالية" },
+  { key: "financial_procedures_manual", title: "دليل الإجراءات المالية وسياسة الصرف على البرامج", group: "السياسات المالية", section: "السياسات والإجراءات المالية" },
+  { key: "receipts_handling_procedures", title: "إجراءات التعامل مع المقبوضات في الجمعية", group: "السياسات المالية", section: "السياسات والإجراءات المالية" },
+  { key: "receipts_policy", title: "سياسة التعامل مع المقبوضات في الجمعية", group: "السياسات المالية", section: "السياسات والإجراءات المالية" },
+  { key: "investment_policy", title: "سياسة الاستثمار في الجمعية", group: "السياسات المالية", section: "السياسات والإجراءات المالية" },
+  { key: "donation_redirect_policy", title: "سياسة إعادة توجيه مبلغ التبرع لمشروع آخر", group: "السياسات المالية", section: "السياسات والإجراءات المالية" },
+  { key: "resource_development_regulations", title: "لائحة تنمية الموارد المالية", group: "السياسات المالية", section: "السياسات والإجراءات المالية" },
+  { key: "fundraising_policy", title: "سياسة جمع التبرعات", group: "السياسات المالية", section: "السياسات والإجراءات المالية" },
+  // إدارة المخاطر والامتثال
+  { key: "risk_management_policy", title: "سياسة إدارة المخاطر المؤسسية", group: "إدارة المخاطر والامتثال", section: "إدارة المخاطر" },
+  { key: "risk_assessment", title: "تقييم المخاطر المتأصلة والكامنة", group: "إدارة المخاطر والامتثال", section: "إدارة المخاطر" },
+  { key: "aml_cft_policy", title: "سياسات الوقاية من غسل الأموال وتمويل الإرهاب", group: "إدارة المخاطر والامتثال", section: "الامتثال والمخاطر" },
+  { key: "internal_control", title: "سياسة الرقابة الداخلية", group: "إدارة المخاطر والامتثال", section: "الامتثال والمخاطر" },
+  { key: "oversight_policy", title: "سياسة الرقابة والإشراف على الجمعية وفروعها", group: "إدارة المخاطر والامتثال", section: "الامتثال والمخاطر" },
+  { key: "third_party_policy", title: "سياسة التعامل مع الشركاء المنفذين والطرف الثالث", group: "إدارة المخاطر والامتثال", section: "الامتثال والمخاطر" },
+  { key: "business_continuity", title: "خطة الاستمرارية المؤسسية", group: "إدارة المخاطر والامتثال", section: "خطط الطوارئ والاستمرارية" },
+  { key: "crisis_emergency_plan", title: "خطة الطوارئ والأزمات المؤسسية", group: "إدارة المخاطر والامتثال", section: "خطط الطوارئ والاستمرارية" },
+  // الموارد البشرية والعاملون
+  { key: "ethical_charter", title: "الميثاق الأخلاقي والمهني للعاملين", group: "الموارد البشرية والعاملون", section: "سياسات الموارد البشرية" },
+  { key: "job_descriptions_manual", title: "دليل الأوصاف الوظيفية في الجمعية", group: "الموارد البشرية والعاملون", section: "سياسات الموارد البشرية" },
+  { key: "employee_handbook", title: "دليل الموظف التعريفي", group: "الموارد البشرية والعاملون", section: "سياسات الموارد البشرية" },
+  // التطوع والمستفيدون
+  { key: "volunteers_charter", title: "ميثاق المتطوعين ولائحة التطوع", group: "التطوع والمستفيدون", section: "إدارة التطوع" },
+  { key: "volunteering_policies_manual", title: "دليل السياسات والإجراءات لإدارة التطوع", group: "التطوع والمستفيدون", section: "إدارة التطوع" },
+  { key: "beneficiary_relations_policy", title: "سياسة تنظيم العلاقة مع المستفيدين", group: "التطوع والمستفيدون", section: "حماية المستفيدين" },
 ];
+
+const DOC_GROUPS = [...new Set(DOC_TYPES.map(d => d.group))];
 
 const API_BASE = import.meta.env.BASE_URL + "api";
 const ADMIN_TOKEN = "ertikaz-admin-2024";
@@ -98,6 +126,19 @@ export default function AdminGovernance() {
   const [aiOutput, setAiOutput] = useState("");
   const [aiCopied, setAiCopied] = useState(false);
   const aiOutputRef = useRef<HTMLTextAreaElement>(null);
+  const [logoBase64, setLogoBase64] = useState<string>("");
+
+  // Batch mode
+  const [batchMode, setBatchMode] = useState(false);
+  const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set());
+  type BatchStatus = "pending" | "generating" | "done" | "uploading" | "uploaded" | "error";
+  interface BatchDoc { key: string; title: string; section: string; content: string; status: BatchStatus; fileUrl?: string; errorMsg?: string; }
+  const [batchDocs, setBatchDocs] = useState<BatchDoc[]>([]);
+  const [batchRunning, setBatchRunning] = useState(false);
+
+  // Approve & upload state (single mode)
+  const [uploading, setUploading] = useState(false);
+  const [uploadedUrl, setUploadedUrl] = useState("");
 
   // Letterhead / كليشة
   const [letterheadOpen, setLetterheadOpen] = useState(false);
@@ -122,7 +163,7 @@ export default function AdminGovernance() {
     setLoading(false);
   };
 
-  // Pre-populate letterhead from site settings
+  // Pre-populate letterhead from site settings + fetch logo as base64
   useEffect(() => {
     fetch(`${API_BASE}/settings`)
       .then(r => r.json())
@@ -138,11 +179,163 @@ export default function AdminGovernance() {
           address: settings["contact_address"] || prev.address,
           website: settings["site_url"] || prev.website,
         }));
+        // Try to load logo as base64 for embedding in HTML docs
+        const logoUrl = settings["logo_url"] || `${import.meta.env.BASE_URL}logo.png`;
+        fetch(logoUrl)
+          .then(r => r.blob())
+          .then(blob => new Promise<string>((res, rej) => {
+            const reader = new FileReader();
+            reader.onload = () => res(reader.result as string);
+            reader.onerror = rej;
+            reader.readAsDataURL(blob);
+          }))
+          .then(b64 => setLogoBase64(b64))
+          .catch(() => {});
       })
       .catch(() => {});
   }, []);
 
   useEffect(() => { load(); }, []);
+
+  // ─── streaming helper ────────────────────────────────────────────
+  const streamDoc = async (docType: string, onChunk: (t: string) => void): Promise<void> => {
+    const extraCtx = [
+      lh.orgName && `اسم الجمعية: ${lh.orgName}`,
+      lh.tagline && `الشعار الفرعي: ${lh.tagline}`,
+      lh.regNumber && `رقم التسجيل: ${lh.regNumber}`,
+      lh.licenseNumber && `رقم ترخيص جمع التبرعات: ${lh.licenseNumber}`,
+      lh.phone && `الهاتف: ${lh.phone}`,
+      lh.email && `البريد الإلكتروني: ${lh.email}`,
+      lh.address && `العنوان: ${lh.address}`,
+      lh.city && `المدينة: ${lh.city}`,
+      lh.website && `الموقع الإلكتروني: ${lh.website}`,
+      aiContext && `ملاحظات إضافية: ${aiContext}`,
+    ].filter(Boolean).join("\n");
+
+    const res = await fetch(`${API_BASE}/governance/ai-generate`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": `Bearer ${ADMIN_TOKEN}` },
+      body: JSON.stringify({ docType, extraContext: extraCtx }),
+    });
+    if (!res.body) throw new Error("No stream");
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = "";
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      const lines = buffer.split("\n\n");
+      buffer = lines.pop() || "";
+      for (const line of lines) {
+        if (!line.startsWith("data: ")) continue;
+        try {
+          const data = JSON.parse(line.slice(6));
+          if (data.content) onChunk(data.content);
+          if (data.done || data.error) break;
+        } catch {}
+      }
+    }
+  };
+
+  // ─── Upload a document to storage + link to governance section ───
+  const uploadDocToStorage = async (
+    docTitle: string,
+    docKey: string,
+    htmlContent: string,
+    docSection: string,
+  ): Promise<string> => {
+    const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+    const safeName = `${docKey}-${Date.now()}.html`;
+
+    const { uploadURL, objectPath } = await fetch(`${API_BASE}/storage/uploads/request-url`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": `Bearer ${ADMIN_TOKEN}` },
+      body: JSON.stringify({ name: safeName, size: blob.size, contentType: "text/html" }),
+    }).then(r => r.json());
+
+    await fetch(uploadURL, {
+      method: "PUT",
+      headers: { "Content-Type": "text/html" },
+      body: blob,
+    });
+
+    // Build public-serving URL via /api/storage/objects/...
+    const fileUrl = `${API_BASE}/storage/objects/${objectPath}`;
+
+    // Link to governance section
+    await fetch(`${API_BASE}/governance/ai-link`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": `Bearer ${ADMIN_TOKEN}` },
+      body: JSON.stringify({ docType: docKey, fileUrl, title: docTitle, year: new Date().getFullYear() }),
+    });
+
+    return fileUrl;
+  };
+
+  // ─── Approve & upload single doc ─────────────────────────────────
+  const approveAndUpload = async (content: string, docKey: string, docTitle: string, docSection: string) => {
+    setUploading(true);
+    try {
+      const html = buildFullDocHtml(docTitle, content);
+      const url = await uploadDocToStorage(docTitle, docKey, html, docSection);
+      setUploadedUrl(url);
+      await load();
+      toast({ title: "✅ تم رفع الوثيقة وربطها بأدلة الحوكمة" });
+    } catch {
+      toast({ title: "فشل رفع الوثيقة", variant: "destructive" });
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  // ─── Batch generate selected docs ────────────────────────────────
+  const startBatchGenerate = async () => {
+    if (selectedKeys.size === 0) return;
+    const keys = [...selectedKeys];
+    const initial: BatchDoc[] = keys.map(k => {
+      const dt = DOC_TYPES.find(d => d.key === k)!;
+      return { key: k, title: dt.title, section: dt.section, content: "", status: "pending" };
+    });
+    setBatchDocs(initial);
+    setBatchRunning(true);
+
+    for (let i = 0; i < keys.length; i++) {
+      const k = keys[i];
+      const dt = DOC_TYPES.find(d => d.key === k)!;
+      setBatchDocs(prev => prev.map(d => d.key === k ? { ...d, status: "generating" } : d));
+      let text = "";
+      try {
+        await streamDoc(k, chunk => {
+          text += chunk;
+          setBatchDocs(prev => prev.map(d => d.key === k ? { ...d, content: text } : d));
+        });
+        setBatchDocs(prev => prev.map(d => d.key === k ? { ...d, status: "done", content: text } : d));
+      } catch {
+        setBatchDocs(prev => prev.map(d => d.key === k ? { ...d, status: "error", errorMsg: "فشل التوليد" } : d));
+      }
+    }
+    setBatchRunning(false);
+  };
+
+  // ─── Upload all done batch docs ───────────────────────────────────
+  const uploadAllBatch = async () => {
+    const doneDocs = batchDocs.filter(d => d.status === "done");
+    for (const doc of doneDocs) {
+      setBatchDocs(prev => prev.map(d => d.key === doc.key ? { ...d, status: "uploading" } : d));
+      try {
+        const html = buildFullDocHtml(doc.title, doc.content);
+        const url = await uploadDocToStorage(doc.title, doc.key, html, doc.section);
+        setBatchDocs(prev => prev.map(d => d.key === doc.key ? { ...d, status: "uploaded", fileUrl: url } : d));
+      } catch {
+        setBatchDocs(prev => prev.map(d => d.key === doc.key ? { ...d, status: "error", errorMsg: "فشل الرفع" } : d));
+      }
+    }
+    if (doneDocs.length > 0) {
+      await load();
+      toast({ title: `✅ تم رفع ${doneDocs.length} وثيقة وربطها بأدلة الحوكمة` });
+    }
+  };
 
   // ─── Section CRUD ───────────────────────────────────────────────
 
@@ -346,49 +539,9 @@ export default function AdminGovernance() {
     if (!aiDocType) return;
     setAiGenerating(true);
     setAiOutput("");
+    setUploadedUrl("");
     try {
-      const res = await fetch(`${API_BASE}/governance/ai-generate`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": `Bearer ${ADMIN_TOKEN}`,
-        },
-        body: JSON.stringify({
-          docType: aiDocType,
-          extraContext: [
-            lh.orgName && `اسم الجمعية: ${lh.orgName}`,
-            lh.tagline && `الشعار الفرعي: ${lh.tagline}`,
-            lh.regNumber && `رقم التسجيل: ${lh.regNumber}`,
-            lh.licenseNumber && `رقم ترخيص جمع التبرعات: ${lh.licenseNumber}`,
-            lh.phone && `الهاتف: ${lh.phone}`,
-            lh.email && `البريد الإلكتروني: ${lh.email}`,
-            lh.address && `العنوان: ${lh.address}`,
-            lh.city && `المدينة: ${lh.city}`,
-            lh.website && `الموقع الإلكتروني: ${lh.website}`,
-            aiContext && `ملاحظات إضافية: ${aiContext}`,
-          ].filter(Boolean).join("\n"),
-        }),
-      });
-      if (!res.body) throw new Error("No stream");
-      const reader = res.body.getReader();
-      const decoder = new TextDecoder();
-      let buffer = "";
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        buffer += decoder.decode(value, { stream: true });
-        const lines = buffer.split("\n\n");
-        buffer = lines.pop() || "";
-        for (const line of lines) {
-          if (!line.startsWith("data: ")) continue;
-          try {
-            const data = JSON.parse(line.slice(6));
-            if (data.content) setAiOutput(prev => prev + data.content);
-            if (data.done) break;
-            if (data.error) { toast({ title: data.error, variant: "destructive" }); break; }
-          } catch {}
-        }
-      }
+      await streamDoc(aiDocType, chunk => setAiOutput(prev => prev + chunk));
     } catch {
       toast({ title: "فشل التوليد — تحقق من الاتصال", variant: "destructive" });
     } finally {
@@ -403,70 +556,93 @@ export default function AdminGovernance() {
     setTimeout(() => setAiCopied(false), 2500);
   };
 
-  const buildLetterheadHTML = (forWord = false) => {
-    const fontImport = forWord ? "" : `@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');`;
-    const fontFamily = forWord ? "Arial, sans-serif" : "'Cairo', Arial, sans-serif";
-    return `
-      <style>
-        ${fontImport}
-        .lh-wrap { border-bottom: 3px solid #C8973B; padding-bottom: 12pt; margin-bottom: 16pt; direction: rtl; }
-        .lh-top { display: flex; justify-content: space-between; align-items: flex-start; }
-        .lh-name { font-family: ${fontFamily}; font-size: 15pt; font-weight: bold; color: #1B2B6B; margin: 0 0 4pt; }
-        .lh-tag { font-family: ${fontFamily}; font-size: 9pt; color: #888; margin: 0 0 6pt; }
-        .lh-meta { font-family: ${fontFamily}; font-size: 8.5pt; color: #555; line-height: 1.8; }
-        .lh-badge { background: #1B2B6B; color: #ffdeaa; padding: 3pt 8pt; font-family: ${fontFamily}; font-size: 8pt; font-weight: bold; display: inline-block; margin-top: 6pt; }
-        .lh-divider { height: 2px; background: linear-gradient(to left, #1B2B6B, #C8973B); margin: 8pt 0; }
-        .lh-reg { font-family: ${fontFamily}; font-size: 8pt; color: #1B2B6B; font-weight: bold; margin-top: 4pt; }
-      </style>
-      <div class="lh-wrap">
-        <div class="lh-top">
-          <div>
-            ${lh.orgName ? `<p class="lh-name">${lh.orgName}</p>` : ""}
-            ${lh.tagline ? `<p class="lh-tag">${lh.tagline}</p>` : ""}
-            ${lh.regNumber ? `<p class="lh-reg">رقم التسجيل: ${lh.regNumber}</p>` : ""}
-            ${lh.licenseNumber ? `<p class="lh-reg">ترخيص جمع التبرعات: ${lh.licenseNumber}</p>` : ""}
-          </div>
-          <div style="text-align:left;">
-            <p class="lh-meta">
-              ${lh.phone ? `📞 ${lh.phone}<br/>` : ""}
-              ${lh.email ? `✉ ${lh.email}<br/>` : ""}
-              ${lh.website ? `🌐 ${lh.website}<br/>` : ""}
-              ${lh.address ? `📍 ${lh.address}` : ""}
-              ${lh.city ? ` — ${lh.city}` : ""}
-              ${lh.country ? ` — ${lh.country}` : ""}
-            </p>
-          </div>
+  // ─── Professional HTML document builder ──────────────────────────
+  const buildFullDocHtml = (title: string, content: string): string => {
+    const logoImg = logoBase64
+      ? `<img src="${logoBase64}" alt="شعار الجمعية" style="height:70px;object-fit:contain;filter:none;" />`
+      : `<div style="width:70px;height:70px;background:#1B2B6B;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#ffdeaa;font-weight:bold;font-size:10pt;">شعار</div>`;
+
+    return `<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="utf-8"/>
+  <title>${title}</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { direction: rtl; font-family: 'Cairo', Arial, sans-serif; background: #fff; color: #1a1a1a; }
+    .page { max-width: 210mm; margin: 0 auto; padding: 15mm 20mm; }
+    /* ── Header ── */
+    .kalesha { border-bottom: 4px solid #C8973B; padding-bottom: 14px; margin-bottom: 18px; }
+    .kalesha-inner { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+    .kalesha-logo { flex-shrink: 0; }
+    .kalesha-org { flex: 1; }
+    .kalesha-org-name { font-size: 16pt; font-weight: 900; color: #1B2B6B; line-height: 1.3; margin-bottom: 3px; }
+    .kalesha-tagline { font-size: 9pt; color: #666; margin-bottom: 6px; }
+    .kalesha-regs { display: flex; gap: 12px; flex-wrap: wrap; }
+    .kalesha-reg { font-size: 8pt; color: #1B2B6B; font-weight: 700; background: #EEF1F9; padding: 2px 8px; border-radius: 2px; }
+    .kalesha-contact { text-align: left; font-size: 8pt; color: #555; line-height: 2; flex-shrink: 0; }
+    .kalesha-contact span { display: block; }
+    .kalesha-bar { height: 3px; background: linear-gradient(to left, #1B2B6B, #C8973B); margin-top: 10px; border-radius: 2px; }
+    /* ── Doc title ── */
+    .doc-title-wrap { text-align: center; margin: 22px 0 18px; }
+    .doc-title { font-size: 17pt; font-weight: 900; color: #1B2B6B; border-bottom: 2px solid #C8973B; display: inline-block; padding-bottom: 6px; padding-right: 20px; padding-left: 20px; }
+    .doc-version { font-size: 8.5pt; color: #888; margin-top: 6px; }
+    /* ── Body ── */
+    .doc-body { font-size: 11pt; line-height: 2.1; white-space: pre-wrap; text-align: justify; }
+    /* ── Footer ── */
+    .doc-footer { margin-top: 30px; border-top: 1px solid #ddd; padding-top: 10px; display: flex; justify-content: space-between; font-size: 8pt; color: #999; }
+    @media print {
+      @page { size: A4; margin: 15mm 18mm; }
+      body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .page { padding: 0; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <div class="kalesha">
+    <div class="kalesha-inner">
+      <div class="kalesha-logo">${logoImg}</div>
+      <div class="kalesha-org">
+        <div class="kalesha-org-name">${lh.orgName || "الجمعية"}</div>
+        ${lh.tagline ? `<div class="kalesha-tagline">${lh.tagline}</div>` : ""}
+        <div class="kalesha-regs">
+          ${lh.regNumber ? `<span class="kalesha-reg">رقم التسجيل: ${lh.regNumber}</span>` : ""}
+          ${lh.licenseNumber ? `<span class="kalesha-reg">ترخيص جمع التبرعات: ${lh.licenseNumber}</span>` : ""}
         </div>
-        <div class="lh-divider"></div>
-      </div>`;
+      </div>
+      <div class="kalesha-contact">
+        ${lh.phone ? `<span>📞 ${lh.phone}</span>` : ""}
+        ${lh.email ? `<span>✉ ${lh.email}</span>` : ""}
+        ${lh.website ? `<span>🌐 ${lh.website}</span>` : ""}
+        ${(lh.address || lh.city) ? `<span>📍 ${[lh.address, lh.city, lh.country].filter(Boolean).join("، ")}</span>` : ""}
+      </div>
+    </div>
+    <div class="kalesha-bar"></div>
+  </div>
+
+  <div class="doc-title-wrap">
+    <div class="doc-title">${title}</div>
+    <div class="doc-version">الإصدار الأول | ${new Date().getFullYear()} م</div>
+  </div>
+
+  <div class="doc-body">${content.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</div>
+
+  <div class="doc-footer">
+    <span>${lh.orgName || ""}</span>
+    <span>${title} — ${new Date().getFullYear()} م</span>
+  </div>
+</div>
+</body>
+</html>`;
   };
 
   const downloadDocx = () => {
     if (!aiOutput) return;
     const title = DOC_TYPES.find(d => d.key === aiDocType)?.title || "وثيقة";
-    const htmlContent = `
-      <html xmlns:o="urn:schemas-microsoft-com:office:office"
-            xmlns:w="urn:schemas-microsoft-com:office:word"
-            xmlns="http://www.w3.org/TR/REC-html40">
-      <head>
-        <meta charset="utf-8"/>
-        <title>${title}</title>
-        <style>
-          body { font-family: Arial, sans-serif; direction: rtl; font-size: 12pt; margin: 2cm; line-height: 1.8; color: #1a1a1a; }
-          h1 { font-size: 15pt; color: #1B2B6B; text-align: center; margin: 16pt 0; }
-          pre { white-space: pre-wrap; font-family: Arial; direction: rtl; font-size: 11pt; line-height: 1.9; }
-        </style>
-        <!--[if gte mso 9]>
-        <xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom>
-        <w:DoNotOptimizeForBrowser/></w:WordDocument></xml>
-        <![endif]-->
-      </head>
-      <body>
-        ${buildLetterheadHTML(true)}
-        <h1>${title}</h1>
-        <pre>${aiOutput.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</pre>
-      </body></html>`;
-    const blob = new Blob(["\ufeff", htmlContent], { type: "application/msword;charset=utf-8" });
+    const html = buildFullDocHtml(title, aiOutput);
+    const blob = new Blob(["\ufeff", html], { type: "application/msword;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
@@ -478,25 +654,10 @@ export default function AdminGovernance() {
   const downloadPdf = () => {
     if (!aiOutput) return;
     const title = DOC_TYPES.find(d => d.key === aiDocType)?.title || "وثيقة";
+    const html = buildFullDocHtml(title, aiOutput);
     const win = window.open("", "_blank");
     if (!win) return;
-    win.document.write(`<!DOCTYPE html><html><head>
-      <meta charset="utf-8"/>
-      <title>${title}</title>
-      <style>
-        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
-        * { box-sizing: border-box; }
-        body { font-family: 'Cairo', Arial, sans-serif; direction: rtl; margin: 2cm; line-height: 1.9; font-size: 12pt; color: #1a1a1a; }
-        h1 { font-size: 15pt; color: #1B2B6B; text-align: center; margin: 14pt 0; }
-        pre { white-space: pre-wrap; font-family: 'Cairo', Arial, sans-serif; direction: rtl; font-size: 11pt; line-height: 2; }
-        @media print { @page { margin: 2cm; size: A4; } body { margin: 0; } }
-      </style>
-    </head><body>
-      ${buildLetterheadHTML(false)}
-      <h1>${title}</h1>
-      <pre>${aiOutput.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</pre>
-      <script>setTimeout(() => { window.print(); window.close(); }, 900);<\/script>
-    </body></html>`);
+    win.document.write(html.replace("</body>", `<script>setTimeout(()=>{window.print();window.close();},800);<\/script></body>`));
     win.document.close();
   };
 
@@ -561,15 +722,28 @@ export default function AdminGovernance() {
       {/* ── AI Document Generator Panel ── */}
       {aiOpen && (
         <Card className="border-[#1B2B6B]/20 overflow-hidden">
+          {/* Panel header */}
           <div className="flex items-center gap-2 px-5 py-3 border-b border-[#1B2B6B]/10"
-            style={{ background: "linear-gradient(135deg,#1B2B6B08,#C8973B08)" }}>
+            style={{ background: "linear-gradient(135deg,#1B2B6B0A,#C8973B08)" }}>
             <Sparkles size={16} className="text-[#C8973B]" />
             <span className="font-bold text-[#1B2B6B] text-sm">مساعد كتابة وثائق الحوكمة بالذكاء الاصطناعي</span>
-            <span className="text-xs text-muted-foreground mr-auto">متوافق مع متطلبات المركز الوطني لتنمية القطاع غير الربحي</span>
+            <span className="text-xs text-muted-foreground mr-auto hidden sm:block">متوافق مع متطلبات المركز الوطني</span>
+            {/* Mode toggle */}
+            <div className="flex items-center gap-1 border border-slate-200 bg-white overflow-hidden" style={{ borderRadius: "0.25rem" }}>
+              <button
+                onClick={() => setBatchMode(false)}
+                className={`px-3 py-1 text-xs font-bold transition-colors ${!batchMode ? "bg-[#1B2B6B] text-white" : "text-slate-500 hover:text-slate-700"}`}
+              >وثيقة واحدة</button>
+              <button
+                onClick={() => setBatchMode(true)}
+                className={`flex items-center gap-1 px-3 py-1 text-xs font-bold transition-colors ${batchMode ? "bg-[#1B2B6B] text-white" : "text-slate-500 hover:text-slate-700"}`}
+              ><Layers size={11} /> دفعة</button>
+            </div>
           </div>
+
           <CardContent className="p-5 space-y-4">
 
-            {/* ── Letterhead editor ── */}
+            {/* ── Letterhead / كليشة editor ── */}
             <div className="border border-slate-200 overflow-hidden" style={{ borderRadius: "0.25rem" }}>
               <button
                 className="w-full flex items-center justify-between px-4 py-2.5 text-sm bg-slate-50 hover:bg-slate-100 transition-colors"
@@ -577,185 +751,311 @@ export default function AdminGovernance() {
               >
                 <span className="flex items-center gap-2 font-bold text-slate-700">
                   <FileText size={14} className="text-[#C8973B]" />
-                  كليشة المستند — بيانات الجمعية
+                  كليشة الوثيقة — بيانات الجمعية
                 </span>
                 <span className="flex items-center gap-1.5 text-xs text-slate-400">
                   {lh.orgName
-                    ? <span className="text-[#1B2B6B] font-semibold">{lh.orgName}</span>
-                    : "اضغط لتعديل بيانات الترويسة"
+                    ? <span className="text-[#1B2B6B] font-semibold truncate max-w-[200px]">{lh.orgName}</span>
+                    : "اضغط لتعديل الترويسة"
                   }
-                  <ChevronDown size={13} className={`transition-transform ${letterheadOpen ? "rotate-180" : ""}`} />
+                  <ChevronDown size={13} className={`transition-transform shrink-0 ${letterheadOpen ? "rotate-180" : ""}`} />
                 </span>
               </button>
 
               {letterheadOpen && (
                 <div className="p-4 space-y-3 bg-white border-t border-slate-100">
-                  {/* Preview strip */}
-                  <div className="flex items-start justify-between gap-4 p-3 rounded border border-[#1B2B6B]/10 bg-[#faf9fe] text-right" style={{ fontFamily: "sans-serif" }}>
-                    <div className="flex-1">
-                      <p className="font-bold text-[#1B2B6B] text-sm">{lh.orgName || "اسم الجمعية"}</p>
+                  {/* Live preview */}
+                  <div className="flex items-start gap-3 p-3 border border-[#1B2B6B]/10 bg-[#faf9fe]" style={{ borderRadius: "0.25rem" }}>
+                    {logoBase64 && <img src={logoBase64} alt="شعار" className="h-10 w-10 object-contain shrink-0" />}
+                    <div className="flex-1 min-w-0">
+                      <p className="font-bold text-[#1B2B6B] text-sm leading-tight">{lh.orgName || "اسم الجمعية"}</p>
                       {lh.tagline && <p className="text-[10px] text-slate-500">{lh.tagline}</p>}
-                      {lh.regNumber && <p className="text-[9px] text-[#1B2B6B] font-semibold">رقم التسجيل: {lh.regNumber}</p>}
-                      {lh.licenseNumber && <p className="text-[9px] text-[#1B2B6B] font-semibold">ترخيص التبرعات: {lh.licenseNumber}</p>}
+                      <div className="flex gap-2 mt-1 flex-wrap">
+                        {lh.regNumber && <span className="text-[9px] text-[#1B2B6B] font-bold bg-[#EEF1F9] px-1.5 py-0.5">رقم التسجيل: {lh.regNumber}</span>}
+                        {lh.licenseNumber && <span className="text-[9px] text-[#1B2B6B] font-bold bg-[#EEF1F9] px-1.5 py-0.5">ترخيص التبرعات: {lh.licenseNumber}</span>}
+                      </div>
                     </div>
                     <div className="text-[9px] text-slate-500 leading-relaxed text-left shrink-0">
                       {lh.phone && <div>📞 {lh.phone}</div>}
                       {lh.email && <div>✉ {lh.email}</div>}
-                      {lh.city && <div>📍 {lh.city}{lh.country ? ` — ${lh.country}` : ""}</div>}
+                      {lh.city && <div>📍 {lh.city}</div>}
                     </div>
                   </div>
-                  <div className="h-px bg-gradient-to-l from-[#1B2B6B] to-[#C8973B]" />
+                  <div className="h-0.5 bg-gradient-to-l from-[#1B2B6B] to-[#C8973B]" />
 
-                  {/* Fields */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {[
-                      { k: "orgName" as const, label: "الاسم الرسمي للجمعية", placeholder: "جمعية ارتكاز لإدارة المخاطر والأزمات" },
-                      { k: "tagline" as const, label: "الشعار الفرعي", placeholder: "جمعية تخصصية غير ربحية" },
-                      { k: "regNumber" as const, label: "رقم التسجيل", placeholder: "1234567890" },
-                      { k: "licenseNumber" as const, label: "رقم ترخيص جمع التبرعات", placeholder: "اختياري" },
-                      { k: "phone" as const, label: "الهاتف", placeholder: "+966 11 ..." },
-                      { k: "email" as const, label: "البريد الإلكتروني", placeholder: "info@ertikaz.org.sa" },
-                      { k: "website" as const, label: "الموقع الإلكتروني", placeholder: "www.ertikaz.org.sa" },
-                      { k: "address" as const, label: "العنوان", placeholder: "حي النخيل، طريق الملك فهد" },
-                      { k: "city" as const, label: "المدينة", placeholder: "الرياض" },
-                      { k: "country" as const, label: "الدولة", placeholder: "المملكة العربية السعودية" },
-                    ].map(f => (
+                    {([
+                      { k: "orgName", label: "الاسم الرسمي للجمعية", ph: "جمعية ارتكاز لإدارة المخاطر والأزمات" },
+                      { k: "tagline", label: "الشعار الفرعي", ph: "جمعية تخصصية غير ربحية" },
+                      { k: "regNumber", label: "رقم التسجيل", ph: "1234567890" },
+                      { k: "licenseNumber", label: "رقم ترخيص جمع التبرعات", ph: "اختياري" },
+                      { k: "phone", label: "الهاتف", ph: "+966 11 ..." },
+                      { k: "email", label: "البريد الإلكتروني", ph: "info@ertikaz.org.sa" },
+                      { k: "website", label: "الموقع الإلكتروني", ph: "www.ertikaz.org.sa" },
+                      { k: "address", label: "العنوان", ph: "حي النخيل، طريق الملك فهد" },
+                      { k: "city", label: "المدينة", ph: "الرياض" },
+                      { k: "country", label: "الدولة", ph: "المملكة العربية السعودية" },
+                    ] as { k: keyof typeof lh; label: string; ph: string }[]).map(f => (
                       <div key={f.k} className="space-y-1">
                         <label className="text-[11px] font-bold text-slate-500">{f.label}</label>
-                        <Input
-                          value={lh[f.k]}
-                          onChange={e => updateLh(f.k, e.target.value)}
-                          placeholder={f.placeholder}
-                          className="h-8 text-sm"
-                          dir="rtl"
-                        />
+                        <Input value={lh[f.k]} onChange={e => updateLh(f.k, e.target.value)}
+                          placeholder={f.ph} className="h-8 text-sm" dir="rtl" />
                       </div>
                     ))}
                   </div>
                   <p className="text-[11px] text-slate-400">
-                    ✓ هذه البيانات تُضمَّن تلقائياً في ترويسة المستند عند التحميل بصيغة Word أو PDF، وتُمرَّر للذكاء الاصطناعي عند التوليد.
+                    ✓ تُضمَّن في ترويسة كل مستند مُولَّد وتُرفع معه. يُستخدم شعار الموقع تلقائياً.
                   </p>
                 </div>
               )}
             </div>
 
-            {/* Doc type selector */}
-            <div className="space-y-2">
-              <Label className="text-xs font-bold text-[#1B2B6B]">نوع الوثيقة</Label>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                {DOC_TYPES.map(dt => (
-                  <button
-                    key={dt.key}
-                    onClick={() => setAiDocType(dt.key)}
-                    className={`text-right text-xs px-3 py-2.5 border transition-all leading-tight
-                      ${aiDocType === dt.key
-                        ? "border-[#1B2B6B] bg-[#1B2B6B] text-white font-bold"
-                        : "border-slate-200 hover:border-[#1B2B6B]/40 text-slate-700 bg-white"
-                      }`}
-                    style={{ borderRadius: "0.25rem" }}
-                  >
-                    {dt.title}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Extra context */}
-            <div className="space-y-2">
+            {/* ── Extra notes ── */}
+            <div className="space-y-1.5">
               <Label className="text-xs font-bold text-[#1B2B6B]">
-                ملاحظات إضافية <span className="text-muted-foreground font-normal">(اختياري — أي معلومات تريد تضمينها)</span>
+                ملاحظات إضافية <span className="font-normal text-muted-foreground">(اختياري)</span>
               </Label>
-              <textarea
-                value={aiContext}
-                onChange={e => setAiContext(e.target.value)}
-                placeholder="مثال: رقم التسجيل، عدد أعضاء المجلس، السنة المالية، أو أي متطلبات خاصة..."
+              <textarea value={aiContext} onChange={e => setAiContext(e.target.value)}
+                placeholder="مثال: عدد أعضاء المجلس، السنة المالية، أي متطلبات خاصة..."
                 rows={2}
-                className="w-full text-sm border border-slate-200 rounded px-3 py-2 resize-none focus:outline-none focus:border-[#1B2B6B]/50"
-                dir="rtl"
-              />
+                className="w-full text-sm border border-slate-200 px-3 py-2 resize-none focus:outline-none focus:border-[#1B2B6B]/50"
+                style={{ borderRadius: "0.25rem" }} dir="rtl" />
             </div>
 
-            {/* Generate button */}
-            <div className="flex items-center gap-3">
-              <Button
-                onClick={generateDoc}
-                disabled={aiGenerating}
-                className="gap-2 bg-[#1B2B6B] hover:bg-[#1B2B6B]/90"
-              >
-                {aiGenerating
-                  ? <><Loader2 size={14} className="animate-spin" /> جاري الكتابة...</>
-                  : <><Sparkles size={14} /> توليد: {selectedDocTitle}</>
-                }
-              </Button>
-              {aiOutput && !aiGenerating && (
-                <Button variant="ghost" size="sm" onClick={() => setAiOutput("")} className="gap-1 text-muted-foreground">
-                  <RotateCcw size={13} /> مسح
-                </Button>
-              )}
-            </div>
-
-            {/* Output */}
-            {(aiOutput || aiGenerating) && (
+            {/* ══════════════ SINGLE MODE ══════════════ */}
+            {!batchMode && (<>
               <div className="space-y-2">
-                <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <Label className="text-xs font-bold text-[#1B2B6B]">
-                    {aiGenerating ? "جاري توليد الوثيقة..." : `الوثيقة المُولَّدة — ${selectedDocTitle}`}
-                  </Label>
-                  {aiOutput && !aiGenerating && (
-                    <div className="flex items-center gap-1.5">
-                      <Button variant="ghost" size="sm" onClick={copyOutput} className="gap-1.5 text-xs h-7 px-2">
-                        {aiCopied
-                          ? <><CheckCheck size={12} className="text-green-500" /> تم النسخ</>
-                          : <><Copy size={12} /> نسخ</>
-                        }
-                      </Button>
-                      <div className="w-px h-4 bg-slate-200" />
-                      <button
-                        onClick={downloadDocx}
-                        className="flex items-center gap-1.5 text-xs h-7 px-2.5 border border-[#1B2B6B]/20 hover:bg-[#1B2B6B]/5 text-[#1B2B6B] font-semibold transition-colors"
-                        style={{ borderRadius: "0.25rem" }}
-                        title="تحميل كملف Word"
-                      >
-                        <FileDown size={12} />
-                        DOCX
-                      </button>
-                      <button
-                        onClick={downloadPdf}
-                        className="flex items-center gap-1.5 text-xs h-7 px-2.5 border border-[#C8973B]/30 hover:bg-[#C8973B]/5 text-[#C8973B] font-semibold transition-colors"
-                        style={{ borderRadius: "0.25rem" }}
-                        title="طباعة / تحميل PDF"
-                      >
-                        <FileDown size={12} />
-                        PDF
-                      </button>
+                <Label className="text-xs font-bold text-[#1B2B6B]">نوع الوثيقة</Label>
+                <div className="space-y-3">
+                  {DOC_GROUPS.map(grp => (
+                    <div key={grp}>
+                      <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wide mb-1.5">{grp}</p>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                        {DOC_TYPES.filter(d => d.group === grp).map(dt => (
+                          <button key={dt.key} onClick={() => setAiDocType(dt.key)}
+                            className={`text-right text-xs px-3 py-2 border transition-all leading-tight
+                              ${aiDocType === dt.key
+                                ? "border-[#1B2B6B] bg-[#1B2B6B] text-white font-bold"
+                                : "border-slate-200 hover:border-[#1B2B6B]/40 text-slate-700 bg-white"
+                              }`}
+                            style={{ borderRadius: "0.25rem" }}>
+                            {dt.title}
+                          </button>
+                        ))}
+                      </div>
                     </div>
-                  )}
+                  ))}
                 </div>
-                <div className="relative">
-                  <textarea
-                    ref={aiOutputRef}
-                    value={aiOutput}
-                    onChange={e => setAiOutput(e.target.value)}
-                    rows={20}
-                    className="w-full text-sm border border-slate-200 bg-[#faf9fe] rounded px-4 py-3 font-mono leading-relaxed focus:outline-none focus:border-[#1B2B6B]/40 resize-y"
-                    dir="rtl"
-                    placeholder={aiGenerating ? "جاري التوليد..." : ""}
-                    readOnly={aiGenerating}
-                  />
-                  {aiGenerating && (
-                    <div className="absolute bottom-3 left-3 flex items-center gap-1.5 text-xs text-[#1B2B6B]/60">
-                      <span className="inline-block w-1.5 h-1.5 bg-[#C8973B] rounded-full animate-pulse" />
-                      الذكاء الاصطناعي يكتب...
-                    </div>
-                  )}
-                </div>
+              </div>
+
+              <div className="flex items-center gap-3 flex-wrap">
+                <Button onClick={generateDoc} disabled={aiGenerating} className="gap-2 bg-[#1B2B6B] hover:bg-[#1B2B6B]/90">
+                  {aiGenerating
+                    ? <><Loader2 size={14} className="animate-spin" /> جاري الكتابة...</>
+                    : <><Sparkles size={14} /> توليد: {DOC_TYPES.find(d => d.key === aiDocType)?.title}</>}
+                </Button>
                 {aiOutput && !aiGenerating && (
-                  <p className="text-[11px] text-muted-foreground">
-                    يمكنك تعديل النص مباشرةً ← ثم تحميله بصيغة <strong>DOCX</strong> (Word) أو <strong>PDF</strong> ← ثم رفعه في الأقسام أدناه.
-                  </p>
+                  <Button variant="ghost" size="sm" onClick={() => { setAiOutput(""); setUploadedUrl(""); }} className="gap-1 text-muted-foreground">
+                    <RotateCcw size={13} /> مسح
+                  </Button>
                 )}
               </div>
-            )}
+
+              {(aiOutput || aiGenerating) && (
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <Label className="text-xs font-bold text-[#1B2B6B]">
+                      {aiGenerating ? "جاري التوليد..." : `الوثيقة المُولَّدة — ${DOC_TYPES.find(d => d.key === aiDocType)?.title}`}
+                    </Label>
+                    {aiOutput && !aiGenerating && (
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        <Button variant="ghost" size="sm" onClick={copyOutput} className="gap-1 text-xs h-7 px-2">
+                          {aiCopied ? <><CheckCheck size={12} className="text-green-500" /> تم النسخ</> : <><Copy size={12} /> نسخ</>}
+                        </Button>
+                        <div className="w-px h-4 bg-slate-200" />
+                        <button onClick={downloadDocx}
+                          className="flex items-center gap-1 text-xs h-7 px-2.5 border border-[#1B2B6B]/20 hover:bg-[#1B2B6B]/5 text-[#1B2B6B] font-semibold transition-colors"
+                          style={{ borderRadius: "0.25rem" }}>
+                          <FileDown size={11} /> DOCX
+                        </button>
+                        <button onClick={downloadPdf}
+                          className="flex items-center gap-1 text-xs h-7 px-2.5 border border-[#C8973B]/30 hover:bg-[#C8973B]/5 text-[#C8973B] font-semibold transition-colors"
+                          style={{ borderRadius: "0.25rem" }}>
+                          <FileDown size={11} /> PDF
+                        </button>
+                        <div className="w-px h-4 bg-slate-200" />
+                        {uploadedUrl ? (
+                          <a href={uploadedUrl} target="_blank" rel="noreferrer"
+                            className="flex items-center gap-1 text-xs h-7 px-2.5 bg-green-600 text-white font-bold transition-colors"
+                            style={{ borderRadius: "0.25rem" }}>
+                            <Check size={11} /> تم الرفع — عرض
+                          </a>
+                        ) : (
+                          <button
+                            onClick={() => {
+                              const dt = DOC_TYPES.find(d => d.key === aiDocType)!;
+                              approveAndUpload(aiOutput, aiDocType, dt.title, dt.section);
+                            }}
+                            disabled={uploading}
+                            className="flex items-center gap-1 text-xs h-7 px-2.5 bg-[#C8973B] text-white font-bold hover:bg-[#b8872b] transition-colors disabled:opacity-60"
+                            style={{ borderRadius: "0.25rem" }}>
+                            {uploading ? <Loader2 size={11} className="animate-spin" /> : <CloudUpload size={11} />}
+                            {uploading ? "جاري الرفع..." : "اعتماد ورفع"}
+                          </button>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                  <div className="relative">
+                    <textarea ref={aiOutputRef} value={aiOutput} onChange={e => setAiOutput(e.target.value)}
+                      rows={20} dir="rtl" readOnly={aiGenerating}
+                      placeholder={aiGenerating ? "جاري التوليد..." : ""}
+                      className="w-full text-sm border border-slate-200 bg-[#faf9fe] px-4 py-3 leading-relaxed focus:outline-none focus:border-[#1B2B6B]/40 resize-y font-mono"
+                      style={{ borderRadius: "0.25rem" }} />
+                    {aiGenerating && (
+                      <div className="absolute bottom-3 left-3 flex items-center gap-1.5 text-xs text-[#1B2B6B]/60">
+                        <span className="w-1.5 h-1.5 bg-[#C8973B] rounded-full animate-pulse inline-block" />
+                        الذكاء الاصطناعي يكتب...
+                      </div>
+                    )}
+                  </div>
+                  {aiOutput && !aiGenerating && (
+                    <p className="text-[11px] text-muted-foreground">
+                      يمكنك تعديل النص مباشرةً — ثم اضغط <strong>اعتماد ورفع</strong> لحفظه في أدلة الحوكمة تلقائياً.
+                    </p>
+                  )}
+                </div>
+              )}
+            </>)}
+
+            {/* ══════════════ BATCH MODE ══════════════ */}
+            {batchMode && (<>
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <Label className="text-xs font-bold text-[#1B2B6B]">اختر الوثائق المراد توليدها</Label>
+                  <div className="flex gap-2">
+                    <button onClick={() => setSelectedKeys(new Set(DOC_TYPES.map(d => d.key)))}
+                      className="text-xs text-[#1B2B6B] font-bold hover:underline">تحديد الكل</button>
+                    <span className="text-slate-300">|</span>
+                    <button onClick={() => setSelectedKeys(new Set())}
+                      className="text-xs text-slate-400 hover:underline">إلغاء الكل</button>
+                  </div>
+                </div>
+
+                {DOC_GROUPS.map(grp => {
+                  const groupDocs = DOC_TYPES.filter(d => d.group === grp);
+                  const allSelected = groupDocs.every(d => selectedKeys.has(d.key));
+                  const someSelected = groupDocs.some(d => selectedKeys.has(d.key));
+                  return (
+                    <div key={grp} className="border border-slate-200 overflow-hidden" style={{ borderRadius: "0.25rem" }}>
+                      <button
+                        onClick={() => {
+                          const next = new Set(selectedKeys);
+                          if (allSelected) groupDocs.forEach(d => next.delete(d.key));
+                          else groupDocs.forEach(d => next.add(d.key));
+                          setSelectedKeys(next);
+                        }}
+                        className="w-full flex items-center gap-2 px-3 py-2 bg-slate-50 hover:bg-slate-100 transition-colors border-b border-slate-100"
+                      >
+                        {allSelected ? <CheckSquare size={14} className="text-[#1B2B6B] shrink-0" />
+                          : someSelected ? <CheckSquare size={14} className="text-[#1B2B6B]/50 shrink-0" />
+                          : <Square size={14} className="text-slate-300 shrink-0" />}
+                        <span className="text-xs font-bold text-slate-700">{grp}</span>
+                        <span className="text-[10px] text-slate-400 mr-auto">{groupDocs.filter(d => selectedKeys.has(d.key)).length}/{groupDocs.length}</span>
+                      </button>
+                      <div className="p-2 grid grid-cols-1 sm:grid-cols-2 gap-1">
+                        {groupDocs.map(dt => {
+                          const sel = selectedKeys.has(dt.key);
+                          const bdoc = batchDocs.find(b => b.key === dt.key);
+                          return (
+                            <button key={dt.key}
+                              onClick={() => {
+                                const next = new Set(selectedKeys);
+                                if (sel) next.delete(dt.key); else next.add(dt.key);
+                                setSelectedKeys(next);
+                              }}
+                              className={`flex items-center gap-2 text-right text-xs px-2.5 py-2 border transition-all leading-tight
+                                ${sel ? "border-[#1B2B6B]/30 bg-[#1B2B6B]/5 text-[#1B2B6B] font-semibold"
+                                      : "border-transparent text-slate-600 hover:border-slate-200"}`}
+                              style={{ borderRadius: "0.2rem" }}>
+                              {sel ? <CheckSquare size={12} className="text-[#1B2B6B] shrink-0" /> : <Square size={12} className="text-slate-300 shrink-0" />}
+                              <span className="flex-1 truncate">{dt.title}</span>
+                              {bdoc && (
+                                <span className="shrink-0">
+                                  {bdoc.status === "generating" && <Loader2 size={11} className="animate-spin text-[#C8973B]" />}
+                                  {bdoc.status === "done" && <Check size={11} className="text-green-500" />}
+                                  {bdoc.status === "uploading" && <Loader2 size={11} className="animate-spin text-blue-500" />}
+                                  {bdoc.status === "uploaded" && <CloudUpload size={11} className="text-green-600" />}
+                                  {bdoc.status === "error" && <X size={11} className="text-red-500" />}
+                                </span>
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="flex items-center gap-3 flex-wrap">
+                <Button
+                  onClick={startBatchGenerate}
+                  disabled={batchRunning || selectedKeys.size === 0}
+                  className="gap-2 bg-[#1B2B6B] hover:bg-[#1B2B6B]/90"
+                >
+                  {batchRunning
+                    ? <><Loader2 size={14} className="animate-spin" /> جاري التوليد...</>
+                    : <><Sparkles size={14} /> توليد {selectedKeys.size} وثيقة</>}
+                </Button>
+                {batchDocs.some(d => d.status === "done") && !batchRunning && (
+                  <Button
+                    onClick={uploadAllBatch}
+                    className="gap-2 bg-[#C8973B] hover:bg-[#b8872b] text-white"
+                  >
+                    <CloudUpload size={14} />
+                    رفع الكل واعتمادها ({batchDocs.filter(d => d.status === "done").length})
+                  </Button>
+                )}
+                {batchDocs.length > 0 && !batchRunning && (
+                  <Button variant="ghost" size="sm" onClick={() => setBatchDocs([])} className="gap-1 text-muted-foreground">
+                    <RotateCcw size={13} /> إعادة ضبط
+                  </Button>
+                )}
+              </div>
+
+              {/* Batch results */}
+              {batchDocs.length > 0 && (
+                <div className="space-y-2">
+                  <Label className="text-xs font-bold text-[#1B2B6B]">نتائج التوليد</Label>
+                  {batchDocs.map(doc => (
+                    <div key={doc.key} className="border border-slate-200 overflow-hidden" style={{ borderRadius: "0.25rem" }}>
+                      <div className={`flex items-center gap-2 px-3 py-2 text-xs border-b border-slate-100
+                        ${doc.status === "uploaded" ? "bg-green-50" : doc.status === "error" ? "bg-red-50" : "bg-slate-50"}`}>
+                        <span className="flex-1 font-semibold text-slate-700">{doc.title}</span>
+                        <span className="text-[10px] text-slate-400">{doc.section}</span>
+                        <span className="shrink-0">
+                          {doc.status === "pending" && <span className="text-slate-400">في الانتظار</span>}
+                          {doc.status === "generating" && <span className="flex items-center gap-1 text-[#C8973B]"><Loader2 size={11} className="animate-spin" /> يكتب...</span>}
+                          {doc.status === "done" && <span className="flex items-center gap-1 text-green-600"><Check size={11} /> اكتمل</span>}
+                          {doc.status === "uploading" && <span className="flex items-center gap-1 text-blue-600"><Loader2 size={11} className="animate-spin" /> يرفع...</span>}
+                          {doc.status === "uploaded" && <a href={doc.fileUrl} target="_blank" rel="noreferrer" className="flex items-center gap-1 text-green-700 font-bold hover:underline"><CloudUpload size={11} /> تم الرفع — عرض</a>}
+                          {doc.status === "error" && <span className="text-red-500">{doc.errorMsg}</span>}
+                        </span>
+                      </div>
+                      {doc.content && (
+                        <textarea value={doc.content}
+                          onChange={e => setBatchDocs(prev => prev.map(d => d.key === doc.key ? { ...d, content: e.target.value } : d))}
+                          rows={6} dir="rtl" readOnly={doc.status === "generating"}
+                          className="w-full text-xs px-3 py-2 bg-white font-mono leading-relaxed focus:outline-none resize-y"
+                        />
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </>)}
+
           </CardContent>
         </Card>
       )}
