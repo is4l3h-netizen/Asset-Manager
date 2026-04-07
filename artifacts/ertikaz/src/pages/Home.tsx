@@ -7,8 +7,8 @@ import { useSiteSettings } from "@/hooks/useSiteSettings";
 import {
   Shield, Users, GraduationCap, ArrowLeft, BookOpen,
   HeartHandshake, ClipboardList, Siren, Brain, Award,
-  FileSearch, CalendarDays, Clock, Play,
-  ShieldCheck, BarChart3, BookMarked, Network,
+  FileSearch, CalendarDays, Clock, Play, Radio,
+  ShieldCheck, BarChart3, BookMarked, Network, ChevronLeft,
 } from "lucide-react";
 import { format } from "date-fns";
 import { arSA } from "date-fns/locale";
@@ -533,94 +533,183 @@ export default function Home() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════
-          NEWS — Editorial asymmetric layout
+          NEWS — Broadcast-magazine immersive dark section
       ═══════════════════════════════════════════════════════════ */}
-      <section className="py-10 sm:py-14 md:py-20 bg-[#eeedf2] px-5 sm:px-8 lg:px-16">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex flex-wrap justify-between items-end gap-3 mb-8 sm:mb-12">
-            <div>
-              <p className="text-[#C8973B] text-xs font-bold tracking-widest uppercase mb-1.5 sm:mb-2">آخر المستجدات</p>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#1B2B6B]">المركز الإعلامي</h2>
+      <section className="relative overflow-hidden bg-[#0b1a3e]">
+        {/* Dot texture overlay */}
+        <div className="absolute inset-0 opacity-[0.035] pointer-events-none"
+          style={{ backgroundImage: "radial-gradient(circle at 1.5px 1.5px, #C8973B 1px, transparent 0)", backgroundSize: "28px 28px" }} />
+        {/* Gold diagonal stripe accent */}
+        <div className="absolute top-0 left-0 w-2 h-full bg-[#C8973B]" />
+        <div className="absolute top-0 left-2 w-0.5 h-full bg-[#C8973B]/30" />
+
+        {/* ── Top broadcast bar ── */}
+        <div className="relative border-b border-white/[0.06] px-5 sm:px-8 lg:px-16 py-4">
+          <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-4">
+              {/* Live pulse indicator */}
+              <span className="flex items-center gap-2 bg-red-600/90 text-white text-[10px] font-black px-2.5 py-1 tracking-widest"
+                style={{ borderRadius: "0.2rem" }}>
+                <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+                مباشر
+              </span>
+              <div className="h-4 w-px bg-white/15" />
+              <div className="flex items-center gap-2">
+                <Radio className="w-3.5 h-3.5 text-[#C8973B]" />
+                <span className="text-white/50 text-xs font-bold tracking-widest uppercase">آخر المستجدات</span>
+              </div>
             </div>
             <Link href="/news"
-              className="flex items-center gap-1.5 text-[#1B2B6B] hover:text-[#C8973B] font-bold text-sm transition-colors">
-              جميع الأخبار <ArrowLeft className="w-4 h-4" />
+              className="flex items-center gap-1.5 text-[#C8973B] hover:text-[#ffdeaa] font-bold text-xs tracking-wide transition-colors">
+              المركز الإعلامي الكامل
+              <ArrowLeft className="w-3.5 h-3.5" />
             </Link>
           </div>
+        </div>
 
-          {newsLoading ? (
-            <div className="grid grid-cols-1 lg:grid-cols-10 gap-6">
-              <div className="lg:col-span-6"><Skeleton className="h-[280px] sm:h-[380px] md:h-[460px] w-full" style={{ borderRadius: "0.25rem" }} /></div>
-              <div className="lg:col-span-4 space-y-4">
-                {Array(3).fill(0).map((_, i) => <Skeleton key={i} className="h-28 w-full" style={{ borderRadius: "0.25rem" }} />)}
-              </div>
+        <div className="relative px-5 sm:px-8 lg:px-16 py-10 sm:py-14 md:py-18">
+          <div className="max-w-7xl mx-auto">
+
+            {/* ── Section heading ── */}
+            <div className="mb-8 sm:mb-12">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white leading-tight">
+                المركز
+                <span className="text-[#C8973B]"> الإعلامي</span>
+              </h2>
+              <p className="text-white/40 text-sm mt-2 max-w-md">
+                تابع أحدث أخبار وبيانات جمعية ارتكاز للمخاطر والأزمات
+              </p>
             </div>
-          ) : (
-            <div className="grid grid-cols-1 lg:grid-cols-10 gap-4 sm:gap-6">
-              {/* Featured story */}
-              {featuredNews && (
-                <Link href={`/news/${featuredNews.id}`}
-                  className="lg:col-span-6 relative h-[280px] sm:h-[380px] md:h-[460px] overflow-hidden group"
-                  style={{ boxShadow: "0 32px 64px -15px rgba(26,37,79,0.12)", borderRadius: "0.25rem" }}>
-                  <img
-                    src={featuredNews.imageUrl || `${BASE}images/news-conference.png`}
-                    alt={featuredNews.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                    onError={(e) => { (e.currentTarget as HTMLImageElement).src = `${BASE}images/news-conference.png`; }}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0a1428] via-[#1B2B6B]/50 to-transparent" />
-                  <div className="absolute bottom-0 p-5 sm:p-8 text-white">
-                    <span className="bg-[#C8973B] text-white px-3 py-1 text-xs font-bold mb-3 sm:mb-4 inline-block"
-                      style={{ borderRadius: "0.25rem" }}>
-                      {featuredNews.featured ? "خبر رئيسي" : featuredNews.category}
-                    </span>
-                    <h3 className="text-lg sm:text-2xl font-bold mb-2 sm:mb-3 leading-tight group-hover:text-[#C8973B] transition-colors">
-                      {featuredNews.title}
-                    </h3>
-                    <div className="flex items-center gap-3 text-xs text-white/60">
-                      <CalendarDays className="w-3.5 h-3.5" />
-                      {format(new Date(featuredNews.publishedAt), "d MMM yyyy", { locale: arSA })}
-                    </div>
-                  </div>
-                </Link>
-              )}
 
-              {/* Side news list */}
-              <div className="lg:col-span-4 flex flex-col gap-3">
-                {sideNews.map((article) => (
-                  <Link key={article.id} href={`/news/${article.id}`}
-                    className="group flex gap-3 sm:gap-4 items-start bg-white p-3 sm:p-4 hover:bg-[#1B2B6B] transition-all duration-300"
-                    style={{ borderRadius: "0.25rem", boxShadow: "0 32px 64px -15px rgba(26,37,79,0.06)" }}>
-                    <div className="w-20 sm:w-24 h-16 sm:h-20 overflow-hidden shrink-0" style={{ borderRadius: "0.25rem" }}>
+            {/* ── Content grid ── */}
+            {newsLoading ? (
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div className="lg:col-span-7">
+                  <Skeleton className="h-[320px] sm:h-[420px] w-full opacity-20" style={{ borderRadius: "0.25rem", background: "rgba(255,255,255,0.1)" }} />
+                </div>
+                <div className="lg:col-span-5 space-y-4">
+                  {Array(3).fill(0).map((_, i) => (
+                    <div key={i} className="h-24 w-full opacity-10 rounded" style={{ background: "rgba(255,255,255,0.08)" }} />
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7">
+
+                {/* ── Featured Story ── */}
+                {featuredNews && (
+                  <Link href={`/news/${featuredNews.id}`}
+                    className="lg:col-span-7 group relative overflow-hidden flex flex-col"
+                    style={{ borderRadius: "0.25rem", minHeight: "380px" }}>
+
+                    {/* Image */}
+                    <div className="absolute inset-0">
                       <img
-                        src={article.imageUrl || `${BASE}images/news-conference.png`}
-                        alt={article.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        src={featuredNews.imageUrl || `${BASE}images/news-conference.png`}
+                        alt={featuredNews.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                         onError={(e) => { (e.currentTarget as HTMLImageElement).src = `${BASE}images/news-conference.png`; }}
                       />
+                      {/* Multi-layer gradient: rich cinematic look */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#040d1f] via-[#0b1a3e]/70 to-[#0b1a3e]/20" />
+                      <div className="absolute inset-0 bg-gradient-to-r from-[#040d1f]/40 via-transparent to-transparent" />
                     </div>
-                    <div className="flex-1 min-w-0">
-                      <span className="text-[#C8973B] text-[10px] font-bold uppercase tracking-wider">{article.category}</span>
-                      <h4 className="text-[#1B2B6B] group-hover:text-[#C8973B] font-bold leading-snug text-sm mt-1 line-clamp-2 transition-colors">
-                        {article.title}
-                      </h4>
-                      <span className="text-slate-400 group-hover:text-white/50 text-xs flex items-center gap-1 mt-2 transition-colors">
-                        <Clock className="w-3 h-3" />
-                        {format(new Date(article.publishedAt), "d MMM yyyy", { locale: arSA })}
-                      </span>
+
+                    {/* Top-left category ribbon */}
+                    <div className="relative z-10 p-5 sm:p-7 flex-1 flex flex-col">
+                      <div className="mb-auto">
+                        <span className="inline-flex items-center gap-1.5 bg-[#C8973B] text-white text-[10px] font-black px-3 py-1.5 tracking-wider"
+                          style={{ borderRadius: "0.2rem" }}>
+                          {featuredNews.featured ? "● خبر رئيسي" : featuredNews.category}
+                        </span>
+                      </div>
+
+                      {/* Bottom text block */}
+                      <div className="mt-8">
+                        {/* Gold left border accent line */}
+                        <div className="w-12 h-0.5 bg-[#C8973B] mb-4 opacity-80" />
+                        <h3 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-white leading-snug mb-3 group-hover:text-[#ffdeaa] transition-colors">
+                          {featuredNews.title}
+                        </h3>
+                        {(featuredNews as any).excerpt && (
+                          <p className="text-white/55 text-sm leading-relaxed line-clamp-2 mb-4">
+                            {(featuredNews as any).excerpt}
+                          </p>
+                        )}
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-2 text-xs text-white/45">
+                            <CalendarDays className="w-3.5 h-3.5 text-[#C8973B]" />
+                            {format(new Date(featuredNews.publishedAt), "d MMMM yyyy", { locale: arSA })}
+                          </div>
+                          <span className="flex items-center gap-1.5 text-[#C8973B] text-xs font-bold group-hover:gap-2.5 transition-all">
+                            اقرأ المزيد <ArrowLeft className="w-3.5 h-3.5" />
+                          </span>
+                        </div>
+                      </div>
                     </div>
                   </Link>
-                ))}
+                )}
 
-                <Link href="/news"
-                  className="mt-1 w-full py-4 bg-white text-[#1B2B6B] font-bold text-sm text-center hover:bg-[#1B2B6B] hover:text-white transition-all"
-                  style={{ borderRadius: "0.25rem", boxShadow: "0 32px 64px -15px rgba(26,37,79,0.06)" }}>
-                  جميع الأخبار →
-                </Link>
+                {/* ── Side Editorial Stack ── */}
+                <div className="lg:col-span-5 flex flex-col gap-px">
+                  {sideNews.map((article, idx) => (
+                    <Link key={article.id} href={`/news/${article.id}`}
+                      className="group relative flex gap-4 items-start p-5 sm:p-6 hover:bg-white/[0.05] transition-all duration-300 border-b border-white/[0.06] last:border-0"
+                    >
+                      {/* Numbered index */}
+                      <div className="shrink-0 flex flex-col items-center gap-1.5 pt-0.5">
+                        <span className="text-[#C8973B] font-extrabold text-lg leading-none"
+                          style={{ fontFamily: "var(--app-font-display)" }}>
+                          {String(idx + 1).padStart(2, "0")}
+                        </span>
+                        {idx < sideNews.length - 1 && (
+                          <div className="w-px flex-1 bg-[#C8973B]/20 min-h-[40px]" />
+                        )}
+                      </div>
+
+                      {/* Text content */}
+                      <div className="flex-1 min-w-0">
+                        <span className="text-[#C8973B] text-[10px] font-black uppercase tracking-widest block mb-1.5">
+                          {article.category}
+                        </span>
+                        <h4 className="text-white/90 group-hover:text-[#ffdeaa] font-bold leading-snug text-sm sm:text-base line-clamp-2 transition-colors mb-2">
+                          {article.title}
+                        </h4>
+                        <div className="flex items-center gap-2 text-white/35 text-xs">
+                          <Clock className="w-3 h-3" />
+                          {format(new Date(article.publishedAt), "d MMM yyyy", { locale: arSA })}
+                        </div>
+                      </div>
+
+                      {/* Thumbnail */}
+                      <div className="w-16 h-14 sm:w-20 sm:h-16 overflow-hidden shrink-0 opacity-70 group-hover:opacity-100 transition-opacity"
+                        style={{ borderRadius: "0.2rem" }}>
+                        <img
+                          src={article.imageUrl || `${BASE}images/news-conference.png`}
+                          alt={article.title}
+                          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                          onError={(e) => { (e.currentTarget as HTMLImageElement).src = `${BASE}images/news-conference.png`; }}
+                        />
+                      </div>
+                    </Link>
+                  ))}
+
+                  {/* CTA */}
+                  <Link href="/news"
+                    className="group mt-4 flex items-center justify-between w-full px-6 py-4 border border-[#C8973B]/40 text-[#C8973B] font-bold text-sm hover:bg-[#C8973B] hover:text-white hover:border-[#C8973B] transition-all duration-300"
+                    style={{ borderRadius: "0.25rem" }}>
+                    <span>تصفح جميع الأخبار والبيانات</span>
+                    <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+                  </Link>
+                </div>
+
               </div>
-            </div>
-          )}
+            )}
+          </div>
         </div>
+
+        {/* Bottom gold line */}
+        <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#C8973B]/40 to-transparent" />
       </section>
 
       {donationProject && (
