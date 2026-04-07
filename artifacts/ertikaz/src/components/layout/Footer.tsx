@@ -33,7 +33,7 @@ export function Footer() {
   const showLicense = donationLicenseShow && !!donationLicenseNumber;
 
   const qrUrl = showLicense
-    ? `https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=${encodeURIComponent(donationLicenseUrl)}&bgcolor=1e2435&color=C8973B&margin=6`
+    ? `https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=${encodeURIComponent(donationLicenseUrl)}&bgcolor=FFFFFF&color=1B2B6B&margin=8`
     : "";
 
   const siteName = settings["site_name"] || "ارتكاز";
@@ -141,46 +141,54 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   title="استعراض ترخيص جمع التبرعات"
-                  className="flex items-start gap-4 border border-[#C8973B]/20 bg-[#C8973B]/[0.04] hover:bg-[#C8973B]/[0.08] px-4 py-3 transition-all group w-full"
+                  className="block border border-[#C8973B]/30 bg-white/[0.03] hover:bg-white/[0.06] transition-all group w-full overflow-hidden"
                   style={{ borderRadius: "0.25rem" }}
                 >
-                  {/* QR Code */}
-                  <div className="shrink-0 p-1 bg-[#1e2435] border border-white/10 group-hover:border-[#C8973B]/40 transition-colors"
-                    style={{ borderRadius: "0.2rem" }}>
-                    <img
-                      src={qrUrl}
-                      alt={`QR ترخيص جمع التبرعات ${donationLicenseNumber}`}
-                      width={80}
-                      height={80}
-                      className="block"
-                      style={{ borderRadius: "0.1rem", imageRendering: "pixelated" }}
-                      onError={e => {
-                        const el = e.currentTarget as HTMLImageElement;
-                        el.style.display = "none";
-                        const parent = el.parentElement;
-                        if (parent) {
-                          parent.innerHTML = `<div style="width:80px;height:80px;display:flex;align-items:center;justify-content:center;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#C8973B" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h.01M14 17h.01M17 14h.01M17 17h.01M20 14h.01M20 17h.01M20 20h.01"/></svg></div>`;
-                        }
-                      }}
-                    />
+                  {/* Header strip */}
+                  <div className="flex items-center justify-between gap-2 px-3 py-1.5 border-b border-[#C8973B]/20"
+                    style={{ background: "rgba(200,151,59,0.10)" }}>
+                    <div className="flex items-center gap-1.5">
+                      <QrCode className="w-3 h-3 text-[#C8973B]" />
+                      <span className="text-[#C8973B] text-[10px] font-black tracking-widest">رخصة جمع التبرعات</span>
+                    </div>
+                    <ExternalLink className="w-2.5 h-2.5 text-white/20 group-hover:text-[#C8973B] transition-colors" />
                   </div>
 
-                  {/* Text info */}
-                  <div className="flex flex-col gap-1 text-right flex-1 min-w-0">
-                    <div className="flex items-center gap-1.5">
-                      <QrCode className="w-3 h-3 text-[#C8973B] shrink-0" />
-                      <span className="text-[#C8973B] text-[10px] font-black uppercase tracking-widest">ترخيص جمع التبرعات</span>
+                  {/* Body: QR + table */}
+                  <div className="flex items-stretch gap-0">
+                    {/* QR code — white card */}
+                    <div className="shrink-0 bg-white flex items-center justify-center p-1.5 border-l border-[#C8973B]/20"
+                      style={{ minWidth: "72px" }}>
+                      <img
+                        src={qrUrl}
+                        alt={`QR ترخيص جمع التبرعات`}
+                        width={60}
+                        height={60}
+                        className="block"
+                        style={{ imageRendering: "pixelated" }}
+                        onError={e => {
+                          (e.currentTarget as HTMLImageElement).style.display = "none";
+                        }}
+                      />
                     </div>
-                    <span className="text-white/80 text-sm font-bold tracking-wide" dir="ltr">
-                      {donationLicenseNumber}
-                    </span>
-                    <span className="text-white/30 text-[10px] leading-tight">
-                      صادر عن المركز الوطني<br />لتنمية القطاع غير الربحي
-                    </span>
-                    <span className="text-[#C8973B]/70 text-[10px] flex items-center gap-1 mt-0.5 group-hover:text-[#C8973B] transition-colors">
-                      <ExternalLink className="w-2.5 h-2.5" />
-                      استعراض الترخيص
-                    </span>
+
+                    {/* Info table */}
+                    <div className="flex-1 divide-y divide-white/5 text-right">
+                      <div className="flex items-center justify-between px-3 py-1.5 gap-2">
+                        <span className="text-white/30 text-[9px] whitespace-nowrap">رقم الترخيص</span>
+                        <span className="text-white/85 text-xs font-bold tracking-wide" dir="ltr">{donationLicenseNumber}</span>
+                      </div>
+                      <div className="flex items-center justify-between px-3 py-1.5 gap-2">
+                        <span className="text-white/30 text-[9px] whitespace-nowrap">جهة الإصدار</span>
+                        <span className="text-white/60 text-[10px] leading-tight text-left">المركز الوطني<br />لتنمية القطاع غير الربحي</span>
+                      </div>
+                      <div className="flex items-center justify-between px-3 py-1.5 gap-2">
+                        <span className="text-white/30 text-[9px] whitespace-nowrap">التحقق</span>
+                        <span className="text-[#C8973B]/80 text-[9px] group-hover:text-[#C8973B] transition-colors flex items-center gap-1">
+                          امسح الرمز أو اضغط هنا
+                        </span>
+                      </div>
+                    </div>
                   </div>
                 </a>
               )}
