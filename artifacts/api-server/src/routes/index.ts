@@ -14,6 +14,7 @@ import donationsRouter from "./donations";
 import volunteersRouter from "./volunteers";
 import partnersRouter from "./partners";
 import programAreasRouter from "./programAreas";
+import governanceAIRouter from "./governanceAI";
 
 const router: IRouter = Router();
 
@@ -32,5 +33,6 @@ router.use(donationsRouter);
 router.use(volunteersRouter);
 router.use(partnersRouter);
 router.use(programAreasRouter);
+router.use(governanceAIRouter);
 
 export default router;

@@ -7,8 +7,26 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { useToast } from "@/hooks/use-toast";
 import {
   FolderOpen, Plus, Trash2, Edit2, FileText, ChevronDown, ChevronUp,
-  Upload, Check, X, Loader2, Pencil, FilePlus
+  Upload, Check, X, Loader2, Pencil, FilePlus, Sparkles, Copy, CheckCheck,
+  ChevronRight, RotateCcw
 } from "lucide-react";
+
+interface DocType { key: string; title: string; }
+
+const DOC_TYPES: DocType[] = [
+  { key: "governance_charter", title: "ميثاق الحوكمة المؤسسية" },
+  { key: "board_regulations", title: "لائحة مجلس الإدارة" },
+  { key: "risk_management_policy", title: "سياسة إدارة المخاطر المؤسسية" },
+  { key: "transparency_policy", title: "سياسة الشفافية والإفصاح" },
+  { key: "conflict_of_interest", title: "سياسة تعارض المصالح" },
+  { key: "fundraising_policy", title: "سياسة جمع التبرعات" },
+  { key: "committees_regulations", title: "لائحة اللجان الفرعية" },
+  { key: "internal_control", title: "سياسة الرقابة الداخلية" },
+  { key: "volunteers_charter", title: "ميثاق المتطوعين ولائحة التطوع" },
+  { key: "annual_report_template", title: "قالب التقرير السنوي للحوكمة" },
+  { key: "business_continuity", title: "خطة الاستمرارية المؤسسية" },
+  { key: "crisis_emergency_plan", title: "خطة الطوارئ والأزمات المؤسسية" },
+];
 
 const API_BASE = import.meta.env.BASE_URL + "api";
 const ADMIN_TOKEN = "ertikaz-admin-2024";
@@ -68,6 +86,15 @@ export default function AdminGovernance() {
   const [renamingFileId, setRenamingFileId] = useState<number | null>(null);
   const [renameValue, setRenameValue] = useState("");
   const [renamingSaving, setRenamingSaving] = useState(false);
+
+  // AI document generator
+  const [aiOpen, setAiOpen] = useState(false);
+  const [aiDocType, setAiDocType] = useState(DOC_TYPES[0].key);
+  const [aiContext, setAiContext] = useState("");
+  const [aiGenerating, setAiGenerating] = useState(false);
+  const [aiOutput, setAiOutput] = useState("");
+  const [aiCopied, setAiCopied] = useState(false);
+  const aiOutputRef = useRef<HTMLTextAreaElement>(null);
 
   const load = async () => {
     setLoading(true);
@@ -276,6 +303,53 @@ export default function AdminGovernance() {
     toast({ title: "تم حذف الملف" });
   };
 
+  const generateDoc = async () => {
+    if (!aiDocType) return;
+    setAiGenerating(true);
+    setAiOutput("");
+    try {
+      const res = await fetch(`${API_BASE}/governance/ai-generate`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${ADMIN_TOKEN}`,
+        },
+        body: JSON.stringify({ docType: aiDocType, extraContext: aiContext }),
+      });
+      if (!res.body) throw new Error("No stream");
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = "";
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split("\n\n");
+        buffer = lines.pop() || "";
+        for (const line of lines) {
+          if (!line.startsWith("data: ")) continue;
+          try {
+            const data = JSON.parse(line.slice(6));
+            if (data.content) setAiOutput(prev => prev + data.content);
+            if (data.done) break;
+            if (data.error) { toast({ title: data.error, variant: "destructive" }); break; }
+          } catch {}
+        }
+      }
+    } catch {
+      toast({ title: "فشل التوليد — تحقق من الاتصال", variant: "destructive" });
+    } finally {
+      setAiGenerating(false);
+    }
+  };
+
+  const copyOutput = async () => {
+    if (!aiOutput) return;
+    await navigator.clipboard.writeText(aiOutput);
+    setAiCopied(true);
+    setTimeout(() => setAiCopied(false), 2500);
+  };
+
   const years = [...new Set(sections.map(s => s.year))].sort((a, b) => b - a);
 
   const statusIcon = (status: UploadItem["status"]) => {
@@ -285,16 +359,141 @@ export default function AdminGovernance() {
     return <FileText size={14} className="text-muted-foreground" />;
   };
 
+  const selectedDocTitle = DOC_TYPES.find(d => d.key === aiDocType)?.title || "";
+
   return (
     <div className="space-y-5">
       <div className="flex items-center justify-between">
         <h2 className="text-xl font-bold flex items-center gap-2">
           <FolderOpen size={20} /> إدارة الحوكمة والشفافية
         </h2>
-        <Button onClick={openCreateSection} size="sm">
-          <Plus size={15} className="ml-1" /> إضافة قسم
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button
+            variant="outline"
+            size="sm"
+            className="gap-1.5 border-[#1B2B6B]/30 text-[#1B2B6B] hover:bg-[#1B2B6B]/5"
+            onClick={() => setAiOpen(v => !v)}
+          >
+            <Sparkles size={14} className="text-[#C8973B]" />
+            كتابة بالذكاء الاصطناعي
+            <ChevronDown size={13} className={`transition-transform ${aiOpen ? "rotate-180" : ""}`} />
+          </Button>
+          <Button onClick={openCreateSection} size="sm">
+            <Plus size={15} className="ml-1" /> إضافة قسم
+          </Button>
+        </div>
       </div>
+
+      {/* ── AI Document Generator Panel ── */}
+      {aiOpen && (
+        <Card className="border-[#1B2B6B]/20 overflow-hidden">
+          <div className="flex items-center gap-2 px-5 py-3 border-b border-[#1B2B6B]/10"
+            style={{ background: "linear-gradient(135deg,#1B2B6B08,#C8973B08)" }}>
+            <Sparkles size={16} className="text-[#C8973B]" />
+            <span className="font-bold text-[#1B2B6B] text-sm">مساعد كتابة وثائق الحوكمة بالذكاء الاصطناعي</span>
+            <span className="text-xs text-muted-foreground mr-auto">متوافق مع متطلبات المركز الوطني لتنمية القطاع غير الربحي</span>
+          </div>
+          <CardContent className="p-5 space-y-4">
+
+            {/* Doc type selector */}
+            <div className="space-y-2">
+              <Label className="text-xs font-bold text-[#1B2B6B]">نوع الوثيقة</Label>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                {DOC_TYPES.map(dt => (
+                  <button
+                    key={dt.key}
+                    onClick={() => setAiDocType(dt.key)}
+                    className={`text-right text-xs px-3 py-2.5 border transition-all leading-tight
+                      ${aiDocType === dt.key
+                        ? "border-[#1B2B6B] bg-[#1B2B6B] text-white font-bold"
+                        : "border-slate-200 hover:border-[#1B2B6B]/40 text-slate-700 bg-white"
+                      }`}
+                    style={{ borderRadius: "0.25rem" }}
+                  >
+                    {dt.title}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Extra context */}
+            <div className="space-y-2">
+              <Label className="text-xs font-bold text-[#1B2B6B]">
+                ملاحظات إضافية <span className="text-muted-foreground font-normal">(اختياري — أي معلومات تريد تضمينها)</span>
+              </Label>
+              <textarea
+                value={aiContext}
+                onChange={e => setAiContext(e.target.value)}
+                placeholder="مثال: رقم التسجيل، عدد أعضاء المجلس، السنة المالية، أو أي متطلبات خاصة..."
+                rows={2}
+                className="w-full text-sm border border-slate-200 rounded px-3 py-2 resize-none focus:outline-none focus:border-[#1B2B6B]/50"
+                dir="rtl"
+              />
+            </div>
+
+            {/* Generate button */}
+            <div className="flex items-center gap-3">
+              <Button
+                onClick={generateDoc}
+                disabled={aiGenerating}
+                className="gap-2 bg-[#1B2B6B] hover:bg-[#1B2B6B]/90"
+              >
+                {aiGenerating
+                  ? <><Loader2 size={14} className="animate-spin" /> جاري الكتابة...</>
+                  : <><Sparkles size={14} /> توليد: {selectedDocTitle}</>
+                }
+              </Button>
+              {aiOutput && !aiGenerating && (
+                <Button variant="ghost" size="sm" onClick={() => setAiOutput("")} className="gap-1 text-muted-foreground">
+                  <RotateCcw size={13} /> مسح
+                </Button>
+              )}
+            </div>
+
+            {/* Output */}
+            {(aiOutput || aiGenerating) && (
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <Label className="text-xs font-bold text-[#1B2B6B]">
+                    {aiGenerating ? "جاري توليد الوثيقة..." : `الوثيقة المُولَّدة — ${selectedDocTitle}`}
+                  </Label>
+                  {aiOutput && !aiGenerating && (
+                    <Button variant="ghost" size="sm" onClick={copyOutput} className="gap-1.5 text-xs h-7">
+                      {aiCopied
+                        ? <><CheckCheck size={13} className="text-green-500" /> تم النسخ</>
+                        : <><Copy size={13} /> نسخ النص</>
+                      }
+                    </Button>
+                  )}
+                </div>
+                <div className="relative">
+                  <textarea
+                    ref={aiOutputRef}
+                    value={aiOutput}
+                    onChange={e => setAiOutput(e.target.value)}
+                    rows={20}
+                    className="w-full text-sm border border-slate-200 bg-[#faf9fe] rounded px-4 py-3 font-mono leading-relaxed focus:outline-none focus:border-[#1B2B6B]/40 resize-y"
+                    dir="rtl"
+                    placeholder={aiGenerating ? "جاري التوليد..." : ""}
+                    readOnly={aiGenerating}
+                  />
+                  {aiGenerating && (
+                    <div className="absolute bottom-3 left-3 flex items-center gap-1.5 text-xs text-[#1B2B6B]/60">
+                      <span className="inline-block w-1.5 h-1.5 bg-[#C8973B] rounded-full animate-pulse" />
+                      الذكاء الاصطناعي يكتب...
+                    </div>
+                  )}
+                </div>
+                {aiOutput && !aiGenerating && (
+                  <p className="text-[11px] text-muted-foreground">
+                    يمكنك تعديل النص أعلاه مباشرةً، ثم نسخه وحفظه كملف PDF أو Word لرفعه في الأقسام أدناه.
+                  </p>
+                )}
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      )}
 
       {loading ? (
         <div className="text-center py-10 text-muted-foreground">جاري التحميل...</div>
