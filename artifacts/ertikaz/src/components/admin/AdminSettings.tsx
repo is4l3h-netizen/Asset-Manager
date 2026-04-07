@@ -455,7 +455,57 @@ export default function AdminSettings() {
                   <SF label="الشعار الفرعي" keyName="site_tagline" settings={settings} onChange={update} />
                 </div>
                 <SF label="وصف الموقع" keyName="site_description" settings={settings} onChange={update} multiline />
-                <SF label="رقم التسجيل" keyName="registration_number" settings={settings} onChange={update} />
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  <SF label="رقم تسجيل الجمعية" keyName="registration_number" settings={settings} onChange={update} />
+                </div>
+
+                {/* Donation license */}
+                <div className="pt-4 border-t border-slate-100">
+                  <p className="text-xs font-black text-slate-500 uppercase tracking-widest mb-4">ترخيص جمع التبرعات</p>
+                  <div className="space-y-4">
+                    <div className="flex items-center gap-3">
+                      <label className="relative inline-flex items-center cursor-pointer">
+                        <input
+                          type="checkbox"
+                          className="sr-only peer"
+                          checked={settings["donation_license_show"] !== "false"}
+                          onChange={e => update("donation_license_show", e.target.checked ? "true" : "false")}
+                        />
+                        <div className="w-10 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-0.5 after:right-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#1B2B6B]" />
+                      </label>
+                      <span className="text-sm font-semibold text-slate-700">إظهار ترخيص جمع التبرعات في الفوتر</span>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <SF label="رقم الترخيص" keyName="donation_license_number" settings={settings} onChange={update}
+                        placeholder="مثال: 1234567" />
+                      <SF label="رابط استعراض الترخيص بالمركز الوطني" keyName="donation_license_verify_url" settings={settings} onChange={update}
+                        placeholder="https://ncnco.org.sa/..." />
+                    </div>
+                    {settings["donation_license_number"] && (
+                      <div className="flex items-start gap-4 p-4 bg-[#faf9fe] border border-slate-200 rounded-lg">
+                        <img
+                          src={`https://api.qrserver.com/v1/create-qr-code/?size=80x80&data=${encodeURIComponent(settings["donation_license_verify_url"] || "https://ncnco.org.sa")}&margin=4`}
+                          alt="QR ترخيص جمع التبرعات"
+                          className="w-20 h-20 shrink-0"
+                          style={{ borderRadius: "0.25rem", border: "1px solid #e2e1e9" }}
+                        />
+                        <div className="flex-1 text-sm space-y-1">
+                          <p className="font-bold text-[#1B2B6B]">معاينة شارة الترخيص</p>
+                          <p className="text-slate-500 text-xs">رقم الترخيص: <span className="font-bold text-[#C8973B]" dir="ltr">{settings["donation_license_number"]}</span></p>
+                          <p className="text-slate-400 text-xs">يظهر هذا الباركود في الفوتر — عند المسح يفتح رابط الاستعراض، وعند الضغط عليه يحوّل إلى موقع المركز الوطني</p>
+                          <a
+                            href={settings["donation_license_verify_url"] || "https://ncnco.org.sa"}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-[#C8973B] text-xs font-semibold hover:underline flex items-center gap-1"
+                          >
+                            فتح رابط الاستعراض ←
+                          </a>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
               </div>
             </AdminCard>
 

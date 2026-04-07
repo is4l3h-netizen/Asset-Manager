@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { Phone, Mail, MapPin, Twitter, Linkedin, Facebook, Youtube, ExternalLink } from "lucide-react";
+import { Phone, Mail, MapPin, Twitter, Linkedin, Facebook, Youtube, ExternalLink, QrCode } from "lucide-react";
 import { useSiteSettings } from "@/hooks/useSiteSettings";
 
 function TikTokIcon({ className }: { className?: string }) {
@@ -26,8 +26,18 @@ export function Footer() {
     ? `https://es.ncnp.gov.sa/v5/nonprofits?number=${regNumber}`
     : "https://ncnp.gov.sa";
 
+  const donationLicenseNumber  = settings["donation_license_number"] || "";
+  const donationLicenseShow    = settings["donation_license_show"] !== "false";
+  const donationLicenseUrl     = settings["donation_license_verify_url"] || "https://ncnco.org.sa";
+
+  const showLicense = donationLicenseShow && !!donationLicenseNumber;
+
+  const qrUrl = showLicense
+    ? `https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=${encodeURIComponent(donationLicenseUrl)}&bgcolor=1e2435&color=C8973B&margin=6`
+    : "";
+
   const siteName = settings["site_name"] || "ارتكاز";
-  const siteTagline = settings["site_tagline"] || "للمخاطر والأزمات";
+  const siteTagline = settings["site_tagline"] || "لإدارة المخاطر والأزمات";
   const contactPhone = settings["contact_phone"] || "";
   const contactEmail = settings["contact_email"] || "";
   const contactAddress = settings["contact_address"] || "";
@@ -95,31 +105,86 @@ export function Footer() {
               </div>
             )}
 
-            {/* NCNP Badge */}
-            <a
-              href={ncnpUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              title="التحقق من تسجيل الجمعية بالمركز الوطني"
-              className="inline-flex items-center gap-3 border border-white/10 bg-white/[0.03] hover:bg-white/[0.07] px-4 py-3 transition-all group"
-              style={{ borderRadius: "0.25rem" }}
-            >
-              <img
-                src="https://ncnp.gov.sa/Portals/0/Images/Logo/logo-ar.png"
-                alt="المركز الوطني لتنمية القطاع غير الربحي"
-                className="h-7 w-auto object-contain opacity-60 group-hover:opacity-90 transition-opacity"
-                onError={e => { (e.currentTarget as HTMLImageElement).style.display = "none"; }}
-              />
-              <div className="flex flex-col text-right">
-                <span className="text-white/40 text-[10px] leading-tight">مسجلة لدى المركز الوطني</span>
-                {regNumber && (
-                  <span className="text-[#C8973B] text-xs font-bold tracking-wide" dir="ltr">
-                    {regNumber}
-                  </span>
-                )}
-              </div>
-              <ExternalLink className="w-3 h-3 text-white/20 group-hover:text-[#C8973B] transition-colors shrink-0" />
-            </a>
+            {/* Trust seals block */}
+            <div className="space-y-3">
+
+              {/* NCNP Registration Badge */}
+              <a
+                href={ncnpUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="التحقق من تسجيل الجمعية بالمركز الوطني"
+                className="inline-flex items-center gap-3 border border-white/10 bg-white/[0.03] hover:bg-white/[0.07] px-4 py-3 transition-all group w-full"
+                style={{ borderRadius: "0.25rem" }}
+              >
+                <img
+                  src="https://ncnp.gov.sa/Portals/0/Images/Logo/logo-ar.png"
+                  alt="المركز الوطني لتنمية القطاع غير الربحي"
+                  className="h-7 w-auto object-contain opacity-60 group-hover:opacity-90 transition-opacity"
+                  onError={e => { (e.currentTarget as HTMLImageElement).style.display = "none"; }}
+                />
+                <div className="flex flex-col text-right flex-1">
+                  <span className="text-white/40 text-[10px] leading-tight">مسجلة لدى المركز الوطني</span>
+                  {regNumber && (
+                    <span className="text-[#C8973B] text-xs font-bold tracking-wide" dir="ltr">
+                      {regNumber}
+                    </span>
+                  )}
+                </div>
+                <ExternalLink className="w-3 h-3 text-white/20 group-hover:text-[#C8973B] transition-colors shrink-0" />
+              </a>
+
+              {/* Donation License Badge */}
+              {showLicense && (
+                <a
+                  href={donationLicenseUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="استعراض ترخيص جمع التبرعات"
+                  className="flex items-start gap-4 border border-[#C8973B]/20 bg-[#C8973B]/[0.04] hover:bg-[#C8973B]/[0.08] px-4 py-3 transition-all group w-full"
+                  style={{ borderRadius: "0.25rem" }}
+                >
+                  {/* QR Code */}
+                  <div className="shrink-0 p-1 bg-[#1e2435] border border-white/10 group-hover:border-[#C8973B]/40 transition-colors"
+                    style={{ borderRadius: "0.2rem" }}>
+                    <img
+                      src={qrUrl}
+                      alt={`QR ترخيص جمع التبرعات ${donationLicenseNumber}`}
+                      width={80}
+                      height={80}
+                      className="block"
+                      style={{ borderRadius: "0.1rem", imageRendering: "pixelated" }}
+                      onError={e => {
+                        const el = e.currentTarget as HTMLImageElement;
+                        el.style.display = "none";
+                        const parent = el.parentElement;
+                        if (parent) {
+                          parent.innerHTML = `<div style="width:80px;height:80px;display:flex;align-items:center;justify-content:center;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#C8973B" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h.01M14 17h.01M17 14h.01M17 17h.01M20 14h.01M20 17h.01M20 20h.01"/></svg></div>`;
+                        }
+                      }}
+                    />
+                  </div>
+
+                  {/* Text info */}
+                  <div className="flex flex-col gap-1 text-right flex-1 min-w-0">
+                    <div className="flex items-center gap-1.5">
+                      <QrCode className="w-3 h-3 text-[#C8973B] shrink-0" />
+                      <span className="text-[#C8973B] text-[10px] font-black uppercase tracking-widest">ترخيص جمع التبرعات</span>
+                    </div>
+                    <span className="text-white/80 text-sm font-bold tracking-wide" dir="ltr">
+                      {donationLicenseNumber}
+                    </span>
+                    <span className="text-white/30 text-[10px] leading-tight">
+                      صادر عن المركز الوطني<br />لتنمية القطاع غير الربحي
+                    </span>
+                    <span className="text-[#C8973B]/70 text-[10px] flex items-center gap-1 mt-0.5 group-hover:text-[#C8973B] transition-colors">
+                      <ExternalLink className="w-2.5 h-2.5" />
+                      استعراض الترخيص
+                    </span>
+                  </div>
+                </a>
+              )}
+            </div>
           </div>
 
           {/* Links grid */}
