@@ -6,7 +6,6 @@ import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { useSiteSettings } from "@/hooks/useSiteSettings";
 import { Heart, Shield, Loader2 } from "lucide-react";
-import HumanVerify from "@/components/HumanVerify";
 
 const API_BASE = import.meta.env.BASE_URL + "api";
 
@@ -36,7 +35,6 @@ export default function DonationModal({ open, onClose, project }: DonationModalP
   const [donorEmail, setDonorEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [step, setStep] = useState<"amount" | "info">("amount");
-  const [humanVerified, setHumanVerified] = useState(false);
 
   const effectiveAmount = customAmount ? parseInt(customAmount) : amount;
 
@@ -61,10 +59,6 @@ export default function DonationModal({ open, onClose, project }: DonationModalP
   const handlePay = async () => {
     if (!donorName.trim() || !donorEmail.trim()) {
       toast({ title: "يرجى تعبئة جميع الحقول", variant: "destructive" });
-      return;
-    }
-    if (!humanVerified) {
-      toast({ title: "يرجى إتمام التحقق البشري", variant: "destructive" });
       return;
     }
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -113,9 +107,11 @@ export default function DonationModal({ open, onClose, project }: DonationModalP
     setAmount(defaultAmount);
     setDonorName("");
     setDonorEmail("");
-    setHumanVerified(false);
     onClose();
   };
+
+  const showApplePay = settings["moyasar_apple_pay"] !== "false";
+  const showStcPay   = settings["moyasar_stc_pay"] === "true";
 
   return (
     <Dialog open={open} onOpenChange={v => { if (!v) handleClose(); }}>
@@ -180,6 +176,27 @@ export default function DonationModal({ open, onClose, project }: DonationModalP
               </div>
             )}
 
+            {/* Payment methods preview */}
+            <div className="border border-dashed rounded-xl p-3">
+              <p className="text-xs text-muted-foreground text-center mb-2">طرق الدفع المتاحة عبر ميسر</p>
+              <div className="flex items-center justify-center gap-2 flex-wrap">
+                <span className="text-xs bg-blue-50 text-blue-700 border border-blue-100 px-2 py-1 rounded font-medium">Visa</span>
+                <span className="text-xs bg-blue-50 text-blue-700 border border-blue-100 px-2 py-1 rounded font-medium">Mastercard</span>
+                <span className="text-xs bg-green-50 text-green-700 border border-green-100 px-2 py-1 rounded font-medium">مدى</span>
+                {showApplePay && (
+                  <span className="text-xs bg-gray-900 text-white px-2 py-1 rounded font-medium flex items-center gap-1">
+                    <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-white" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98l-.09.06c-.22.15-2.2 1.28-2.17 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.36 2.77M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+                    </svg>
+                    Apple Pay
+                  </span>
+                )}
+                {showStcPay && (
+                  <span className="text-xs bg-purple-50 text-purple-700 border border-purple-100 px-2 py-1 rounded font-medium">STC Pay</span>
+                )}
+              </div>
+            </div>
+
             <Button
               onClick={handleNext}
               disabled={!effectiveAmount || effectiveAmount < 1}
@@ -224,24 +241,6 @@ export default function DonationModal({ open, onClose, project }: DonationModalP
                   placeholder="example@email.com"
                   dir="ltr"
                 />
-              </div>
-            </div>
-
-            <HumanVerify onVerify={setHumanVerified} />
-
-            {/* Payment methods */}
-            <div className="border border-dashed rounded-xl p-3">
-              <p className="text-xs text-muted-foreground text-center mb-2">طرق الدفع المتاحة عبر ميسر</p>
-              <div className="flex items-center justify-center gap-3 flex-wrap">
-                <span className="text-xs bg-blue-50 text-blue-700 border border-blue-100 px-2 py-1 rounded font-medium">Visa</span>
-                <span className="text-xs bg-blue-50 text-blue-700 border border-blue-100 px-2 py-1 rounded font-medium">Mastercard</span>
-                {settings["moyasar_apple_pay"] === "true" && (
-                  <span className="text-xs bg-gray-900 text-white px-2 py-1 rounded font-medium"> Apple Pay</span>
-                )}
-                {settings["moyasar_stc_pay"] === "true" && (
-                  <span className="text-xs bg-purple-50 text-purple-700 border border-purple-100 px-2 py-1 rounded font-medium">STC Pay</span>
-                )}
-                <span className="text-xs bg-green-50 text-green-700 border border-green-100 px-2 py-1 rounded font-medium">مدى</span>
               </div>
             </div>
 
