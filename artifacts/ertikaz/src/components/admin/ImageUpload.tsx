@@ -28,7 +28,7 @@ export default function ImageUpload({ value, onChange, label = "رفع صورة"
       if (!resp.ok) throw new Error("Failed to get upload URL");
       const { uploadURL, objectPath } = await resp.json();
       await fetch(uploadURL, { method: "PUT", headers: { "Content-Type": file.type }, body: file });
-      const servedUrl = `${API_BASE}/storage/public-objects/${objectPath}`;
+      const servedUrl = `${API_BASE}/storage${objectPath}`;
       onChange(servedUrl);
     } catch (err) {
       setError("فشل رفع الصورة. حاول مجدداً.");

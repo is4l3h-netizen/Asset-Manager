@@ -63,7 +63,7 @@ export default function RichEditor({ value, onChange, placeholder }: RichEditorP
         });
         const { uploadURL, objectPath } = await resp.json();
         await fetch(uploadURL, { method: "PUT", headers: { "Content-Type": file.type }, body: file });
-        const servedUrl = `${API_BASE}/storage/public-objects/${objectPath}`;
+        const servedUrl = `${API_BASE}/storage${objectPath}`;
         editor.chain().focus().setImage({ src: servedUrl, alt: file.name }).run();
       } catch (err) {
         console.error("Image upload failed", err);
