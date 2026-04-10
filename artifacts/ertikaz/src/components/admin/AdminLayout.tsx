@@ -218,6 +218,18 @@ export function AdminLayout({
               <span className="text-sm font-bold text-[#1B2B6B]">{currentLabel}</span>
             </div>
 
+            {/* View website button */}
+            <a
+              href="/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden sm:flex items-center gap-2 px-3 py-1.5 bg-[#f2f3f6] rounded-lg hover:bg-[#1B2B6B] hover:text-white text-slate-600 transition-all group"
+              title="استعراض الموقع العام"
+            >
+              <ExternalLink className="w-4 h-4 text-slate-400 group-hover:text-white transition-colors" />
+              <span className="text-sm font-medium">استعراض الموقع</span>
+            </a>
+
             {/* Support button — desktop */}
             <a
               href="mailto:info@goc.sa"
