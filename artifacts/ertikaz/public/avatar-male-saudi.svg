@@ -1,15 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <rect width="100" height="100" fill="#1B2B6B"/>
-  <!-- Body / Thobe -->
-  <path d="M15 100 Q15 70 50 65 Q85 70 85 100Z" fill="#E8ECF5"/>
-  <!-- Neck -->
-  <rect x="44" y="55" width="12" height="12" rx="2" fill="#C8A87A"/>
-  <!-- Head -->
-  <ellipse cx="50" cy="44" rx="17" ry="18" fill="#C8A87A"/>
-  <!-- Ghitra (white headscarf) -->
-  <ellipse cx="50" cy="31" rx="20" ry="15" fill="#F2F2F2"/>
-  <!-- Ghitra side drape -->
-  <path d="M30 33 Q22 48 28 62 Q35 57 40 48 Q34 41 32 34Z" fill="#F2F2F2"/>
-  <!-- Iqal (black ring) -->
-  <rect x="30" y="24" width="40" height="7" rx="3.5" fill="#111111"/>
+  <!-- Background circle -->
+  <circle cx="50" cy="50" r="50" fill="#D0D8E8"/>
+  <!-- Shoulders / body silhouette -->
+  <path d="M5 100 Q5 68 50 62 Q95 68 95 100Z" fill="#8A9BBC"/>
+  <!-- Head silhouette -->
+  <circle cx="50" cy="38" r="18" fill="#8A9BBC"/>
 </svg>
