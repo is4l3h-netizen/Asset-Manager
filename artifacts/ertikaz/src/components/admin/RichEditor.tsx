@@ -4,8 +4,7 @@ import Image from "@tiptap/extension-image";
 import Link from "@tiptap/extension-link";
 import TextAlign from "@tiptap/extension-text-align";
 import Underline from "@tiptap/extension-underline";
-import { useEffect, useCallback, useRef } from "react";
-import { Button } from "@/components/ui/button";
+import { useEffect, useCallback, useRef, useId } from "react";
 import {
   Bold, Italic, UnderlineIcon, AlignLeft, AlignCenter, AlignRight,
   List, ListOrdered, Link2, Image as ImageIcon, Undo, Redo,
@@ -22,6 +21,8 @@ interface RichEditorProps {
 }
 
 export default function RichEditor({ value, onChange, placeholder }: RichEditorProps) {
+  const imageInputId = useId();
+
   const editor = useEditor({
     extensions: [
       StarterKit,
@@ -48,28 +49,23 @@ export default function RichEditor({ value, onChange, placeholder }: RichEditorP
     }
   }, [value]);
 
-  const uploadImage = useCallback(async () => {
-    const input = document.createElement("input");
-    input.type = "file";
-    input.accept = "image/*";
-    input.onchange = async () => {
-      const file = input.files?.[0];
-      if (!file || !editor) return;
-      try {
-        const resp = await fetch(`${API_BASE}/storage/uploads/request-url`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Authorization": `Bearer ${ADMIN_TOKEN}` },
-          body: JSON.stringify({ name: file.name, size: file.size, contentType: file.type, isPublic: true }),
-        });
-        const { uploadURL, objectPath } = await resp.json();
-        await fetch(uploadURL, { method: "PUT", headers: { "Content-Type": file.type }, body: file });
-        const servedUrl = `${API_BASE}/storage${objectPath}`;
-        editor.chain().focus().setImage({ src: servedUrl, alt: file.name }).run();
-      } catch (err) {
-        console.error("Image upload failed", err);
-      }
-    };
-    input.click();
+  const handleImageFile = useCallback(async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file || !editor) return;
+    try {
+      const resp = await fetch(`${API_BASE}/storage/uploads/request-url`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${ADMIN_TOKEN}` },
+        body: JSON.stringify({ name: file.name, size: file.size, contentType: file.type, isPublic: true }),
+      });
+      const { uploadURL, objectPath } = await resp.json();
+      await fetch(uploadURL, { method: "PUT", headers: { "Content-Type": file.type }, body: file });
+      const servedUrl = `${API_BASE}/storage${objectPath}`;
+      editor.chain().focus().setImage({ src: servedUrl, alt: file.name }).run();
+    } catch (err) {
+      console.error("Image upload failed", err);
+    }
   }, [editor]);
 
   const setLink = useCallback(() => {
@@ -94,6 +90,15 @@ export default function RichEditor({ value, onChange, placeholder }: RichEditorP
 
   return (
     <div className="border rounded-md overflow-hidden">
+      {/* Hidden file input — triggered via label */}
+      <input
+        id={imageInputId}
+        type="file"
+        accept="image/*"
+        className="sr-only"
+        onChange={handleImageFile}
+      />
+
       <div className="flex flex-wrap gap-0.5 p-1.5 border-b bg-muted/40">
         <ToolBtn onClick={() => editor.chain().focus().toggleBold().run()} active={editor.isActive("bold")} title="غامق">
           <Bold size={14} />
@@ -135,9 +140,14 @@ export default function RichEditor({ value, onChange, placeholder }: RichEditorP
         <ToolBtn onClick={setLink} active={editor.isActive("link")} title="إدراج رابط">
           <Link2 size={14} />
         </ToolBtn>
-        <ToolBtn onClick={uploadImage} title="إدراج صورة">
+        {/* Image upload — uses label to avoid programmatic .click() blocking in iframes */}
+        <label
+          htmlFor={imageInputId}
+          title="إدراج صورة"
+          className="p-1.5 rounded transition-colors hover:bg-muted cursor-pointer"
+        >
           <ImageIcon size={14} />
-        </ToolBtn>
+        </label>
         <div className="w-px bg-border mx-1" />
         <ToolBtn onClick={() => editor.chain().focus().undo().run()} title="تراجع">
           <Undo size={14} />

@@ -1505,24 +1505,25 @@ export default function AdminGovernance() {
 
           <div className="space-y-4">
             {/* Drop zone */}
-            <div
-              className="border-2 border-dashed border-border rounded-xl p-8 text-center cursor-pointer hover:border-primary/50 hover:bg-muted/30 transition-colors"
-              onClick={() => fileInputRef.current?.click()}
+            <input
+              id="governance-file-input"
+              ref={fileInputRef}
+              type="file"
+              multiple
+              className="sr-only"
+              accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png"
+              onChange={e => handleFilesSelected(e.target.files)}
+            />
+            <label
+              htmlFor="governance-file-input"
+              className="block border-2 border-dashed border-border rounded-xl p-8 text-center cursor-pointer hover:border-primary/50 hover:bg-muted/30 transition-colors"
               onDragOver={e => e.preventDefault()}
               onDrop={e => { e.preventDefault(); handleFilesSelected(e.dataTransfer.files); }}
             >
               <Upload size={32} className="mx-auto mb-2 text-muted-foreground" />
               <p className="font-semibold text-sm">اسحب الملفات هنا أو انقر للاختيار</p>
               <p className="text-xs text-muted-foreground mt-1">PDF, Word, Excel, PowerPoint, صور</p>
-              <input
-                ref={fileInputRef}
-                type="file"
-                multiple
-                className="hidden"
-                accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png"
-                onChange={e => handleFilesSelected(e.target.files)}
-              />
-            </div>
+            </label>
 
             {/* Upload queue */}
             {uploadItems.length > 0 && (
