@@ -267,18 +267,20 @@ export default function About() {
 
 function MemberCard({ member }: { member: BoardMember }) {
   return (
-    <div className="bg-white rounded-2xl p-6 border border-[hsl(220_18%_90%)] shadow-sm text-center hover:shadow-md hover:border-[hsl(37_66%_47%/0.30)] transition-all">
-      <div className="w-20 h-20 rounded-full overflow-hidden bg-[hsl(220_18%_88%)] mx-auto mb-4 border-2 border-[hsl(37_66%_47%/0.20)]">
+    <div className="bg-white rounded-2xl p-5 border border-[hsl(220_18%_90%)] shadow-sm text-center hover:shadow-md hover:border-[hsl(37_66%_47%/0.35)] hover:-translate-y-0.5 transition-all duration-200">
+      <div className="w-24 h-24 rounded-full overflow-hidden mx-auto mb-4 ring-2 ring-[hsl(37_66%_47%/0.25)] ring-offset-2">
         {member.image ? (
-          <img src={member.image} alt={member.name} className="w-full h-full object-cover" />
+          <img src={member.image} alt={member.name} className="w-full h-full" />
         ) : (
           <div className="w-full h-full flex items-center justify-center bg-[hsl(228_57%_22%)] text-white">
             <Users className="w-8 h-8 opacity-50" />
           </div>
         )}
       </div>
-      <p className="font-black text-[hsl(228_57%_22%)] text-sm mb-1">{member.name}</p>
-      <p className="text-[hsl(220_10%_45%)] text-xs">{member.title}</p>
+      <p className="font-black text-[hsl(228_57%_22%)] text-sm mb-1 leading-snug">{member.name}</p>
+      <span className="inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-[hsl(37_66%_47%/0.12)] text-[hsl(37_66%_35%)]">
+        {member.title}
+      </span>
     </div>
   );
 }
