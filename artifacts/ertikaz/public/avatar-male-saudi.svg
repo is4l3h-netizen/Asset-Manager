@@ -1,41 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
   <defs>
-    <linearGradient id="bgM" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#1B2B6B"/>
-      <stop offset="100%" stop-color="#0D1A3E"/>
+      <stop offset="100%" stop-color="#0A1530"/>
     </linearGradient>
-    <linearGradient id="silM" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#C8973B" stop-opacity="0.25"/>
-      <stop offset="100%" stop-color="#C8973B" stop-opacity="0.10"/>
-    </linearGradient>
-    <clipPath id="circM">
-      <circle cx="50" cy="50" r="50"/>
+    <clipPath id="clip">
+      <circle cx="100" cy="100" r="100"/>
     </clipPath>
   </defs>
 
   <!-- Background -->
-  <circle cx="50" cy="50" r="50" fill="url(#bgM)"/>
+  <circle cx="100" cy="100" r="100" fill="url(#bg)"/>
 
-  <!-- Gold accent ring -->
-  <circle cx="50" cy="50" r="48" fill="none" stroke="#C8973B" stroke-width="1.5" stroke-opacity="0.4"/>
+  <g clip-path="url(#clip)">
+    <!-- Thobe body — wide white shape rising from bottom -->
+    <path d="M10 210 Q10 148 100 136 Q190 148 190 210Z" fill="#E8EDF8"/>
 
-  <g clip-path="url(#circM)">
-    <!-- Shoulders -->
-    <path d="M2 102 Q2 70 50 63 Q98 70 98 102Z" fill="#4A6FA5" fill-opacity="0.9"/>
+    <!-- Neck -->
+    <rect x="88" y="118" width="24" height="22" rx="4" fill="#D4B896"/>
 
     <!-- Head -->
-    <circle cx="50" cy="39" r="17" fill="#4A6FA5" fill-opacity="0.9"/>
+    <ellipse cx="100" cy="102" rx="32" ry="34" fill="#D4B896"/>
 
-    <!-- Ghitra (headscarf) — wider flat shape over head, no features -->
-    <ellipse cx="50" cy="27" rx="20" ry="13" fill="#6B8EC7" fill-opacity="0.85"/>
+    <!-- Ghitra — white fabric, covers top and drapes left -->
+    <!-- Main drape fabric (right side, folded triangle shape) -->
+    <path d="M68 76 Q66 58 100 52 Q134 58 134 76 Q134 94 118 108 Q108 116 100 118 Q90 116 80 108 Q68 96 68 76Z" fill="#F4F4F4"/>
 
-    <!-- Ghitra side drape (left) -->
-    <path d="M30 30 Q22 46 27 60 Q34 55 38 46 Q33 39 31 31Z" fill="#6B8EC7" fill-opacity="0.85"/>
+    <!-- Left drape hanging down shoulder -->
+    <path d="M68 76 Q58 90 58 110 Q60 126 70 132 Q78 122 82 108 Q78 96 70 84Z" fill="#F4F4F4"/>
 
-    <!-- Iqal (black band) -->
-    <rect x="30" y="22" width="40" height="6" rx="3" fill="#0D1A3E" fill-opacity="0.85"/>
+    <!-- Ghitra top fold (slight shadow) -->
+    <path d="M68 76 Q100 68 134 76 Q134 72 100 64 Q66 72 68 76Z" fill="#E0E0E0"/>
 
-    <!-- Subtle gold shimmer on ghitra top -->
-    <ellipse cx="50" cy="24" rx="19" ry="4" fill="#C8973B" fill-opacity="0.12"/>
+    <!-- Iqal — black double ring -->
+    <rect x="65" y="68" width="70" height="10" rx="5" fill="#111111"/>
+    <rect x="68" y="72" width="64" height="4" rx="2" fill="#222222"/>
   </g>
+
+  <!-- Gold rim -->
+  <circle cx="100" cy="100" r="97" fill="none" stroke="#C8973B" stroke-width="3" stroke-opacity="0.6"/>
 </svg>
