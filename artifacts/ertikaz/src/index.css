@@ -270,6 +270,96 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* =============================================
+   ANIMATIONS
+   ============================================= */
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.93); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(-20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+
+.animate-fade-in-up  { animation: fadeInUp   0.45s ease both; }
+.animate-fade-in     { animation: fadeIn     0.35s ease both; }
+.animate-scale-in    { animation: scaleIn    0.35s ease both; }
+.animate-slide-right { animation: slideInRight 0.4s ease both; }
+
+/* Stagger delays */
+.stagger-1 { animation-delay: 0.05s; }
+.stagger-2 { animation-delay: 0.10s; }
+.stagger-3 { animation-delay: 0.15s; }
+.stagger-4 { animation-delay: 0.20s; }
+.stagger-5 { animation-delay: 0.25s; }
+.stagger-6 { animation-delay: 0.30s; }
+.stagger-7 { animation-delay: 0.35s; }
+.stagger-8 { animation-delay: 0.40s; }
+
+/* Page enter transition */
+.page-enter {
+  animation: fadeInUp 0.4s ease both;
+}
+
+/* Gold shimmer button effect */
+.gold-shimmer {
+  background-size: 200% auto;
+  background-image: linear-gradient(
+    to left,
+    hsl(37 66% 47%) 0%,
+    hsl(40 80% 62%) 30%,
+    hsl(37 66% 47%) 60%,
+    hsl(34 60% 40%) 100%
+  );
+  animation: shimmer 3s linear infinite;
+}
+
+/* Section divider */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(to left, transparent, hsl(37 66% 47% / 0.4), transparent);
+  margin: 2rem 0;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar       { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: hsl(220 18% 96%); }
+::-webkit-scrollbar-thumb {
+  background: hsl(228 57% 22% / 0.25);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: hsl(228 57% 22% / 0.45); }
+
+/* Focus ring */
+:focus-visible { outline: 2px solid hsl(37 66% 47%); outline-offset: 2px; }
+
+/* Text selection */
+::selection { background: hsl(37 66% 47% / 0.25); color: hsl(228 57% 18%); }
+
+/* Prevent horizontal overflow */
+body { overflow-x: hidden; }
+
+/* Smooth scroll */
+html { scroll-behavior: smooth; }
+
 @layer utilities {
   input[type="search"]::-webkit-search-cancel-button {
     @apply hidden;

@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { openai } from "@workspace/integrations-openai-ai-server";
+import { streamGeminiText, isGeminiConfigured } from "@workspace/integrations-openai-ai-server/gemini";
 import { db } from "@workspace/db";
 import { siteSettingsTable, governanceSectionsTable, governanceFilesTable } from "@workspace/db/schema";
 import { eq, and, asc, desc } from "drizzle-orm";
@@ -220,6 +220,16 @@ for (const [key, tmpl] of Object.entries(DOC_TEMPLATES)) {
   DOC_GROUPS[tmpl.group].push(key);
 }
 
+// ─── GET AI status ────────────────────────────────────────────────
+router.get("/governance/ai-status", (_req, res) => {
+  const model = process.env.GEMINI_MODEL || "gemini-2.0-flash";
+  res.json({
+    configured: isGeminiConfigured(),
+    provider: "gemini",
+    model,
+  });
+});
+
 // ─── GET doc types list ───────────────────────────────────────────
 router.get("/governance/ai-doc-types", (_req, res) => {
   const types = Object.entries(DOC_TEMPLATES).map(([key, val]) => ({
@@ -252,19 +262,8 @@ router.post("/governance/ai-generate", async (req, res) => {
     res.setHeader("Cache-Control", "no-cache");
     res.setHeader("Connection", "keep-alive");
 
-    const stream = await openai.chat.completions.create({
-      model: "gpt-5.2",
-      max_completion_tokens: 8192,
-      messages: [
-        { role: "system", content: systemPrompt },
-        { role: "user", content: userPrompt },
-      ],
-      stream: true,
-    });
-
-    for await (const chunk of stream) {
-      const content = chunk.choices[0]?.delta?.content;
-      if (content) res.write(`data: ${JSON.stringify({ content })}\n\n`);
+    for await (const chunk of streamGeminiText(userPrompt, { systemPrompt, maxTokens: 8192 })) {
+      res.write(`data: ${JSON.stringify({ content: chunk })}\n\n`);
     }
 
     res.write(`data: ${JSON.stringify({ done: true })}\n\n`);
