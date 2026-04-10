@@ -1,8 +1,34 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <!-- Background circle -->
-  <circle cx="50" cy="50" r="50" fill="#D0D8E8"/>
-  <!-- Shoulders / body silhouette -->
-  <path d="M5 100 Q5 68 50 62 Q95 68 95 100Z" fill="#8A9BBC"/>
-  <!-- Hijab + head silhouette (one merged shape) -->
-  <path d="M50 16 Q72 16 76 36 Q80 52 72 60 Q62 66 50 66 Q38 66 28 60 Q20 52 24 36 Q28 16 50 16Z" fill="#8A9BBC"/>
+  <defs>
+    <linearGradient id="bgF" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1B2B6B"/>
+      <stop offset="100%" stop-color="#0D1A3E"/>
+    </linearGradient>
+    <clipPath id="circF">
+      <circle cx="50" cy="50" r="50"/>
+    </clipPath>
+  </defs>
+
+  <!-- Background -->
+  <circle cx="50" cy="50" r="50" fill="url(#bgF)"/>
+
+  <!-- Gold accent ring -->
+  <circle cx="50" cy="50" r="48" fill="none" stroke="#C8973B" stroke-width="1.5" stroke-opacity="0.4"/>
+
+  <g clip-path="url(#circF)">
+    <!-- Abaya shoulders -->
+    <path d="M2 102 Q2 70 50 63 Q98 70 98 102Z" fill="#2A3F7E" fill-opacity="0.95"/>
+
+    <!-- Face oval (silhouette, no features) -->
+    <ellipse cx="50" cy="44" rx="13" ry="15" fill="#4A6FA5" fill-opacity="0.9"/>
+
+    <!-- Hijab outer — full rounded draping shape -->
+    <path d="M24 44 Q24 22 50 18 Q76 22 76 44 Q76 66 62 72 Q50 76 38 72 Q24 66 24 44Z" fill="#3558A0" fill-opacity="0.9"/>
+
+    <!-- Face oval on top of hijab -->
+    <ellipse cx="50" cy="44" rx="13" ry="15" fill="#4A6FA5" fill-opacity="0.9"/>
+
+    <!-- Subtle gold shimmer on hijab top -->
+    <ellipse cx="50" cy="22" rx="18" ry="5" fill="#C8973B" fill-opacity="0.12"/>
+  </g>
 </svg>
