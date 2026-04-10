@@ -1,28 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <!-- Background -->
   <rect width="100" height="100" fill="#2A3F7E"/>
   <!-- Abaya body -->
-  <path d="M18 100 Q18 72 50 68 Q82 72 82 100Z" fill="#0D1A3E"/>
-  <!-- Neck -->
-  <rect x="44" y="56" width="12" height="13" rx="3" fill="#C8A882"/>
-  <!-- Face -->
-  <ellipse cx="50" cy="47" rx="15" ry="16" fill="#C8A882"/>
+  <path d="M15 100 Q15 70 50 65 Q85 70 85 100Z" fill="#0D1731"/>
+  <!-- Head / face area -->
+  <ellipse cx="50" cy="46" rx="14" ry="15" fill="#C8A87A"/>
   <!-- Hijab outer shape -->
-  <path d="M22 48 Q22 28 50 24 Q78 28 78 48 Q78 70 64 76 Q50 80 36 76 Q22 70 22 48Z" fill="#152352"/>
-  <!-- Hijab inner (frame around face) -->
-  <ellipse cx="50" cy="47" rx="17" ry="20" fill="#1B2E6B"/>
-  <!-- Face again on top -->
-  <ellipse cx="50" cy="47" rx="14" ry="15" fill="#C8A882"/>
-  <!-- Hijab top highlight -->
-  <path d="M34 30 Q50 24 66 30" stroke="#223380" stroke-width="3" stroke-linecap="round" fill="none"/>
-  <!-- Eyes (flat) -->
-  <circle cx="44" cy="46" r="2" fill="#2C1810"/>
-  <circle cx="56" cy="46" r="2" fill="#2C1810"/>
-  <!-- Eyelashes (flat lines above eyes) -->
-  <rect x="41" y="41.5" width="7" height="1.8" rx="0.9" fill="#2C1810"/>
-  <rect x="52" y="41.5" width="7" height="1.8" rx="0.9" fill="#2C1810"/>
-  <!-- Mouth -->
-  <rect x="46" y="54" width="8" height="2" rx="1" fill="#B07060"/>
-  <!-- Abaya neckline -->
-  <path d="M42 68 Q50 73 58 68" stroke="#0A1530" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M22 46 Q22 24 50 20 Q78 24 78 46 Q78 68 64 74 Q50 78 36 74 Q22 68 22 46Z" fill="#14235A"/>
+  <!-- Hijab inner oval (face frame) -->
+  <ellipse cx="50" cy="46" rx="16" ry="18" fill="#1B2E6B"/>
+  <!-- Face on top -->
+  <ellipse cx="50" cy="46" rx="13" ry="14" fill="#C8A87A"/>
 </svg>

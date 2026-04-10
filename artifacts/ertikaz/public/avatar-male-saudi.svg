@@ -1,28 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <!-- Background -->
   <rect width="100" height="100" fill="#1B2B6B"/>
   <!-- Body / Thobe -->
-  <path d="M20 100 Q20 72 50 68 Q80 72 80 100Z" fill="#EAEEF8"/>
+  <path d="M15 100 Q15 70 50 65 Q85 70 85 100Z" fill="#E8ECF5"/>
   <!-- Neck -->
-  <rect x="44" y="56" width="12" height="14" rx="3" fill="#C8A882"/>
+  <rect x="44" y="55" width="12" height="12" rx="2" fill="#C8A87A"/>
   <!-- Head -->
-  <ellipse cx="50" cy="46" rx="18" ry="19" fill="#C8A882"/>
-  <!-- Ghitra (headscarf) base — white -->
-  <ellipse cx="50" cy="32" rx="20" ry="16" fill="#F5F5F5"/>
+  <ellipse cx="50" cy="44" rx="17" ry="18" fill="#C8A87A"/>
+  <!-- Ghitra (white headscarf) -->
+  <ellipse cx="50" cy="31" rx="20" ry="15" fill="#F2F2F2"/>
   <!-- Ghitra side drape -->
-  <path d="M30 35 Q24 50 30 62 Q36 58 40 50 Q34 44 32 36Z" fill="#F5F5F5"/>
+  <path d="M30 33 Q22 48 28 62 Q35 57 40 48 Q34 41 32 34Z" fill="#F2F2F2"/>
   <!-- Iqal (black ring) -->
-  <rect x="31" y="26" width="38" height="8" rx="4" fill="#1A1A1A"/>
-  <!-- Ghitra top under iqal -->
-  <ellipse cx="50" cy="27" rx="17" ry="7" fill="#F0F0F0"/>
-  <!-- Face: eyes (flat dots) -->
-  <circle cx="44" cy="46" r="2.2" fill="#2C1810"/>
-  <circle cx="56" cy="46" r="2.2" fill="#2C1810"/>
-  <!-- Eyebrows (flat lines) -->
-  <rect x="41" y="41" width="7" height="1.8" rx="0.9" fill="#5C3D2E"/>
-  <rect x="52" y="41" width="7" height="1.8" rx="0.9" fill="#5C3D2E"/>
-  <!-- Mouth (flat) -->
-  <rect x="46" y="54" width="8" height="2" rx="1" fill="#A06040"/>
-  <!-- Thobe collar line -->
-  <path d="M44 68 L50 74 L56 68" stroke="#C8D0E8" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="30" y="24" width="40" height="7" rx="3.5" fill="#111111"/>
 </svg>
