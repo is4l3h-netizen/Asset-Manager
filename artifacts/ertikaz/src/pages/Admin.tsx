@@ -174,7 +174,7 @@ export default function Admin() {
       onTabChange={setActiveTab}
       onLogout={handleLogout}
     >
-      {activeTab === "dashboard" && <DashboardOverview />}
+      {activeTab === "dashboard" && <DashboardOverview onNavigate={setActiveTab} />}
       {activeTab === "projects" && <ProjectsAdmin />}
       {activeTab === "news" && <NewsAdmin />}
       {activeTab === "governance" && <AdminGovernance />}
@@ -189,7 +189,7 @@ export default function Admin() {
   );
 }
 
-function DashboardOverview() {
+function DashboardOverview({ onNavigate }: { onNavigate: (tab: string) => void }) {
   const { data: stats } = useGetImpactStats();
   const { data: projectStatus } = useGetProjectsByStatus();
   const { data: health } = useHealthCheck();
@@ -418,13 +418,14 @@ function DashboardOverview() {
             </div>
             <div className="space-y-3">
               {[
-                { label: "مراجعة الرسائل الواردة", sub: "لديك رسائل جديدة للمراجعة", border: "#ba1a1a", icon: Mail },
-                { label: "موافقة طلبات التطوع", sub: "طلبات بانتظار الموافقة", border: "#001356", icon: HeartHandshake },
-                { label: "تحديث الشراكات", sub: "مراجعة قائمة الشركاء والداعمين", border: "#036d36", icon: Building2 },
+                { label: "مراجعة الرسائل الواردة", sub: "لديك رسائل جديدة للمراجعة", border: "#ba1a1a", icon: Mail, tab: "contact" },
+                { label: "موافقة طلبات التطوع", sub: "طلبات بانتظار الموافقة", border: "#001356", icon: HeartHandshake, tab: "volunteers" },
+                { label: "تحديث الشراكات", sub: "مراجعة قائمة الشركاء والداعمين", border: "#036d36", icon: Building2, tab: "partners" },
               ].map(alert => (
-                <div
+                <button
                   key={alert.label}
-                  className="p-4 bg-[#f2f3f6] rounded-xl border-r-4 cursor-pointer hover:bg-[#e7e8eb] transition-colors"
+                  onClick={() => onNavigate(alert.tab)}
+                  className="w-full text-right p-4 bg-[#f2f3f6] rounded-xl border-r-4 cursor-pointer hover:bg-[#e7e8eb] active:scale-[0.98] transition-all"
                   style={{ borderRightColor: alert.border }}
                 >
                   <div className="flex gap-3">
@@ -434,7 +435,7 @@ function DashboardOverview() {
                       <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">{alert.sub}</p>
                     </div>
                   </div>
-                </div>
+                </button>
               ))}
             </div>
           </div>
