@@ -589,7 +589,7 @@ export default function AdminSettings() {
         <div className="space-y-6 max-w-3xl">
           <AdminCard icon={<Search className="w-5 h-5" />} title="تحسين محركات البحث">
             <div className="space-y-5">
-              <SF label="قالب عنوان الصفحة" keyName="seo_title_template" settings={settings} onChange={update} placeholder="%s | ارتكاز للمخاطر والأزمات" />
+              <SF label="قالب عنوان الصفحة" keyName="seo_title_template" settings={settings} onChange={update} placeholder="%s | ارتكاز لإدارة المخاطر والأزمات" />
               <SF label="صورة المشاركة الافتراضية (OG Image)" keyName="seo_og_image" settings={settings} onChange={update} placeholder="https://..." />
               <ToggleRow
                 label="تفعيل خريطة الموقع (sitemap.xml)"

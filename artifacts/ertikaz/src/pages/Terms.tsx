@@ -8,7 +8,7 @@ export default function Terms() {
 
   const content = settings["terms_of_use_content"] || "";
   const updatedAt = settings["terms_of_use_updated"] || "";
-  const siteName = settings["site_name"] || "ارتكاز للمخاطر والأزمات";
+  const siteName = settings["site_name"] || "ارتكاز لإدارة المخاطر والأزمات";
 
   return (
     <div className="min-h-screen bg-[#F2F3F6]" dir="rtl">

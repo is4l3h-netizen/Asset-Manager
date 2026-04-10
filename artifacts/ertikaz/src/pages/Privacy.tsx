@@ -8,7 +8,7 @@ export default function Privacy() {
 
   const content = settings["privacy_policy_content"] || "";
   const updatedAt = settings["privacy_policy_updated"] || "";
-  const siteName = settings["site_name"] || "ارتكاز للمخاطر والأزمات";
+  const siteName = settings["site_name"] || "ارتكاز لإدارة المخاطر والأزمات";
 
   return (
     <div className="min-h-screen bg-[#F2F3F6]" dir="rtl">

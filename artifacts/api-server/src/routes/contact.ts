@@ -87,7 +87,7 @@ router.post("/contact/messages/:id/reply", requireAdminAuth, async (req, res): P
       tls: { rejectUnauthorized: false },
     });
 
-    const fromName = cfg.site_name || "ارتكاز للمخاطر والأزمات";
+    const fromName = cfg.site_name || "ارتكاز لإدارة المخاطر والأزمات";
     const fromEmail = cfg.smtp_from || cfg.smtp_user;
 
     await transporter.sendMail({
