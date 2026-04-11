@@ -128,6 +128,12 @@ export default function AdminGovernance() {
   const aiOutputRef = useRef<HTMLTextAreaElement>(null);
   const [logoBase64, setLogoBase64] = useState<string>("");
 
+  // Custom / free-title mode
+  const [customMode, setCustomMode] = useState(false);
+  const [customTitle, setCustomTitle] = useState("");
+  const [customDesc, setCustomDesc] = useState("");
+  const [customSection, setCustomSection] = useState("");
+
   // Batch mode
   const [batchMode, setBatchMode] = useState(false);
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set());
@@ -216,6 +222,47 @@ export default function AdminGovernance() {
       method: "POST",
       headers: { "Content-Type": "application/json", "Authorization": `Bearer ${ADMIN_TOKEN}` },
       body: JSON.stringify({ docType, extraContext: extraCtx }),
+    });
+    if (!res.body) throw new Error("No stream");
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = "";
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      const lines = buffer.split("\n\n");
+      buffer = lines.pop() || "";
+      for (const line of lines) {
+        if (!line.startsWith("data: ")) continue;
+        try {
+          const data = JSON.parse(line.slice(6));
+          if (data.content) onChunk(data.content);
+          if (data.done || data.error) break;
+        } catch {}
+      }
+    }
+  };
+
+  // ─── Custom free-title streaming helper ──────────────────────────
+  const streamDocCustom = async (onChunk: (t: string) => void): Promise<void> => {
+    const extraCtx = [
+      lh.orgName && `اسم الجمعية: ${lh.orgName}`,
+      lh.tagline && `الشعار الفرعي: ${lh.tagline}`,
+      lh.regNumber && `رقم التسجيل: ${lh.regNumber}`,
+      lh.licenseNumber && `رقم ترخيص جمع التبرعات: ${lh.licenseNumber}`,
+      lh.phone && `الهاتف: ${lh.phone}`,
+      lh.email && `البريد الإلكتروني: ${lh.email}`,
+      lh.address && `العنوان: ${lh.address}`,
+      lh.city && `المدينة: ${lh.city}`,
+      lh.website && `الموقع الإلكتروني: ${lh.website}`,
+      aiContext && `ملاحظات إضافية: ${aiContext}`,
+    ].filter(Boolean).join("\n");
+
+    const res = await fetch(`${API_BASE}/governance/ai-generate-custom`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": `Bearer ${ADMIN_TOKEN}` },
+      body: JSON.stringify({ title: customTitle, description: customDesc, extraContext: extraCtx }),
     });
     if (!res.body) throw new Error("No stream");
     const reader = res.body.getReader();
@@ -537,6 +584,23 @@ export default function AdminGovernance() {
   };
 
   const generateDoc = async () => {
+    if (customMode) {
+      if (!customTitle.trim()) {
+        toast({ title: "أدخل عنوان الوثيقة أولاً", variant: "destructive" });
+        return;
+      }
+      setAiGenerating(true);
+      setAiOutput("");
+      setUploadedUrl("");
+      try {
+        await streamDocCustom(chunk => setAiOutput(prev => prev + chunk));
+      } catch {
+        toast({ title: "فشل التوليد — تحقق من الاتصال", variant: "destructive" });
+      } finally {
+        setAiGenerating(false);
+      }
+      return;
+    }
     if (!aiDocType) return;
     setAiGenerating(true);
     setAiOutput("");
@@ -964,11 +1028,15 @@ export default function AdminGovernance() {
             {/* Mode toggle */}
             <div className="flex items-center gap-1 border border-slate-200 bg-white overflow-hidden" style={{ borderRadius: "0.25rem" }}>
               <button
-                onClick={() => setBatchMode(false)}
-                className={`px-3 py-1 text-xs font-bold transition-colors ${!batchMode ? "bg-[#1B2B6B] text-white" : "text-slate-500 hover:text-slate-700"}`}
-              >وثيقة واحدة</button>
+                onClick={() => { setBatchMode(false); setCustomMode(false); setAiOutput(""); setUploadedUrl(""); }}
+                className={`px-3 py-1 text-xs font-bold transition-colors ${!batchMode && !customMode ? "bg-[#1B2B6B] text-white" : "text-slate-500 hover:text-slate-700"}`}
+              >من القوالب</button>
               <button
-                onClick={() => setBatchMode(true)}
+                onClick={() => { setCustomMode(true); setBatchMode(false); setAiOutput(""); setUploadedUrl(""); }}
+                className={`flex items-center gap-1 px-3 py-1 text-xs font-bold transition-colors ${customMode ? "bg-[#C8973B] text-white" : "text-slate-500 hover:text-slate-700"}`}
+              ><Pencil size={11} /> كتابة حرة</button>
+              <button
+                onClick={() => { setBatchMode(true); setCustomMode(false); setAiOutput(""); setUploadedUrl(""); }}
                 className={`flex items-center gap-1 px-3 py-1 text-xs font-bold transition-colors ${batchMode ? "bg-[#1B2B6B] text-white" : "text-slate-500 hover:text-slate-700"}`}
               ><Layers size={11} /> دفعة</button>
             </div>
@@ -1055,8 +1123,144 @@ export default function AdminGovernance() {
                 style={{ borderRadius: "0.25rem" }} dir="rtl" />
             </div>
 
+            {/* ══════════════ CUSTOM / FREE-TITLE MODE ══════════════ */}
+            {customMode && !batchMode && (
+              <div className="space-y-4">
+                <div className="flex items-center gap-2 py-2 px-3 bg-[#C8973B]/8 border border-[#C8973B]/20" style={{ borderRadius: "0.25rem" }}>
+                  <Pencil size={13} className="text-[#C8973B] shrink-0" />
+                  <p className="text-xs text-[#7a5a1e] leading-relaxed">
+                    اكتب عنوان الوثيقة التي تريد توليدها، والذكاء الاصطناعي سيعدّ لك وثيقة رسمية متكاملة.
+                  </p>
+                </div>
+
+                <div className="space-y-1.5">
+                  <Label className="text-xs font-bold text-[#1B2B6B]">
+                    عنوان الوثيقة <span className="text-red-500">*</span>
+                  </Label>
+                  <input
+                    value={customTitle}
+                    onChange={e => setCustomTitle(e.target.value)}
+                    placeholder="مثال: سياسة حماية البيانات الشخصية، أو لائحة المستفيدين..."
+                    dir="rtl"
+                    className="w-full text-sm border border-slate-200 px-3 py-2.5 focus:outline-none focus:border-[#1B2B6B]/60 bg-white"
+                    style={{ borderRadius: "0.25rem" }}
+                    onKeyDown={e => { if (e.key === "Enter" && customTitle.trim()) generateDoc(); }}
+                  />
+                </div>
+
+                <div className="space-y-1.5">
+                  <Label className="text-xs font-bold text-[#1B2B6B]">
+                    وصف مختصر <span className="font-normal text-muted-foreground">(اختياري — يساعد الذكاء الاصطناعي على التخصيص)</span>
+                  </Label>
+                  <textarea
+                    value={customDesc}
+                    onChange={e => setCustomDesc(e.target.value)}
+                    placeholder="مثال: تغطي هذه الوثيقة آليات جمع البيانات واستخدامها وحفظها والتصرف فيها وفق نظام حماية البيانات الشخصية السعودي..."
+                    rows={3}
+                    dir="rtl"
+                    className="w-full text-sm border border-slate-200 px-3 py-2 resize-none focus:outline-none focus:border-[#1B2B6B]/50"
+                    style={{ borderRadius: "0.25rem" }}
+                  />
+                </div>
+
+                <div className="space-y-1.5">
+                  <Label className="text-xs font-bold text-[#1B2B6B]">
+                    القسم في أدلة الحوكمة <span className="font-normal text-muted-foreground">(اختياري)</span>
+                  </Label>
+                  <input
+                    value={customSection}
+                    onChange={e => setCustomSection(e.target.value)}
+                    placeholder="مثال: السياسات المؤسسية — تُحفظ في «وثائق أخرى» إذا تُرك فارغاً"
+                    dir="rtl"
+                    className="w-full text-sm border border-slate-200 px-3 py-2.5 focus:outline-none focus:border-[#1B2B6B]/60 bg-white"
+                    style={{ borderRadius: "0.25rem" }}
+                  />
+                </div>
+
+                <div className="flex items-center gap-3 flex-wrap">
+                  <Button
+                    onClick={generateDoc}
+                    disabled={aiGenerating || !customTitle.trim()}
+                    className="gap-2 bg-[#C8973B] hover:bg-[#b8872b] text-white"
+                  >
+                    {aiGenerating
+                      ? <><Loader2 size={14} className="animate-spin" /> جاري الكتابة...</>
+                      : <><Sparkles size={14} /> توليد: {customTitle.trim() || "أدخل العنوان"}</>}
+                  </Button>
+                  {aiOutput && !aiGenerating && (
+                    <Button variant="ghost" size="sm" onClick={() => { setAiOutput(""); setUploadedUrl(""); }} className="gap-1 text-muted-foreground">
+                      <RotateCcw size={13} /> مسح
+                    </Button>
+                  )}
+                </div>
+
+                {(aiOutput || aiGenerating) && (
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between gap-2 flex-wrap">
+                      <Label className="text-xs font-bold text-[#1B2B6B]">
+                        {aiGenerating ? "جاري التوليد..." : `الوثيقة المُولَّدة — ${customTitle}`}
+                      </Label>
+                      {aiOutput && !aiGenerating && (
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                          <Button variant="ghost" size="sm" onClick={copyOutput} className="gap-1 text-xs h-7 px-2">
+                            {aiCopied ? <><CheckCheck size={12} className="text-green-500" /> تم النسخ</> : <><Copy size={12} /> نسخ</>}
+                          </Button>
+                          <div className="w-px h-4 bg-slate-200" />
+                          <button onClick={downloadDocx}
+                            className="flex items-center gap-1 text-xs h-7 px-2.5 border border-[#1B2B6B]/20 hover:bg-[#1B2B6B]/5 text-[#1B2B6B] font-semibold transition-colors"
+                            style={{ borderRadius: "0.25rem" }}>
+                            <FileDown size={11} /> DOCX
+                          </button>
+                          <button onClick={downloadPdf}
+                            className="flex items-center gap-1 text-xs h-7 px-2.5 border border-[#C8973B]/30 hover:bg-[#C8973B]/5 text-[#C8973B] font-semibold transition-colors"
+                            style={{ borderRadius: "0.25rem" }}>
+                            <FileDown size={11} /> PDF
+                          </button>
+                          <div className="w-px h-4 bg-slate-200" />
+                          {uploadedUrl ? (
+                            <a href={uploadedUrl} target="_blank" rel="noreferrer"
+                              className="flex items-center gap-1 text-xs h-7 px-2.5 bg-green-600 text-white font-bold transition-colors"
+                              style={{ borderRadius: "0.25rem" }}>
+                              <Check size={11} /> تم الرفع — عرض
+                            </a>
+                          ) : (
+                            <button
+                              onClick={() => approveAndUpload(aiOutput, "custom", customTitle, customSection || "وثائق أخرى")}
+                              disabled={uploading}
+                              className="flex items-center gap-1 text-xs h-7 px-2.5 bg-[#C8973B] text-white font-bold hover:bg-[#b8872b] transition-colors disabled:opacity-60"
+                              style={{ borderRadius: "0.25rem" }}>
+                              {uploading ? <Loader2 size={11} className="animate-spin" /> : <CloudUpload size={11} />}
+                              {uploading ? "جاري الرفع..." : "اعتماد ورفع"}
+                            </button>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                    <div className="relative">
+                      <textarea ref={aiOutputRef} value={aiOutput} onChange={e => setAiOutput(e.target.value)}
+                        rows={20} dir="rtl" readOnly={aiGenerating}
+                        placeholder={aiGenerating ? "جاري التوليد..." : ""}
+                        className="w-full text-sm border border-slate-200 bg-[#faf9fe] px-4 py-3 leading-relaxed focus:outline-none focus:border-[#1B2B6B]/40 resize-y font-mono"
+                        style={{ borderRadius: "0.25rem" }} />
+                      {aiGenerating && (
+                        <div className="absolute bottom-3 left-3 flex items-center gap-1.5 text-xs text-[#1B2B6B]/60">
+                          <span className="w-1.5 h-1.5 bg-[#C8973B] rounded-full animate-pulse inline-block" />
+                          الذكاء الاصطناعي يكتب...
+                        </div>
+                      )}
+                    </div>
+                    {aiOutput && !aiGenerating && (
+                      <p className="text-[11px] text-muted-foreground">
+                        يمكنك تعديل النص مباشرةً — ثم اضغط <strong>اعتماد ورفع</strong> لحفظه في أدلة الحوكمة تلقائياً.
+                      </p>
+                    )}
+                  </div>
+                )}
+              </div>
+            )}
+
             {/* ══════════════ SINGLE MODE ══════════════ */}
-            {!batchMode && (<>
+            {!batchMode && !customMode && (<>
               <div className="space-y-2">
                 <Label className="text-xs font-bold text-[#1B2B6B]">نوع الوثيقة</Label>
                 <div className="space-y-3">

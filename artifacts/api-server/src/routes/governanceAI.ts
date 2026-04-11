@@ -294,18 +294,101 @@ router.post("/governance/ai-generate", async (req, res) => {
   }
 });
 
+// ─── POST custom free-title doc generate (SSE streaming) ──────────
+router.post("/governance/ai-generate-custom", async (req, res) => {
+  try {
+    const { title, description, extraContext } = req.body as {
+      title: string;
+      description?: string;
+      extraContext?: string;
+    };
+
+    if (!title?.trim()) {
+      res.status(400).json({ error: "عنوان الوثيقة مطلوب" });
+      return;
+    }
+
+    const geminiConfig = await getGeminiConfig();
+    const orgRows = await db.select().from(siteSettingsTable).where(eq(siteSettingsTable.key, "org_name"));
+    const orgName = orgRows[0]?.value || "جمعية ارتكاز لإدارة المخاطر والأزمات";
+    const systemPrompt = buildSystemPrompt(orgName);
+
+    const parts = [
+      `اكتب وثيقة رسمية مؤسسية متكاملة بعنوان: "${title}"`,
+      description ? `نطاق الوثيقة وأهدافها: ${description}` : "",
+      extraContext ? `بيانات الجمعية:\n${extraContext}` : "",
+      `الوثيقة يجب أن تكون شاملة ومنظّمة بمواد وبنود وقابلة للاستخدام المباشر.`,
+    ].filter(Boolean).join("\n\n");
+
+    res.setHeader("Content-Type", "text/event-stream");
+    res.setHeader("Cache-Control", "no-cache");
+    res.setHeader("Connection", "keep-alive");
+
+    for await (const chunk of streamGeminiText(parts, {
+      systemPrompt,
+      maxTokens: 8192,
+      apiKey: geminiConfig.apiKey,
+      model: geminiConfig.model,
+    })) {
+      res.write(`data: ${JSON.stringify({ content: chunk })}\n\n`);
+    }
+
+    res.write(`data: ${JSON.stringify({ done: true })}\n\n`);
+    res.end();
+  } catch (err) {
+    console.error("Custom governance AI error:", err);
+    if (!res.headersSent) {
+      res.status(500).json({ error: "حدث خطأ أثناء التوليد" });
+    } else {
+      res.write(`data: ${JSON.stringify({ error: "حدث خطأ أثناء التوليد" })}\n\n`);
+      res.end();
+    }
+  }
+});
+
 // ─── POST link uploaded doc to governance section ─────────────────
 router.post("/governance/ai-link", async (req, res) => {
   try {
-    const { docType, fileUrl, title, year } = req.body as {
-      docType: string;
+    const { docType, fileUrl, title, year, sectionName: customSection } = req.body as {
+      docType?: string;
       fileUrl: string;
       title?: string;
       year?: number;
+      sectionName?: string;
     };
 
-    if (!docType || !fileUrl) {
+    if (!fileUrl) {
       res.status(400).json({ error: "بيانات ناقصة" });
+      return;
+    }
+
+    // Custom doc (free-title) — uses sectionName directly, no template lookup
+    if (!docType || docType === "custom") {
+      if (!title) {
+        res.status(400).json({ error: "العنوان مطلوب للوثائق الحرة" });
+        return;
+      }
+      const targetYear = year ?? new Date().getFullYear();
+      const sectionName = customSection || "وثائق أخرى";
+      const existingSections = await db
+        .select()
+        .from(governanceSectionsTable)
+        .where(eq(governanceSectionsTable.year, targetYear))
+        .orderBy(asc(governanceSectionsTable.sortOrder));
+
+      let section = existingSections.find(s => s.name === sectionName);
+      if (!section) {
+        const [created] = await db.insert(governanceSectionsTable).values({
+          year: targetYear, name: sectionName,
+          description: `${sectionName} — ${targetYear}`,
+          sortOrder: existingSections.length,
+        }).returning();
+        section = created;
+      }
+      const [file] = await db.insert(governanceFilesTable).values({
+        sectionId: section!.id, title, fileUrl, fileType: "pdf", sortOrder: 0,
+      }).returning();
+      res.json({ section, file });
       return;
     }
 
