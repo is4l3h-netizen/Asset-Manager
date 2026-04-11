@@ -4,7 +4,7 @@ import {
   Mail, Users, Settings,
   Shield, ExternalLink, Menu, X, LogOut,
   HeartHandshake, HandCoins, Bell,
-  Search, Anchor, LifeBuoy, Building2
+  Search, Anchor, LifeBuoy, Building2, UserCheck
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
@@ -28,6 +28,7 @@ const NAV_GROUPS: { label?: string; items: NavItem[] }[] = [
       { icon: Briefcase, label: "المشاريع والمبادرات", value: "projects" },
       { icon: FileText, label: "المركز الإعلامي", value: "news" },
       { icon: FolderOpen, label: "الحوكمة والشفافية", value: "governance" },
+      { icon: UserCheck, label: "أعضاء مجلس الإدارة", value: "board-members" },
       { icon: Building2, label: "الشركاء والداعمون", value: "partners" },
       { icon: Anchor, label: "مجالات العمل", value: "program-areas" },
     ],

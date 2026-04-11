@@ -1,12 +1,24 @@
 import { Link } from "wouter";
-import { Target, Eye, Heart, BookOpen, Users, Star, ChevronLeft, CheckCircle2, Building2, Award } from "lucide-react";
+import { Target, Eye, Heart, BookOpen, Users, Star, ChevronLeft, CheckCircle2, Building2, Award, Linkedin, Twitter } from "lucide-react";
 import { useSiteSettings } from "@/hooks/useSiteSettings";
+import { useQuery } from "@tanstack/react-query";
+
+const API_BASE = import.meta.env.BASE_URL + "api";
 
 interface BoardMember {
-  id?: string;
+  id: number;
   name: string;
+  nameEn?: string | null;
   title: string;
-  image?: string;
+  titleEn?: string | null;
+  bio?: string | null;
+  imageUrl?: string | null;
+  email?: string | null;
+  linkedin?: string | null;
+  twitter?: string | null;
+  category: string;
+  sortOrder: number;
+  active: boolean;
 }
 
 export default function About() {
@@ -30,13 +42,17 @@ export default function About() {
   const chairmanMessage = settings["about_chairman_message"] || "بسم الله الرحمن الرحيم، والصلاة والسلام على أشرف الأنبياء والمرسلين،\n\nإن الوقوف على مفترق الطريق بين الخطر والأمان، هو المكان الذي تختار فيه الأمم مصيرها؛ فالمجتمعات التي تُدرك طبيعة المخاطر وتُحسن التعامل معها، هي وحدها القادرة على تحويل الأزمات إلى فرص، والتحديات إلى منطلقات للنهوض.\n\nفي ظل ما تشهده المملكة العربية السعودية من مسيرة تحوّل نوعية في إطار رؤية 2030، التي تستهدف بناء مجتمع آمن واعٍ ومتماسك، وتنويع الاقتصاد الوطني وتعزيز جودة حياة المواطن — جاءت جمعية ارتكاز لإدارة المخاطر والأزمات امتداداً طبيعياً لهذا التوجه الوطني الاستراتيجي، ورافداً أصيلاً للمنظومة الوطنية لتحقيق الأمن المجتمعي والمؤسسي.\n\nإننا في ارتكاز نؤمن أن إدارة المخاطر ليست استجابةً للطوارئ بقدر ما هي منهجية تفكير وثقافة مؤسسية متجذّرة. من هذا الإيمان، نعمل على تأهيل الكوادر الوطنية، ونشر الوعي المعرفي في القطاعين العام والخاص، وبناء شراكات استراتيجية تُعزّز قدرات الوطن في مواجهة المتغيرات.\n\nنحن هنا لأن المستقبل يستحق الاستعداد.";
   const chairmanImage = settings["about_chairman_image"] || "";
 
-  const boardMembersRaw = settings["about_board_members"] || "[]";
-  const teamMembersRaw = settings["about_team_members"] || "[]";
+  const { data: allMembers = [] } = useQuery<BoardMember[]>({
+    queryKey: ["/api/board-members", "active"],
+    queryFn: async () => {
+      const r = await fetch(`${API_BASE}/board-members?active=true`);
+      if (!r.ok) return [];
+      return r.json();
+    },
+  });
 
-  let boardMembers: BoardMember[] = [];
-  let teamMembers: BoardMember[] = [];
-  try { boardMembers = JSON.parse(boardMembersRaw); } catch {}
-  try { teamMembers = JSON.parse(teamMembersRaw); } catch {}
+  const boardMembers = allMembers.filter(m => m.category === "board");
+  const teamMembers = allMembers.filter(m => m.category === "executive");
 
   const values = valuesRaw.split("|").filter(Boolean);
   const goals = goalsRaw.split("|").filter(Boolean);
@@ -290,8 +306,8 @@ function MemberCard({ member }: { member: BoardMember }) {
   return (
     <div className="bg-white rounded-2xl p-5 border border-[hsl(220_18%_90%)] shadow-sm text-center hover:shadow-md hover:border-[hsl(37_66%_47%/0.35)] hover:-translate-y-0.5 transition-all duration-200">
       <div className="w-24 h-24 rounded-full overflow-hidden mx-auto mb-4 ring-2 ring-[hsl(37_66%_47%/0.25)] ring-offset-2">
-        {member.image ? (
-          <img src={member.image} alt={member.name} className="w-full h-full" />
+        {member.imageUrl ? (
+          <img src={member.imageUrl} alt={member.name} className="w-full h-full object-cover" />
         ) : (
           <div className="w-full h-full flex items-center justify-center bg-[hsl(228_57%_22%)] text-white">
             <Users className="w-8 h-8 opacity-50" />
@@ -302,6 +318,25 @@ function MemberCard({ member }: { member: BoardMember }) {
       <span className="inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-[hsl(37_66%_47%/0.12)] text-[hsl(37_66%_35%)]">
         {member.title}
       </span>
+      {member.bio && (
+        <p className="text-[11px] text-slate-500 mt-2 line-clamp-2 leading-relaxed">{member.bio}</p>
+      )}
+      {(member.linkedin || member.twitter) && (
+        <div className="flex items-center justify-center gap-2 mt-3">
+          {member.linkedin && (
+            <a href={member.linkedin} target="_blank" rel="noopener noreferrer"
+              className="text-blue-400 hover:text-blue-600 transition-colors">
+              <Linkedin className="w-3.5 h-3.5" />
+            </a>
+          )}
+          {member.twitter && (
+            <a href={member.twitter} target="_blank" rel="noopener noreferrer"
+              className="text-sky-400 hover:text-sky-600 transition-colors">
+              <Twitter className="w-3.5 h-3.5" />
+            </a>
+          )}
+        </div>
+      )}
     </div>
   );
 }

@@ -8,3 +8,4 @@ export * from "./donations";
 export * from "./volunteers";
 export * from "./partners";
 export * from "./programAreas";
+export * from "./boardMembers";
