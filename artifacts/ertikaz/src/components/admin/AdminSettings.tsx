@@ -11,6 +11,7 @@ import {
   Type, Megaphone, Home, Server, Users, Plus, Pencil, Trash2, X, Sparkles
 } from "lucide-react";
 import RichEditor from "./RichEditor";
+import ImageUpload from "./ImageUpload";
 import {
   AdminPageHeader, AdminCard, StitchTabs, StitchField, stitchInputCls
 } from "./AdminLayout";
@@ -511,18 +512,25 @@ export default function AdminSettings() {
             </AdminCard>
 
             <AdminCard icon={<Upload className="w-5 h-5" />} title="الشعار والهوية">
-              <div className="space-y-5">
-                <div className="border-2 border-dashed border-slate-200 rounded-xl flex flex-col items-center justify-center py-10 bg-[#F2F3F6]/50 gap-3">
-                  <div className="w-14 h-14 bg-slate-200 rounded-xl flex items-center justify-center">
-                    <Upload className="w-6 h-6 text-slate-400" />
-                  </div>
-                  <p className="text-sm font-bold text-[#1B2B6B]">تحميل شعار الموقع</p>
-                  <p className="text-xs text-slate-400">PNG, SVG — حتى 2MB</p>
-                  <button className="px-4 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-[#1B2B6B] hover:bg-slate-50 transition-colors shadow-sm">
-                    اختيار ملف
-                  </button>
+              <div className="space-y-6">
+                <div>
+                  <p className="text-xs font-bold text-slate-500 mb-2">الشعار الرئيسي (خلفية فاتحة)</p>
+                  <ImageUpload
+                    value={settings["logo_url"] || ""}
+                    onChange={url => update("logo_url", url)}
+                    label="رفع الشعار الرئيسي"
+                    accept="image/png,image/svg+xml,image/jpeg,image/webp"
+                  />
                 </div>
-                <SF label="رابط الشعار البديل" keyName="logo_url" settings={settings} onChange={update} placeholder="https://..." />
+                <div>
+                  <p className="text-xs font-bold text-slate-500 mb-2">شعار بلا خلفية (للشريط العلوي والتذييل الداكن)</p>
+                  <ImageUpload
+                    value={settings["logo_nobg_url"] || ""}
+                    onChange={url => update("logo_nobg_url", url)}
+                    label="رفع شعار بلا خلفية"
+                    accept="image/png,image/svg+xml,image/webp"
+                  />
+                </div>
                 <SF label="رابط الأيقونة (Favicon)" keyName="favicon_url" settings={settings} onChange={update} placeholder="https://..." />
               </div>
             </AdminCard>
@@ -530,9 +538,26 @@ export default function AdminSettings() {
 
           <div className="col-span-12 lg:col-span-4 space-y-6">
             <AdminCard title="معاينة الشعار الحالي">
-              <div className="flex flex-col items-center gap-4 py-4">
-                <img src="/logo.png" alt="الشعار" className="h-20 object-contain" />
-                <p className="text-xs text-slate-400">logo.png</p>
+              <div className="space-y-4 py-2">
+                <div className="flex flex-col items-center gap-2 p-4 bg-white border border-slate-100 rounded-xl">
+                  <img
+                    src={settings["logo_url"] || "/logo.png"}
+                    alt="الشعار الرئيسي"
+                    className="h-20 object-contain"
+                    onError={e => { (e.target as HTMLImageElement).src = "/logo.png"; }}
+                  />
+                  <p className="text-[10px] text-slate-400">الشعار الرئيسي</p>
+                </div>
+                <div className="flex flex-col items-center gap-2 p-4 bg-[#1B2B6B] rounded-xl border border-[#1B2B6B]/20">
+                  <img
+                    src={settings["logo_nobg_url"] || "/logo-nobg.png"}
+                    alt="شعار بلا خلفية"
+                    className="h-16 object-contain"
+                    style={{ filter: "brightness(0) invert(1) opacity(0.9)" }}
+                    onError={e => { (e.target as HTMLImageElement).src = "/logo-nobg.png"; }}
+                  />
+                  <p className="text-[10px] text-white/40">شعار بلا خلفية (على داكن)</p>
+                </div>
               </div>
             </AdminCard>
             <AdminCard title="حالة الإعدادات">

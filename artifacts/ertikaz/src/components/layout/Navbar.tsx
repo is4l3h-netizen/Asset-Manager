@@ -27,6 +27,7 @@ export function Navbar() {
   const socialLinkedin = settings["social_linkedin"] || "";
   const siteName       = settings["site_name"]       || "ارتكاز";
   const siteTagline    = settings["site_tagline"]    || "للمخاطر والأزمات";
+  const logoNobgUrl    = settings["logo_nobg_url"]   || "/logo-nobg.png";
 
   // Track scroll for dynamic header
   useEffect(() => {
@@ -100,7 +101,7 @@ export function Navbar() {
                 className="transition-all duration-300 overflow-hidden"
                 style={{ width: scrolled ? "34px" : "40px", height: scrolled ? "34px" : "40px" }}
               >
-                <img src="/logo-nobg.png" alt="شعار جمعية ارتكاز" className="w-full h-full object-contain" />
+                <img src={logoNobgUrl} alt="شعار جمعية ارتكاز" className="w-full h-full object-contain" />
               </div>
               <div className="flex flex-col leading-none">
                 <span className="font-extrabold text-[17px] text-[#1B2B6B] group-hover:text-[#C8973B] transition-colors tracking-tight">

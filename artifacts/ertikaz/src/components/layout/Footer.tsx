@@ -38,6 +38,7 @@ export function Footer() {
 
   const siteName = settings["site_name"] || "ارتكاز";
   const siteTagline = settings["site_tagline"] || "لإدارة المخاطر والأزمات";
+  const logoNobgUrl = settings["logo_nobg_url"] || "/logo-nobg.png";
   const contactPhone = settings["contact_phone"] || "";
   const contactEmail = settings["contact_email"] || "";
   const contactAddress = settings["contact_address"] || "";
@@ -71,7 +72,7 @@ export function Footer() {
           <div className="space-y-6 max-w-sm">
             <Link href="/" className="flex items-center gap-3 group">
               <div className="w-11 h-11">
-                <img src="/logo-nobg.png" alt="شعار ارتكاز" className="w-full h-full object-contain" style={{ filter: "brightness(0) invert(1) opacity(0.85)" }} />
+                <img src={logoNobgUrl} alt="شعار ارتكاز" className="w-full h-full object-contain" style={{ filter: "brightness(0) invert(1) opacity(0.85)" }} />
               </div>
               <div className="flex flex-col">
                 <span className="text-lg font-bold text-[#C8973B]">{siteName}</span>
