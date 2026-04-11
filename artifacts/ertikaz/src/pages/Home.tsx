@@ -177,7 +177,7 @@ export default function Home() {
 
             <h1 className="text-[2rem] sm:text-5xl md:text-[4.25rem] font-extrabold text-white leading-[1.15] sm:leading-[1.12] tracking-tight">
               ارتكاز لبناء<br />
-              <span className="text-[#C8973B]">مجتمع آمن ومرن</span>
+              <span className="text-[#C8973B]">مجتمع آمن واعي</span>
             </h1>
 
             <p className="text-sm sm:text-base md:text-lg text-white/75 max-w-xl leading-relaxed">
