@@ -67,10 +67,10 @@ export function AdminLayout({
   const currentLabel = NAV_GROUPS.flatMap(g => g.items).find(i => i.value === activeTab)?.label || "لوحة التحكم";
 
   const SidebarContent = () => (
-    <div className="flex flex-col h-full">
-      {/* Brand */}
-      <div className="px-6 pt-6 pb-4">
-        <div className="flex items-center gap-3 mb-8">
+    <div className="flex flex-col h-full overflow-hidden">
+      {/* Brand — fixed top */}
+      <div className="px-6 pt-6 pb-3 shrink-0">
+        <div className="flex items-center gap-3">
           <div className="w-10 h-10 bg-[#ffdeaa] rounded-lg flex items-center justify-center shrink-0">
             <Anchor className="w-5 h-5 text-[#1B2B6B]" strokeWidth={2.5} />
           </div>
@@ -79,65 +79,65 @@ export function AdminLayout({
             <p className="text-[10px] text-slate-400 uppercase tracking-widest leading-tight">الإدارة المؤسسية</p>
           </div>
         </div>
-
-        {/* Nav */}
-        <nav className="space-y-5">
-          {NAV_GROUPS.map((group, gi) => (
-            <div key={gi}>
-              {group.label && (
-                <p className="text-white/25 text-[9px] font-bold uppercase tracking-[0.15em] px-3 mb-2">
-                  {group.label}
-                </p>
-              )}
-              <div className="space-y-0.5">
-                {group.items.map(item => {
-                  const isActive = activeTab === item.value;
-                  const badge = item.value === "contact" ? unreadMessages : 0;
-                  return (
-                    <button
-                      key={item.value}
-                      onClick={() => { onTabChange(item.value); setSidebarOpen(false); }}
-                      className={cn(
-                        "w-full flex items-center gap-3 px-4 py-3 text-sm font-bold transition-all duration-200 text-right",
-                        isActive
-                          ? "bg-white/10 text-[#ffdeaa] border-r-4 border-[#ffdeaa]"
-                          : "text-slate-300 hover:text-white hover:bg-white/[0.05] hover:translate-x-0.5 border-r-4 border-transparent"
-                      )}
-                    >
-                      <item.icon className={cn("w-4 h-4 shrink-0", isActive ? "text-[#ffdeaa]" : "text-white/40")} />
-                      <span className="flex-1 text-right">{item.label}</span>
-                      {badge > 0 && (
-                        <Badge className="h-5 min-w-5 px-1.5 text-[10px] bg-red-500 text-white border-0">
-                          {badge}
-                        </Badge>
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          ))}
-        </nav>
       </div>
 
-      {/* CTA Button */}
-      <div className="px-5 mt-4">
+      {/* Nav — scrollable */}
+      <nav className="flex-1 overflow-y-auto px-3 py-3 space-y-4 scrollbar-thin scrollbar-thumb-white/10 scrollbar-track-transparent">
+        {NAV_GROUPS.map((group, gi) => (
+          <div key={gi}>
+            {group.label && (
+              <p className="text-white/25 text-[9px] font-bold uppercase tracking-[0.15em] px-3 mb-2 pt-1">
+                {group.label}
+              </p>
+            )}
+            <div className="space-y-0.5">
+              {group.items.map(item => {
+                const isActive = activeTab === item.value;
+                const badge = item.value === "contact" ? unreadMessages : 0;
+                return (
+                  <button
+                    key={item.value}
+                    onClick={() => { onTabChange(item.value); setSidebarOpen(false); }}
+                    className={cn(
+                      "w-full flex items-center gap-3 px-4 py-2.5 text-sm font-bold transition-all duration-200 text-right rounded-lg",
+                      isActive
+                        ? "bg-white/10 text-[#ffdeaa] border-r-4 border-[#ffdeaa]"
+                        : "text-slate-300 hover:text-white hover:bg-white/[0.05] border-r-4 border-transparent"
+                    )}
+                  >
+                    <item.icon className={cn("w-4 h-4 shrink-0", isActive ? "text-[#ffdeaa]" : "text-white/40")} />
+                    <span className="flex-1 text-right">{item.label}</span>
+                    {badge > 0 && (
+                      <Badge className="h-5 min-w-5 px-1.5 text-[10px] bg-red-500 text-white border-0">
+                        {badge}
+                      </Badge>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </nav>
+
+      {/* CTA Button — fixed bottom */}
+      <div className="px-4 pt-2 pb-3 shrink-0">
         <a
           href="/"
           target="_blank"
           rel="noopener noreferrer"
-          className="w-full flex items-center justify-center gap-2 py-3 px-4 bg-[#ffdeaa] text-[#1B2B6B] rounded-lg font-black text-sm active:scale-95 transition-transform"
+          className="w-full flex items-center justify-center gap-2 py-2.5 px-4 bg-[#ffdeaa] text-[#1B2B6B] rounded-lg font-black text-sm active:scale-95 transition-transform"
         >
           <ExternalLink className="w-4 h-4" />
           <span>عرض الموقع العام</span>
         </a>
       </div>
 
-      {/* Footer */}
-      <div className="mt-auto px-4 py-4 border-t border-white/[0.07] space-y-0.5">
+      {/* Logout — fixed bottom */}
+      <div className="px-4 pb-4 shrink-0 border-t border-white/[0.07] pt-3">
         <button
           onClick={onLogout}
-          className="w-full flex items-center gap-3 px-4 py-2.5 text-slate-400 hover:text-red-400 hover:bg-red-500/[0.08] text-sm font-medium transition-all text-right"
+          className="w-full flex items-center gap-3 px-4 py-2.5 text-slate-400 hover:text-red-400 hover:bg-red-500/[0.08] rounded-lg text-sm font-medium transition-all text-right"
         >
           <LogOut className="w-4 h-4 shrink-0" />
           <span>تسجيل الخروج</span>
