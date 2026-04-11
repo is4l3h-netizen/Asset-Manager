@@ -5,7 +5,7 @@ import { useToast } from "@/hooks/use-toast";
 import {
   Globe, Palette, Mail, MessageCircle,
   Search, BarChart3, Code, CreditCard,
-  Globe2, Phone,
+  Globe2, Phone, Clock,
   Twitter, Linkedin, Facebook, Youtube,
   Upload, CheckCircle2, AlertTriangle, Shield, FileText, ExternalLink,
   Type, Megaphone, Home, Server, Users, Plus, Pencil, Trash2, X, Sparkles
@@ -68,6 +68,93 @@ function SF({ label, keyName, settings, onChange, type = "text", multiline = fal
         />
       )}
     </StitchField>
+  );
+}
+
+/* ─── Working Hours Editor ───────────────────────────────────────── */
+const DAYS_AR = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+const DEFAULT_SCHEDULE = DAYS_AR.map((day, i) => ({
+  day,
+  open: i < 5,
+  from: i < 5 ? "08:00" : "",
+  to: i < 5 ? "17:00" : "",
+}));
+
+type DaySchedule = { day: string; open: boolean; from: string; to: string };
+
+function WorkingHoursEditor({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+  const schedule: DaySchedule[] = (() => {
+    try {
+      const parsed = JSON.parse(value);
+      if (Array.isArray(parsed) && parsed.length === 7) return parsed;
+    } catch {}
+    return DEFAULT_SCHEDULE;
+  })();
+
+  const updateDay = (idx: number, field: keyof DaySchedule, val: string | boolean) => {
+    const updated = schedule.map((d, i) =>
+      i === idx
+        ? { ...d, [field]: val, ...(field === "open" && !val ? { from: "", to: "" } : {}) }
+        : d
+    );
+    onChange(JSON.stringify(updated));
+  };
+
+  const timeCls = "border border-gray-200 rounded-lg px-2 py-1.5 text-sm w-28 focus:outline-none focus:ring-2 focus:ring-[#1B2B6B]/20 disabled:opacity-35 disabled:cursor-not-allowed bg-white";
+
+  return (
+    <div className="overflow-x-auto">
+      <table className="w-full text-sm min-w-[420px]">
+        <thead>
+          <tr className="border-b border-gray-100">
+            <th className="text-right pb-3 font-semibold text-gray-500 text-xs uppercase tracking-wide w-28">اليوم</th>
+            <th className="text-center pb-3 font-semibold text-gray-500 text-xs uppercase tracking-wide w-24">الحالة</th>
+            <th className="text-center pb-3 font-semibold text-gray-500 text-xs uppercase tracking-wide">من</th>
+            <th className="text-center pb-3 font-semibold text-gray-500 text-xs uppercase tracking-wide">إلى</th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-gray-50">
+          {schedule.map((d, i) => (
+            <tr key={d.day} className={`transition-opacity ${d.open ? "" : "opacity-50"}`}>
+              <td className="py-3 font-medium text-[#1B2B6B] text-sm">{d.day}</td>
+              <td className="py-3 text-center">
+                <button
+                  type="button"
+                  onClick={() => updateDay(i, "open", !d.open)}
+                  className={`inline-flex items-center gap-1 text-xs px-3 py-1.5 rounded-full font-semibold transition-all ${
+                    d.open
+                      ? "bg-green-100 text-green-700 hover:bg-green-200"
+                      : "bg-gray-100 text-gray-500 hover:bg-gray-200"
+                  }`}
+                >
+                  {d.open ? "مفتوح" : "مغلق"}
+                </button>
+              </td>
+              <td className="py-3 px-2">
+                <input
+                  type="time"
+                  value={d.from}
+                  disabled={!d.open}
+                  onChange={e => updateDay(i, "from", e.target.value)}
+                  className={timeCls}
+                  dir="ltr"
+                />
+              </td>
+              <td className="py-3 px-2">
+                <input
+                  type="time"
+                  value={d.to}
+                  disabled={!d.open}
+                  onChange={e => updateDay(i, "to", e.target.value)}
+                  className={timeCls}
+                  dir="ltr"
+                />
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
@@ -596,7 +683,16 @@ export default function AdminSettings() {
                 <SF label="البريد الإلكتروني" keyName="contact_email" settings={settings} onChange={update} placeholder="info@ertikaz.org.sa" />
               </div>
               <SF label="العنوان" keyName="contact_address" settings={settings} onChange={update} placeholder="الرياض، المملكة العربية السعودية" />
-              <SF label="ساعات العمل" keyName="working_hours" settings={settings} onChange={update} placeholder="الأحد – الخميس: ٨ص – ٥م" />
+            </div>
+          </AdminCard>
+
+          <AdminCard icon={<Clock className="w-5 h-5" />} title="ساعات العمل">
+            <div className="space-y-3">
+              <p className="text-xs text-muted-foreground">حدد أوقات العمل لكل يوم — تظهر للزوار في صفحة التواصل.</p>
+              <WorkingHoursEditor
+                value={settings["working_hours_schedule"] || ""}
+                onChange={v => update("working_hours_schedule", v)}
+              />
             </div>
           </AdminCard>
 

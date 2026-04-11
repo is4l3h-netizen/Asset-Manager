@@ -6,8 +6,50 @@ import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { useSiteSettings } from "@/hooks/useSiteSettings";
-import { Mail, Phone, MapPin, Send, CheckCircle2 } from "lucide-react";
+import { Mail, Phone, MapPin, Send, CheckCircle2, Clock } from "lucide-react";
 import HumanVerify from "@/components/HumanVerify";
+
+type DaySchedule = { day: string; open: boolean; from: string; to: string };
+
+function formatTime(t: string) {
+  if (!t) return "";
+  const [hStr, mStr] = t.split(":");
+  const h = parseInt(hStr);
+  const m = mStr || "00";
+  const ampm = h < 12 ? "ص" : "م";
+  const h12 = h === 0 ? 12 : h > 12 ? h - 12 : h;
+  return `${h12}:${m} ${ampm}`;
+}
+
+function WorkingHoursTable({ schedule }: { schedule: DaySchedule[] }) {
+  const today = new Date().getDay();
+  return (
+    <div className="space-y-0.5">
+      {schedule.map((d, i) => {
+        const isToday = i === today;
+        return (
+          <div
+            key={d.day}
+            className={`flex items-center justify-between py-2 px-3 rounded-lg text-sm transition-colors ${
+              isToday ? "bg-white/25 font-semibold" : "hover:bg-white/10"
+            }`}
+          >
+            <span className="flex items-center gap-2">
+              {isToday && (
+                <span className="w-1.5 h-1.5 rounded-full bg-[#C8973B] flex-shrink-0" />
+              )}
+              {!isToday && <span className="w-1.5 h-1.5 flex-shrink-0" />}
+              {d.day}
+            </span>
+            <span className={d.open ? "opacity-90" : "opacity-50 text-xs"} dir="ltr">
+              {d.open ? `${formatTime(d.from)} – ${formatTime(d.to)}` : "مغلق"}
+            </span>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
 
 const API_BASE = import.meta.env.BASE_URL + "api";
 
@@ -111,14 +153,29 @@ export default function Contact() {
               </CardContent>
             </Card>
 
-            <Card className="bg-primary text-white border-0">
-              <CardContent className="p-6">
-                <h3 className="font-bold text-lg mb-2">أوقات الدوام</h3>
-                <p className="text-sm opacity-90">الأحد - الخميس</p>
-                <p className="text-sm opacity-90">08:00 ص - 04:00 م</p>
-                <p className="text-xs opacity-70 mt-2">بتوقيت المملكة العربية السعودية</p>
-              </CardContent>
-            </Card>
+            {(() => {
+              let schedule: DaySchedule[] | null = null;
+              try {
+                const raw = settings["working_hours_schedule"];
+                if (raw) {
+                  const parsed = JSON.parse(raw);
+                  if (Array.isArray(parsed) && parsed.length === 7) schedule = parsed;
+                }
+              } catch {}
+              if (!schedule) return null;
+              return (
+                <Card className="bg-primary text-white border-0">
+                  <CardContent className="p-6">
+                    <div className="flex items-center gap-2 mb-4">
+                      <Clock size={16} className="opacity-80" />
+                      <h3 className="font-bold text-base">ساعات العمل</h3>
+                    </div>
+                    <WorkingHoursTable schedule={schedule} />
+                    <p className="text-[11px] opacity-50 mt-3 text-center">بتوقيت المملكة العربية السعودية</p>
+                  </CardContent>
+                </Card>
+              );
+            })()}
           </div>
 
           <div className="lg:col-span-2">
