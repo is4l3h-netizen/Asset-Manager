@@ -274,11 +274,22 @@ export function AdminLayout({
 }
 
 /* ─── Shared page-header component ──────────────────────────────── */
-export function AdminPageHeader({ title, subtitle }: { title: string; subtitle?: string }) {
+export function AdminPageHeader({
+  title,
+  subtitle,
+  action,
+}: {
+  title: string;
+  subtitle?: string;
+  action?: ReactNode;
+}) {
   return (
-    <div className="mb-8">
-      <h2 className="text-3xl font-black text-[#001356] mb-1">{title}</h2>
-      {subtitle && <p className="text-slate-500 text-sm font-medium">{subtitle}</p>}
+    <div className="flex items-start justify-between mb-8">
+      <div>
+        <h2 className="text-3xl font-black text-[#001356] mb-1">{title}</h2>
+        {subtitle && <p className="text-slate-500 text-sm font-medium">{subtitle}</p>}
+      </div>
+      {action && <div className="shrink-0 mt-1">{action}</div>}
     </div>
   );
 }

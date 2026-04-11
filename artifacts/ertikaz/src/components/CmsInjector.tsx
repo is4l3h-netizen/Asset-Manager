@@ -5,7 +5,7 @@ import { useSiteSettings } from "@/hooks/useSiteSettings";
 export default function CmsInjector() {
   const { settings, loaded } = useSiteSettings();
   const [location] = useLocation();
-  const isAdmin = location === "/admin" || location.startsWith("/admin/");
+  const isAdmin = location === "/webadmin" || location.startsWith("/webadmin/");
 
   const gtmInjected = useRef(false);
   const gaInjected = useRef(false);

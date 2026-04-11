@@ -102,7 +102,10 @@ export default function AdminContact() {
       const r = await fetch(`${API_BASE}/contact/messages/${selected.id}/reply`, {
         method: "POST",
         headers: { "Content-Type": "application/json", "Authorization": `Bearer ${ADMIN_TOKEN}` },
-        body: JSON.stringify({ replyText: replyText.trim() }),
+        body: JSON.stringify({
+          subject: `رد على: ${selected.subject}`,
+          body: replyText.trim().replace(/\n/g, "<br>"),
+        }),
       });
       if (r.ok) {
         toast({ title: "تم إرسال الرد بنجاح", description: `إلى: ${selected.email}` });

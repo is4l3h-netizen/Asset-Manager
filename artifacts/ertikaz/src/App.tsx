@@ -48,7 +48,7 @@ function PublicRoutes() {
 function Router() {
   return (
     <Switch>
-      <Route path="/admin" component={Admin} />
+      <Route path="/webadmin" component={Admin} />
       <Route component={PublicRoutes} />
     </Switch>
   );
