@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useParams, Link } from "wouter";
 import { useGetProject, getGetProjectQueryKey } from "@workspace/api-client-react";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Button } from "@/components/ui/button";
 import { ArrowRight, Users, GraduationCap, Calendar, Target, ShieldCheck } from "lucide-react";
 import { format } from "date-fns";
 import { arSA } from "date-fns/locale";

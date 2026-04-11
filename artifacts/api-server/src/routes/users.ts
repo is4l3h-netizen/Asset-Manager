@@ -57,7 +57,7 @@ router.post("/users", requireAdminAuth, async (req, res): Promise<void> => {
 });
 
 router.patch("/users/:id", requireAdminAuth, async (req, res): Promise<void> => {
-  const id = parseInt(req.params.id, 10);
+  const id = parseInt(req.params.id as string, 10);
   const parsed = UpdateUserSchema.safeParse(req.body);
   if (!parsed.success) {
     res.status(400).json({ error: parsed.error.message });
@@ -80,7 +80,7 @@ router.patch("/users/:id", requireAdminAuth, async (req, res): Promise<void> => 
 });
 
 router.delete("/users/:id", requireAdminAuth, async (req, res): Promise<void> => {
-  const id = parseInt(req.params.id, 10);
+  const id = parseInt(req.params.id as string, 10);
   await db.delete(usersTable).where(eq(usersTable.id, id));
   res.sendStatus(204);
 });

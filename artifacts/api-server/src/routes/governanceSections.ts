@@ -47,7 +47,7 @@ router.post("/governance/sections", requireAdminAuth, async (req, res): Promise<
 });
 
 router.patch("/governance/sections/:id", requireAdminAuth, async (req, res): Promise<void> => {
-  const id = parseInt(req.params.id, 10);
+  const id = parseInt(req.params.id as string, 10);
   const parsed = SectionSchema.partial().safeParse(req.body);
   if (!parsed.success) {
     res.status(400).json({ error: parsed.error.message });
@@ -59,20 +59,20 @@ router.patch("/governance/sections/:id", requireAdminAuth, async (req, res): Pro
 });
 
 router.delete("/governance/sections/:id", requireAdminAuth, async (req, res): Promise<void> => {
-  const id = parseInt(req.params.id, 10);
+  const id = parseInt(req.params.id as string, 10);
   await db.delete(governanceFilesTable).where(eq(governanceFilesTable.sectionId, id));
   await db.delete(governanceSectionsTable).where(eq(governanceSectionsTable.id, id));
   res.sendStatus(204);
 });
 
 router.get("/governance/sections/:id/files", async (req, res): Promise<void> => {
-  const id = parseInt(req.params.id, 10);
+  const id = parseInt(req.params.id as string, 10);
   const files = await db.select().from(governanceFilesTable).where(eq(governanceFilesTable.sectionId, id)).orderBy(asc(governanceFilesTable.sortOrder));
   res.json(files);
 });
 
 router.post("/governance/sections/:id/files", requireAdminAuth, async (req, res): Promise<void> => {
-  const sectionId = parseInt(req.params.id, 10);
+  const sectionId = parseInt(req.params.id as string, 10);
   
   const parsed = FilesSchema.safeParse(req.body);
   if (!parsed.success) {
@@ -93,7 +93,7 @@ router.post("/governance/sections/:id/files", requireAdminAuth, async (req, res)
 });
 
 router.patch("/governance/sections/:sectionId/files/:fileId", requireAdminAuth, async (req, res): Promise<void> => {
-  const fileId = parseInt(req.params.fileId, 10);
+  const fileId = parseInt(req.params.fileId as string, 10);
   const parsed = FileSchema.partial().safeParse(req.body);
   if (!parsed.success) { res.status(400).json({ error: parsed.error.message }); return; }
   const [file] = await db.update(governanceFilesTable).set(parsed.data).where(eq(governanceFilesTable.id, fileId)).returning();
@@ -102,7 +102,7 @@ router.patch("/governance/sections/:sectionId/files/:fileId", requireAdminAuth, 
 });
 
 router.delete("/governance/sections/:sectionId/files/:fileId", requireAdminAuth, async (req, res): Promise<void> => {
-  const fileId = parseInt(req.params.fileId, 10);
+  const fileId = parseInt(req.params.fileId as string, 10);
   await db.delete(governanceFilesTable).where(eq(governanceFilesTable.id, fileId));
   res.sendStatus(204);
 });

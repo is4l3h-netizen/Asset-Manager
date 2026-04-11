@@ -36,7 +36,7 @@ router.get("/contact/messages", requireAdminAuth, async (req, res): Promise<void
 });
 
 router.patch("/contact/messages/:id", requireAdminAuth, async (req, res): Promise<void> => {
-  const id = parseInt(req.params.id, 10);
+  const id = parseInt(req.params.id as string, 10);
   const { status } = req.body;
   if (!status || !["unread", "read", "replied"].includes(status)) {
     res.status(400).json({ error: "Invalid status" });
@@ -48,13 +48,13 @@ router.patch("/contact/messages/:id", requireAdminAuth, async (req, res): Promis
 });
 
 router.delete("/contact/messages/:id", requireAdminAuth, async (req, res): Promise<void> => {
-  const id = parseInt(req.params.id, 10);
+  const id = parseInt(req.params.id as string, 10);
   await db.delete(contactMessagesTable).where(eq(contactMessagesTable.id, id));
   res.sendStatus(204);
 });
 
 router.post("/contact/messages/:id/reply", requireAdminAuth, async (req, res): Promise<void> => {
-  const id = parseInt(req.params.id, 10);
+  const id = parseInt(req.params.id as string, 10);
   const { subject, body } = req.body;
 
   if (!subject || !body) {

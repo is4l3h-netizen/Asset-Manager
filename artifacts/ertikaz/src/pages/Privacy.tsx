@@ -4,7 +4,7 @@ import { Shield, CalendarDays, ArrowLeft } from "lucide-react";
 import { Link } from "wouter";
 
 export default function Privacy() {
-  const { settings, loading } = useSiteSettings();
+  const { settings, loaded } = useSiteSettings();
 
   const content = settings["privacy_policy_content"] || "";
   const updatedAt = settings["privacy_policy_updated"] || "";
@@ -42,7 +42,7 @@ export default function Privacy() {
       {/* Content */}
       <div className="max-w-4xl mx-auto px-8 py-12">
         <div className="bg-white rounded-2xl shadow-[0_2px_20px_rgba(27,43,107,0.06)] overflow-hidden">
-          {loading ? (
+          {!loaded ? (
             <div className="p-10 space-y-4">
               {Array(8).fill(0).map((_, i) => <Skeleton key={i} className={`h-4 ${i % 3 === 2 ? "w-2/3" : "w-full"}`} />)}
             </div>

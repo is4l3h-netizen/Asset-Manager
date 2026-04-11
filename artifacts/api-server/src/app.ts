@@ -34,13 +34,18 @@ app.use(express.urlencoded({ extended: true }));
 app.use("/api", router);
 
 // SPA fallback: serve the Ertikaz frontend static build for all non-API routes.
-// This ensures client-side routes like /about, /news, /governance work correctly
-// in production without returning 404 from the static file handler.
-const staticDir = path.join(process.cwd(), "artifacts", "ertikaz", "dist", "public");
-if (fs.existsSync(staticDir)) {
+// Handles two cases:
+//   - Production: process.cwd() = workspace root → artifacts/ertikaz/dist/public
+//   - Development: process.cwd() = artifacts/api-server/ → ../../artifacts/ertikaz/dist/public
+const staticDirCandidates = [
+  path.join(process.cwd(), "artifacts", "ertikaz", "dist", "public"),
+  path.resolve(process.cwd(), "..", "..", "artifacts", "ertikaz", "dist", "public"),
+];
+const staticDir = staticDirCandidates.find((d) => fs.existsSync(d));
+if (staticDir) {
   app.use(express.static(staticDir));
-  app.get("*", (_req, res) => {
-    const indexPath = path.join(staticDir, "index.html");
+  const indexPath = path.join(staticDir, "index.html");
+  app.get("/{*splat}", (_req, res) => {
     if (fs.existsSync(indexPath)) {
       res.sendFile(indexPath);
     } else {

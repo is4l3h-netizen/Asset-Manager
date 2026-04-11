@@ -39,6 +39,11 @@ export interface Project {
   startDate?: string | null;
   /** @nullable */
   endDate?: string | null;
+  donationEnabled?: boolean;
+  /** @nullable */
+  donationUrl?: string | null;
+  /** @nullable */
+  donationAmount?: number | null;
   createdAt: string;
   updatedAt: string;
 }

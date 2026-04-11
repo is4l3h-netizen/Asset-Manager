@@ -184,7 +184,7 @@ router.get("/admin/donations", requireAdminAuth, async (req, res): Promise<void>
 
 // Admin: update donation status
 router.patch("/admin/donations/:id", requireAdminAuth, async (req, res): Promise<void> => {
-  const id = parseInt(req.params.id);
+  const id = parseInt(req.params.id as string);
   const { status, notes } = req.body as { status?: string; notes?: string };
   await db.update(donationRecordsTable)
     .set({ ...(status ? { status } : {}), ...(notes !== undefined ? { notes } : {}) })
