@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { useSiteSettings } from "@/hooks/useSiteSettings";
-import { Heart, Shield, Loader2 } from "lucide-react";
+import { Heart, Shield, Loader2, EyeOff } from "lucide-react";
 
 const API_BASE = import.meta.env.BASE_URL + "api";
 
@@ -22,6 +22,10 @@ interface DonationModalProps {
 
 const PRESET_AMOUNTS = [50, 100, 200, 500, 1000];
 
+function isValidSaudiPhone(phone: string) {
+  return /^05\d{8}$/.test(phone.replace(/\s|-/g, ""));
+}
+
 export default function DonationModal({ open, onClose, project }: DonationModalProps) {
   const { settings } = useSiteSettings();
   const { toast } = useToast();
@@ -32,7 +36,8 @@ export default function DonationModal({ open, onClose, project }: DonationModalP
   const [amount, setAmount] = useState(defaultAmount);
   const [customAmount, setCustomAmount] = useState("");
   const [donorName, setDonorName] = useState("");
-  const [donorEmail, setDonorEmail] = useState("");
+  const [donorPhone, setDonorPhone] = useState("");
+  const [isAnonymous, setIsAnonymous] = useState(false);
   const [loading, setLoading] = useState(false);
   const [step, setStep] = useState<"amount" | "info">("amount");
 
@@ -57,13 +62,16 @@ export default function DonationModal({ open, onClose, project }: DonationModalP
   };
 
   const handlePay = async () => {
-    if (!donorName.trim() || !donorEmail.trim()) {
-      toast({ title: "يرجى تعبئة جميع الحقول", variant: "destructive" });
+    if (!donorPhone.trim()) {
+      toast({ title: "يرجى إدخال رقم الجوال", variant: "destructive" });
       return;
     }
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(donorEmail)) {
-      toast({ title: "البريد الإلكتروني غير صحيح", variant: "destructive" });
+    if (!isValidSaudiPhone(donorPhone)) {
+      toast({ title: "رقم الجوال غير صحيح — يجب أن يبدأ بـ 05 ويتكون من 10 أرقام", variant: "destructive" });
+      return;
+    }
+    if (!isAnonymous && !donorName.trim()) {
+      toast({ title: "يرجى إدخال الاسم الكامل أو اختيار التبرع كفاعل خير", variant: "destructive" });
       return;
     }
 
@@ -77,8 +85,9 @@ export default function DonationModal({ open, onClose, project }: DonationModalP
           projectId: project.id,
           amount: effectiveAmount,
           currency,
-          donorName: donorName.trim(),
-          donorEmail: donorEmail.trim(),
+          donorName: isAnonymous ? "فاعل خير" : donorName.trim(),
+          donorPhone: donorPhone.trim(),
+          isAnonymous,
           callbackUrl,
         }),
       });
@@ -106,12 +115,15 @@ export default function DonationModal({ open, onClose, project }: DonationModalP
     setCustomAmount("");
     setAmount(defaultAmount);
     setDonorName("");
-    setDonorEmail("");
+    setDonorPhone("");
+    setIsAnonymous(false);
     onClose();
   };
 
   const showApplePay = settings["moyasar_apple_pay"] !== "false";
   const showStcPay   = settings["moyasar_stc_pay"] === "true";
+
+  const canPay = donorPhone.trim().length > 0 && (isAnonymous || donorName.trim().length > 0) && !loading;
 
   return (
     <Dialog open={open} onOpenChange={v => { if (!v) handleClose(); }}>
@@ -223,30 +235,60 @@ export default function DonationModal({ open, onClose, project }: DonationModalP
             </div>
 
             <div className="space-y-3">
+              {/* Anonymous toggle */}
+              <button
+                type="button"
+                onClick={() => setIsAnonymous(v => !v)}
+                className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl border-2 transition-all text-sm font-medium ${
+                  isAnonymous
+                    ? "border-[hsl(228_57%_22%)] bg-[hsl(228_57%_22%/0.06)] text-[hsl(228_57%_22%)]"
+                    : "border-gray-200 hover:border-gray-300 text-muted-foreground"
+                }`}
+              >
+                <EyeOff className={`w-4 h-4 flex-shrink-0 ${isAnonymous ? "text-[hsl(228_57%_22%)]" : "text-gray-400"}`} />
+                <span>التبرع كـ "فاعل خير" — بدون ذكر الاسم</span>
+                <span className={`mr-auto w-4 h-4 rounded border-2 flex items-center justify-center flex-shrink-0 ${
+                  isAnonymous ? "border-[hsl(228_57%_22%)] bg-[hsl(228_57%_22%)]" : "border-gray-300"
+                }`}>
+                  {isAnonymous && (
+                    <svg viewBox="0 0 12 12" className="w-3 h-3 fill-white">
+                      <path d="M2 6l3 3 5-5" stroke="white" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+                    </svg>
+                  )}
+                </span>
+              </button>
+
+              {/* Name field — hidden when anonymous */}
+              {!isAnonymous && (
+                <div className="space-y-1">
+                  <Label>الاسم الكامل *</Label>
+                  <Input
+                    value={donorName}
+                    onChange={e => setDonorName(e.target.value)}
+                    placeholder="الاسم الكامل"
+                    dir="rtl"
+                  />
+                </div>
+              )}
+
+              {/* Phone — always required */}
               <div className="space-y-1">
-                <Label>الاسم الكامل *</Label>
+                <Label>رقم الجوال *</Label>
                 <Input
-                  value={donorName}
-                  onChange={e => setDonorName(e.target.value)}
-                  placeholder="الاسم الكامل"
-                  dir="rtl"
-                />
-              </div>
-              <div className="space-y-1">
-                <Label>البريد الإلكتروني *</Label>
-                <Input
-                  type="email"
-                  value={donorEmail}
-                  onChange={e => setDonorEmail(e.target.value)}
-                  placeholder="example@email.com"
+                  type="tel"
+                  value={donorPhone}
+                  onChange={e => setDonorPhone(e.target.value)}
+                  placeholder="05xxxxxxxx"
                   dir="ltr"
+                  maxLength={10}
                 />
+                <p className="text-[11px] text-muted-foreground">رقم سعودي يبدأ بـ 05</p>
               </div>
             </div>
 
             <Button
               onClick={handlePay}
-              disabled={loading || !donorName.trim() || !donorEmail.trim()}
+              disabled={!canPay}
               className="w-full bg-[hsl(37_66%_47%)] hover:bg-[hsl(37_55%_38%)] text-white font-bold py-3 gap-2"
             >
               {loading ? (

@@ -10,9 +10,9 @@ const CreateDonationBody = z.object({
   projectId: z.number().int().positive(),
   amount: z.number().int().min(1),
   currency: z.string().default("SAR"),
-  donorName: z.string().min(1),
-  donorEmail: z.string().email(),
-  donorPhone: z.string().optional(),
+  donorName: z.string().optional().default(""),
+  donorEmail: z.string().optional().default(""),
+  donorPhone: z.string().min(10),
   isAnonymous: z.boolean().optional().default(false),
   callbackUrl: z.string().url(),
 });
@@ -30,7 +30,9 @@ router.post("/donations/create", async (req, res): Promise<void> => {
     return;
   }
 
-  const { projectId, amount, currency, donorName, donorEmail, donorPhone, isAnonymous, callbackUrl } = parsed.data;
+  const { projectId, amount, currency, donorPhone, isAnonymous, callbackUrl } = parsed.data;
+  const donorName = isAnonymous ? "فاعل خير" : (parsed.data.donorName || "");
+  const donorEmail = parsed.data.donorEmail || "";
 
   const settings = await getSettings();
   const secretKey = settings["moyasar_secret_key"] || "";
@@ -91,9 +93,9 @@ router.post("/donations/create", async (req, res): Promise<void> => {
     await db.insert(donationRecordsTable).values({
       projectId,
       projectTitle: project.title,
-      donorName: isAnonymous ? "متبرع مجهول" : donorName,
-      donorEmail,
-      donorPhone: donorPhone || null,
+      donorName: isAnonymous ? "فاعل خير" : donorName,
+      donorEmail: donorEmail || null,
+      donorPhone,
       amountSar: amount,
       currency,
       status: "pending",
@@ -198,11 +200,10 @@ router.get("/admin/donations/export", requireAdminAuth, async (req, res): Promis
     .orderBy(desc(donationRecordsTable.createdAt));
 
   // Build CSV with BOM for Excel Arabic support
-  const headers = ["#", "اسم المتبرع", "البريد الإلكتروني", "الهاتف", "المبلغ (ريال)", "العملة", "المشروع", "حالة الدفع", "طريقة الدفع", "رقم العملية", "التاريخ"];
+  const headers = ["#", "اسم المتبرع", "رقم الجوال", "المبلغ (ريال)", "العملة", "المشروع", "حالة الدفع", "طريقة الدفع", "رقم العملية", "التاريخ"];
   const rows = records.map((r, i) => [
     i + 1,
-    r.isAnonymous ? "مجهول" : r.donorName,
-    r.isAnonymous ? "—" : r.donorEmail,
+    r.isAnonymous ? "فاعل خير" : r.donorName,
     r.donorPhone || "—",
     r.amountSar,
     r.currency,

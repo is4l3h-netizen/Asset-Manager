@@ -148,8 +148,8 @@ export default function AdminDonations() {
                 {items.map((d: any, idx: number) => (
                   <tr key={d.id} className={`hover:bg-[#F4F5F8] transition-colors ${idx !== 0 ? "border-t border-[#F4F5F8]" : ""}`}>
                     <td className="py-3.5 px-3">
-                      <div className="font-bold text-[#1B2B6B]">{d.isAnonymous ? "مجهول" : d.donorName}</div>
-                      {!d.isAnonymous && <div className="text-xs text-slate-400">{d.donorEmail}</div>}
+                      <div className="font-bold text-[#1B2B6B]">{d.isAnonymous ? "فاعل خير" : d.donorName}</div>
+                      {d.donorPhone && <div className="text-xs text-slate-400 dir-ltr">{d.donorPhone}</div>}
                     </td>
                     <td className="py-3.5 px-3 text-slate-500">{d.projectTitle || "—"}</td>
                     <td className="py-3.5 px-3 font-black text-[#C8973B]">{d.amountSar.toLocaleString("ar-SA")} ر.س</td>
