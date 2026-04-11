@@ -295,21 +295,19 @@ export default function AdminGovernance() {
     const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
     const safeName = `${docKey}-${Date.now()}.html`;
 
-    const { uploadURL, objectPath } = await fetch(`${API_BASE}/storage/uploads/request-url`, {
+    const arrayBuffer = await blob.arrayBuffer();
+    const uploadResp = await fetch(`${API_BASE}/storage/uploads/direct`, {
       method: "POST",
-      headers: { "Content-Type": "application/json", "Authorization": `Bearer ${ADMIN_TOKEN}` },
-      body: JSON.stringify({ name: safeName, size: blob.size, contentType: "text/html" }),
-    }).then(r => r.json());
-
-    await fetch(uploadURL, {
-      method: "PUT",
-      headers: { "Content-Type": "text/html" },
-      body: blob,
+      headers: {
+        "Content-Type": "text/html",
+        "X-File-Name": safeName,
+        "Authorization": `Bearer ${ADMIN_TOKEN}`,
+      },
+      body: arrayBuffer,
     });
-
-    // Build serving URL — strip leading /objects/ so route doesn't double-prefix it
-    const cleanPath = objectPath.replace(/^\/objects\//, "").replace(/^\//, "");
-    const fileUrl = `${API_BASE}/storage/objects/${cleanPath}`;
+    if (!uploadResp.ok) throw new Error("Upload failed");
+    const { objectPath } = await uploadResp.json();
+    const fileUrl = `${API_BASE}/storage${objectPath}`;
 
     // Link to governance section
     await fetch(`${API_BASE}/governance/ai-link`, {
@@ -461,17 +459,19 @@ export default function AdminGovernance() {
     );
     const item = uploadItems[idx];
     try {
-      const resp = await fetch(`${API_BASE}/storage/uploads/request-url`, {
+      const arrayBuffer = await item.file.arrayBuffer();
+      const resp = await fetch(`${API_BASE}/storage/uploads/direct`, {
         method: "POST",
-        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${ADMIN_TOKEN}` },
-        body: JSON.stringify({ name: item.file.name, size: item.file.size, contentType: item.file.type, isPublic: true }),
+        headers: {
+          "Content-Type": item.file.type || "application/octet-stream",
+          "X-File-Name": item.file.name,
+          "Authorization": `Bearer ${ADMIN_TOKEN}`,
+        },
+        body: arrayBuffer,
       });
-      const { uploadURL, objectPath } = await resp.json();
-
-      await fetch(uploadURL, { method: "PUT", headers: { "Content-Type": item.file.type }, body: item.file });
-
-      const cleanPath = objectPath.replace(/^\/objects\//, "");
-      const fileUrl = `${API_BASE}/storage/objects/${cleanPath}`;
+      if (!resp.ok) throw new Error("Upload failed");
+      const { objectPath } = await resp.json();
+      const fileUrl = `${API_BASE}/storage${objectPath}`;
       const ext = item.file.name.split(".").pop()?.toLowerCase() || "pdf";
 
       const updated: UploadItem = { ...item, status: "done", progress: 100, fileUrl, fileType: ext };

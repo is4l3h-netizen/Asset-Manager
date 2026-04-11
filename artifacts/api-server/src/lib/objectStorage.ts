@@ -106,6 +106,17 @@ export class ObjectStorageService {
     return new Response(webStream, { headers });
   }
 
+  async uploadObjectEntityBuffer(buffer: Buffer, contentType: string): Promise<string> {
+    const objectId = randomUUID();
+    const privateObjectDir = this.getPrivateObjectDir();
+    const fullPath = `${privateObjectDir}/uploads/${objectId}`;
+    const { bucketName, objectName } = parseObjectPath(fullPath);
+    const bucket = objectStorageClient.bucket(bucketName);
+    const file = bucket.file(objectName);
+    await file.save(buffer, { contentType, resumable: false });
+    return `/objects/uploads/${objectId}`;
+  }
+
   async getObjectEntityUploadURL(): Promise<string> {
     const privateObjectDir = this.getPrivateObjectDir();
     if (!privateObjectDir) {

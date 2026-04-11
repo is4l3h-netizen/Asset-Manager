@@ -237,16 +237,21 @@ function BoardMembersEditor({ keyName, settings, onChange }: {
   const handleImageUpload = async (file: File) => {
     setUploading(true);
     try {
-      const r = await fetch(`${API_BASE}/storage/uploads/request-url`, {
+      const arrayBuffer = await file.arrayBuffer();
+      const r = await fetch(`${API_BASE}/storage/uploads/direct`, {
         method: "POST",
-        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${ADMIN_TOKEN}` },
-        body: JSON.stringify({ filename: file.name, contentType: file.type }),
+        headers: {
+          "Content-Type": file.type || "application/octet-stream",
+          "X-File-Name": file.name,
+          "Authorization": `Bearer ${ADMIN_TOKEN}`,
+        },
+        body: arrayBuffer,
       });
-      const json = await r.json();
-      if (json.uploadUrl) {
-        await fetch(json.uploadUrl, { method: "PUT", body: file, headers: { "Content-Type": file.type } });
-        setForm(prev => prev ? { ...prev, image: json.publicUrl || json.url || "" } : null);
-      }
+      if (!r.ok) throw new Error("Upload failed");
+      const { objectPath } = await r.json();
+      const servedUrl = `${API_BASE}/storage${objectPath}`;
+      setForm(prev => prev ? { ...prev, image: servedUrl } : null);
+    } catch {
     } finally {
       setUploading(false);
     }

@@ -25,27 +25,21 @@ export default function ImageUpload({
     setUploading(true);
     setError("");
     try {
-      const resp = await fetch(`${API_BASE}/storage/uploads/request-url`, {
+      const arrayBuffer = await file.arrayBuffer();
+      const resp = await fetch(`${API_BASE}/storage/uploads/direct`, {
         method: "POST",
         headers: {
-          "Content-Type": "application/json",
+          "Content-Type": file.type || "application/octet-stream",
+          "X-File-Name": file.name,
           Authorization: `Bearer ${ADMIN_TOKEN}`,
         },
-        body: JSON.stringify({
-          name: file.name,
-          size: file.size,
-          contentType: file.type,
-          isPublic: true,
-        }),
+        body: arrayBuffer,
       });
-      if (!resp.ok) throw new Error("Failed to get upload URL");
-      const { uploadURL, objectPath } = await resp.json();
-      const putResp = await fetch(uploadURL, {
-        method: "PUT",
-        headers: { "Content-Type": file.type },
-        body: file,
-      });
-      if (!putResp.ok) throw new Error("Failed to upload file");
+      if (!resp.ok) {
+        const errJson = await resp.json().catch(() => ({}));
+        throw new Error(errJson.error || "فشل رفع الملف");
+      }
+      const { objectPath } = await resp.json();
       const servedUrl = `${API_BASE}/storage${objectPath}`;
       onChange(servedUrl);
     } catch (err) {
@@ -80,6 +74,9 @@ export default function ImageUpload({
             src={value}
             alt="preview"
             className="h-32 w-auto rounded-lg border border-slate-200 object-cover shadow-sm"
+            onError={(e) => {
+              (e.target as HTMLImageElement).style.display = "none";
+            }}
           />
           <button
             type="button"
@@ -102,9 +99,9 @@ export default function ImageUpload({
 
       <label
         htmlFor={inputId}
-        className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-200 text-sm font-medium transition-all
+        className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-200 text-sm font-medium transition-all select-none
           ${uploading
-            ? "bg-slate-100 text-slate-400 cursor-not-allowed"
+            ? "bg-slate-100 text-slate-400 cursor-not-allowed pointer-events-none"
             : "bg-white text-[#1B2B6B] hover:bg-[#f2f3f6] cursor-pointer"
           }`}
       >

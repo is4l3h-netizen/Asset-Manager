@@ -1,4 +1,4 @@
-import { Router, type IRouter, type Request, type Response } from "express";
+import express, { Router, type IRouter, type Request, type Response } from "express";
 import { Readable } from "stream";
 import {
   RequestUploadUrlBody,
@@ -42,6 +42,39 @@ router.post("/storage/uploads/request-url", async (req: Request, res: Response) 
     res.status(500).json({ error: "Failed to generate upload URL" });
   }
 });
+
+/**
+ * POST /storage/uploads/direct
+ *
+ * Upload a file directly through the server (avoids browser→GCS CORS issues).
+ * Client sends the raw binary file body with:
+ *   Content-Type: <mime type of the file>
+ *   X-File-Name: <original filename> (optional)
+ * Returns { objectPath } which can be used to serve via /storage/objects/*
+ */
+router.post(
+  "/storage/uploads/direct",
+  express.raw({ type: "*/*", limit: "10mb" }),
+  async (req: Request, res: Response) => {
+    try {
+      const contentType =
+        (req.headers["content-type"] as string) || "application/octet-stream";
+      const buffer = req.body as Buffer;
+      if (!buffer || buffer.length === 0) {
+        res.status(400).json({ error: "Empty file body" });
+        return;
+      }
+      const objectPath = await objectStorageService.uploadObjectEntityBuffer(
+        buffer,
+        contentType
+      );
+      res.json({ objectPath });
+    } catch (error) {
+      req.log.error({ err: error }, "Error uploading file directly");
+      res.status(500).json({ error: "Failed to upload file" });
+    }
+  }
+);
 
 /**
  * GET /storage/public-objects/*

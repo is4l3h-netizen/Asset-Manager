@@ -54,13 +54,18 @@ export default function RichEditor({ value, onChange, placeholder }: RichEditorP
     e.target.value = "";
     if (!file || !editor) return;
     try {
-      const resp = await fetch(`${API_BASE}/storage/uploads/request-url`, {
+      const arrayBuffer = await file.arrayBuffer();
+      const resp = await fetch(`${API_BASE}/storage/uploads/direct`, {
         method: "POST",
-        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${ADMIN_TOKEN}` },
-        body: JSON.stringify({ name: file.name, size: file.size, contentType: file.type, isPublic: true }),
+        headers: {
+          "Content-Type": file.type || "application/octet-stream",
+          "X-File-Name": file.name,
+          "Authorization": `Bearer ${ADMIN_TOKEN}`,
+        },
+        body: arrayBuffer,
       });
-      const { uploadURL, objectPath } = await resp.json();
-      await fetch(uploadURL, { method: "PUT", headers: { "Content-Type": file.type }, body: file });
+      if (!resp.ok) throw new Error("Upload failed");
+      const { objectPath } = await resp.json();
       const servedUrl = `${API_BASE}/storage${objectPath}`;
       editor.chain().focus().setImage({ src: servedUrl, alt: file.name }).run();
     } catch (err) {
