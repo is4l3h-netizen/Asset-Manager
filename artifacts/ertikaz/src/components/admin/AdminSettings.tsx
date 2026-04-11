@@ -980,8 +980,8 @@ export default function AdminSettings() {
               </InfoBanner>
               <StitchField label="رئيس مجلس الإدارة">
                 <input
-                  value={settings["board_chairman_name"] || ""}
-                  onChange={e => update("board_chairman_name", e.target.value)}
+                  value={settings["about_chairman_name"] || ""}
+                  onChange={e => update("about_chairman_name", e.target.value)}
                   placeholder="اسم الرئيس"
                   dir="rtl"
                   className={stitchInputCls}
@@ -989,15 +989,15 @@ export default function AdminSettings() {
               </StitchField>
               <StitchField label="منصبه / وصفه">
                 <input
-                  value={settings["board_chairman_title"] || ""}
-                  onChange={e => update("board_chairman_title", e.target.value)}
+                  value={settings["about_chairman_title"] || ""}
+                  onChange={e => update("about_chairman_title", e.target.value)}
                   placeholder="رئيس مجلس الإدارة"
                   dir="rtl"
                   className={stitchInputCls}
                 />
               </StitchField>
               <StitchField label="أعضاء مجلس الإدارة">
-                <BoardMembersEditor keyName="board_members" settings={settings} onChange={update} />
+                <BoardMembersEditor keyName="about_board_members" settings={settings} onChange={update} />
               </StitchField>
             </div>
           </AdminCard>
