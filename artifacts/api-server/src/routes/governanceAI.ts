@@ -285,10 +285,18 @@ router.post("/governance/ai-generate", async (req, res) => {
     res.end();
   } catch (err) {
     console.error("Governance AI error:", err);
+    const msg = err instanceof Error ? err.message : "";
+    const isQuota = msg.includes("429") || msg.includes("RESOURCE_EXHAUSTED") || msg.includes("quota");
+    const errMsg = isQuota
+      ? "نفدت حصة Gemini API المجانية. أدخل مفتاح API خاصاً في الإعدادات > الذكاء الاصطناعي."
+      : "حدث خطأ أثناء التوليد";
+    const isKeyMissing = !msg && !(await getGeminiConfig()).apiKey;
+    const finalMsg = isKeyMissing ? "لم يتم إعداد مفتاح Gemini API. اذهب إلى الإعدادات > الذكاء الاصطناعي." : errMsg;
     if (!res.headersSent) {
-      res.status(500).json({ error: "حدث خطأ أثناء التوليد" });
+      const code = isQuota ? 429 : 500;
+      res.status(code).json({ error: finalMsg, quota: isQuota });
     } else {
-      res.write(`data: ${JSON.stringify({ error: "حدث خطأ أثناء التوليد" })}\n\n`);
+      res.write(`data: ${JSON.stringify({ error: finalMsg, quota: isQuota })}\n\n`);
       res.end();
     }
   }
@@ -337,10 +345,15 @@ router.post("/governance/ai-generate-custom", async (req, res) => {
     res.end();
   } catch (err) {
     console.error("Custom governance AI error:", err);
+    const msg = err instanceof Error ? err.message : "";
+    const isQuota = msg.includes("429") || msg.includes("RESOURCE_EXHAUSTED") || msg.includes("quota");
+    const errMsg = isQuota
+      ? "نفدت حصة Gemini API المجانية. أدخل مفتاح API خاصاً في الإعدادات > الذكاء الاصطناعي."
+      : "حدث خطأ أثناء التوليد";
     if (!res.headersSent) {
-      res.status(500).json({ error: "حدث خطأ أثناء التوليد" });
+      res.status(isQuota ? 429 : 500).json({ error: errMsg, quota: isQuota });
     } else {
-      res.write(`data: ${JSON.stringify({ error: "حدث خطأ أثناء التوليد" })}\n\n`);
+      res.write(`data: ${JSON.stringify({ error: errMsg, quota: isQuota })}\n\n`);
       res.end();
     }
   }

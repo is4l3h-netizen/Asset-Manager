@@ -125,6 +125,7 @@ export default function AdminGovernance() {
   const [aiGenerating, setAiGenerating] = useState(false);
   const [aiOutput, setAiOutput] = useState("");
   const [aiCopied, setAiCopied] = useState(false);
+  const [aiError, setAiError] = useState<{ msg: string; quota: boolean } | null>(null);
   const aiOutputRef = useRef<HTMLTextAreaElement>(null);
   const [logoBase64, setLogoBase64] = useState<string>("");
 
@@ -223,7 +224,10 @@ export default function AdminGovernance() {
       headers: { "Content-Type": "application/json", "Authorization": `Bearer ${ADMIN_TOKEN}` },
       body: JSON.stringify({ docType, extraContext: extraCtx }),
     });
-    if (!res.body) throw new Error("No stream");
+    if (!res.ok || !res.body) {
+      const errJson = await res.json().catch(() => ({ error: "خطأ في الاتصال بالخادم" }));
+      throw Object.assign(new Error(errJson.error || "خطأ في التوليد"), { quota: errJson.quota });
+    }
     const reader = res.body.getReader();
     const decoder = new TextDecoder();
     let buffer = "";
@@ -264,7 +268,10 @@ export default function AdminGovernance() {
       headers: { "Content-Type": "application/json", "Authorization": `Bearer ${ADMIN_TOKEN}` },
       body: JSON.stringify({ title: customTitle, description: customDesc, extraContext: extraCtx }),
     });
-    if (!res.body) throw new Error("No stream");
+    if (!res.ok || !res.body) {
+      const errJson = await res.json().catch(() => ({ error: "خطأ في الاتصال بالخادم" }));
+      throw Object.assign(new Error(errJson.error || "خطأ في التوليد"), { quota: errJson.quota });
+    }
     const reader = res.body.getReader();
     const decoder = new TextDecoder();
     let buffer = "";
@@ -357,8 +364,14 @@ export default function AdminGovernance() {
           setBatchDocs(prev => prev.map(d => d.key === k ? { ...d, content: text } : d));
         });
         setBatchDocs(prev => prev.map(d => d.key === k ? { ...d, status: "done", content: text } : d));
-      } catch {
-        setBatchDocs(prev => prev.map(d => d.key === k ? { ...d, status: "error", errorMsg: "فشل التوليد" } : d));
+      } catch (err) {
+        const e = err as Error & { quota?: boolean };
+        const errMsg = e.message || "فشل التوليد";
+        setBatchDocs(prev => prev.map(d => d.key === k ? { ...d, status: "error", errorMsg: errMsg } : d));
+        if (e.quota) {
+          setAiError({ msg: errMsg, quota: true });
+          break;
+        }
       }
     }
     setBatchRunning(false);
@@ -592,10 +605,12 @@ export default function AdminGovernance() {
       setAiGenerating(true);
       setAiOutput("");
       setUploadedUrl("");
+      setAiError(null);
       try {
         await streamDocCustom(chunk => setAiOutput(prev => prev + chunk));
-      } catch {
-        toast({ title: "فشل التوليد — تحقق من الاتصال", variant: "destructive" });
+      } catch (err) {
+        const e = err as Error & { quota?: boolean };
+        setAiError({ msg: e.message || "فشل التوليد — تحقق من الاتصال", quota: !!e.quota });
       } finally {
         setAiGenerating(false);
       }
@@ -605,10 +620,12 @@ export default function AdminGovernance() {
     setAiGenerating(true);
     setAiOutput("");
     setUploadedUrl("");
+    setAiError(null);
     try {
       await streamDoc(aiDocType, chunk => setAiOutput(prev => prev + chunk));
-    } catch {
-      toast({ title: "فشل التوليد — تحقق من الاتصال", variant: "destructive" });
+    } catch (err) {
+      const e = err as Error & { quota?: boolean };
+      setAiError({ msg: e.message || "فشل التوليد — تحقق من الاتصال", quota: !!e.quota });
     } finally {
       setAiGenerating(false);
     }
@@ -1188,11 +1205,24 @@ export default function AdminGovernance() {
                       : <><Sparkles size={14} /> توليد: {customTitle.trim() || "أدخل العنوان"}</>}
                   </Button>
                   {aiOutput && !aiGenerating && (
-                    <Button variant="ghost" size="sm" onClick={() => { setAiOutput(""); setUploadedUrl(""); }} className="gap-1 text-muted-foreground">
+                    <Button variant="ghost" size="sm" onClick={() => { setAiOutput(""); setUploadedUrl(""); setAiError(null); }} className="gap-1 text-muted-foreground">
                       <RotateCcw size={13} /> مسح
                     </Button>
                   )}
                 </div>
+
+                {aiError && !aiGenerating && (
+                  <div className={`rounded-xl p-4 border text-sm space-y-1.5 ${aiError.quota ? "bg-amber-50 border-amber-200 text-amber-800" : "bg-red-50 border-red-200 text-red-700"}`}>
+                    <p className="font-black text-[13px]">{aiError.quota ? "⚠️ نفدت حصة Gemini API" : "❌ خطأ في التوليد"}</p>
+                    <p className="leading-relaxed">{aiError.msg}</p>
+                    {aiError.quota && (
+                      <p className="text-xs font-semibold mt-1">
+                        انتقل إلى <strong>الإعدادات ← الذكاء الاصطناعي</strong> وأدخل مفتاح API خاصاً من{" "}
+                        <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" className="underline text-[#C8973B]">Google AI Studio</a>.
+                      </p>
+                    )}
+                  </div>
+                )}
 
                 {(aiOutput || aiGenerating) && (
                   <div className="space-y-2">
@@ -1292,11 +1322,24 @@ export default function AdminGovernance() {
                     : <><Sparkles size={14} /> توليد: {DOC_TYPES.find(d => d.key === aiDocType)?.title}</>}
                 </Button>
                 {aiOutput && !aiGenerating && (
-                  <Button variant="ghost" size="sm" onClick={() => { setAiOutput(""); setUploadedUrl(""); }} className="gap-1 text-muted-foreground">
+                  <Button variant="ghost" size="sm" onClick={() => { setAiOutput(""); setUploadedUrl(""); setAiError(null); }} className="gap-1 text-muted-foreground">
                     <RotateCcw size={13} /> مسح
                   </Button>
                 )}
               </div>
+
+              {aiError && !aiGenerating && (
+                <div className={`rounded-xl p-4 border text-sm space-y-1.5 ${aiError.quota ? "bg-amber-50 border-amber-200 text-amber-800" : "bg-red-50 border-red-200 text-red-700"}`}>
+                  <p className="font-black text-[13px]">{aiError.quota ? "⚠️ نفدت حصة Gemini API" : "❌ خطأ في التوليد"}</p>
+                  <p className="leading-relaxed">{aiError.msg}</p>
+                  {aiError.quota && (
+                    <p className="text-xs font-semibold mt-1">
+                      انتقل إلى <strong>الإعدادات ← الذكاء الاصطناعي</strong> وأدخل مفتاح API خاصاً من{" "}
+                      <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" className="underline text-[#C8973B]">Google AI Studio</a>.
+                    </p>
+                  )}
+                </div>
+              )}
 
               {(aiOutput || aiGenerating) && (
                 <div className="space-y-2">
