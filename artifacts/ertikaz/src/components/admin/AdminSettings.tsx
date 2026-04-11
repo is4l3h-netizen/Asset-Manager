@@ -1047,31 +1047,58 @@ export default function AdminSettings() {
       {/* ── About the Association ──────────────────────────────────── */}
       {activeTab === "about" && (
         <div className="space-y-6 max-w-3xl">
-          <AdminCard icon={<Users className="w-5 h-5" />} title="مجلس الإدارة">
+          <AdminCard icon={<Users className="w-5 h-5" />} title="رئيس مجلس الإدارة وكلمته">
+            <div className="space-y-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <StitchField label="الاسم">
+                  <input
+                    value={settings["about_chairman_name"] || ""}
+                    onChange={e => update("about_chairman_name", e.target.value)}
+                    placeholder="اسم الرئيس"
+                    dir="rtl"
+                    className={stitchInputCls}
+                  />
+                </StitchField>
+                <StitchField label="المنصب / الوصف">
+                  <input
+                    value={settings["about_chairman_title"] || ""}
+                    onChange={e => update("about_chairman_title", e.target.value)}
+                    placeholder="رئيس مجلس الإدارة"
+                    dir="rtl"
+                    className={stitchInputCls}
+                  />
+                </StitchField>
+              </div>
+              <StitchField label="صورة الرئيس">
+                <ImageUpload
+                  value={settings["about_chairman_image"] || ""}
+                  onChange={url => update("about_chairman_image", url)}
+                  label="رفع صورة رئيس مجلس الإدارة"
+                />
+              </StitchField>
+              <StitchField label="كلمة رئيس مجلس الإدارة">
+                <textarea
+                  value={settings["about_chairman_message"] || ""}
+                  onChange={e => update("about_chairman_message", e.target.value)}
+                  rows={8}
+                  dir="rtl"
+                  className={stitchInputCls + " resize-none"}
+                  placeholder="بسم الله الرحمن الرحيم..."
+                />
+              </StitchField>
+            </div>
+          </AdminCard>
+
+          <AdminCard icon={<Users className="w-5 h-5" />} title="مجلس الإدارة والفريق التنفيذي">
             <div className="space-y-4">
               <InfoBanner type="info">
                 أضف أعضاء مجلس الإدارة مع صورة كل عضو ومنصبه. تظهر هذه البيانات في صفحة "عن الجمعية".
               </InfoBanner>
-              <StitchField label="رئيس مجلس الإدارة">
-                <input
-                  value={settings["about_chairman_name"] || ""}
-                  onChange={e => update("about_chairman_name", e.target.value)}
-                  placeholder="اسم الرئيس"
-                  dir="rtl"
-                  className={stitchInputCls}
-                />
-              </StitchField>
-              <StitchField label="منصبه / وصفه">
-                <input
-                  value={settings["about_chairman_title"] || ""}
-                  onChange={e => update("about_chairman_title", e.target.value)}
-                  placeholder="رئيس مجلس الإدارة"
-                  dir="rtl"
-                  className={stitchInputCls}
-                />
-              </StitchField>
               <StitchField label="أعضاء مجلس الإدارة">
                 <BoardMembersEditor keyName="about_board_members" settings={settings} onChange={update} />
+              </StitchField>
+              <StitchField label="الفريق التنفيذي">
+                <BoardMembersEditor keyName="about_team_members" settings={settings} onChange={update} />
               </StitchField>
             </div>
           </AdminCard>
@@ -1096,7 +1123,7 @@ export default function AdminSettings() {
             </div>
           </AdminCard>
 
-          <AdminCard icon={<FileText className="w-5 h-5" />} title="نص مقدمة الجمعية">
+          <AdminCard icon={<FileText className="w-5 h-5" />} title="محتوى صفحة عن الجمعية">
             <StitchField label="فقرة التعريف بالجمعية">
               <textarea
                 value={settings["about_intro"] || ""}
@@ -1114,6 +1141,36 @@ export default function AdminSettings() {
             <StitchField label="الرسالة">
               <input value={settings["about_mission"] || ""} onChange={e => update("about_mission", e.target.value)}
                 placeholder="تعزيز ثقافة إدارة المخاطر والأزمات..." dir="rtl" className={stitchInputCls} />
+            </StitchField>
+            <StitchField label="القيم (مفصولة بـ |)">
+              <textarea
+                value={settings["about_values"] || ""}
+                onChange={e => update("about_values", e.target.value)}
+                rows={3}
+                dir="rtl"
+                className={stitchInputCls + " resize-none"}
+                placeholder="المسؤولية المجتمعية|الشفافية والنزاهة|التميز والابتكار|الشراكة والتعاون|الاستدامة"
+              />
+            </StitchField>
+            <StitchField label="الأهداف (مفصولة بـ |)">
+              <textarea
+                value={settings["about_goals"] || ""}
+                onChange={e => update("about_goals", e.target.value)}
+                rows={4}
+                dir="rtl"
+                className={stitchInputCls + " resize-none"}
+                placeholder="تطوير الكوادر الوطنية|نشر ثقافة الوعي|إعداد الأبحاث والدراسات|تعزيز الشراكات"
+              />
+            </StitchField>
+            <StitchField label="الأهداف الاستراتيجية (مفصولة بـ |)">
+              <textarea
+                value={settings["about_strategic_objectives"] || ""}
+                onChange={e => update("about_strategic_objectives", e.target.value)}
+                rows={3}
+                dir="rtl"
+                className={stitchInputCls + " resize-none"}
+                placeholder="بناء شبكة وطنية من الخبراء|تطوير إطار وطني لتقييم المخاطر|إطلاق منصة رقمية متكاملة"
+              />
             </StitchField>
             <StitchField label="مجالات العمل (مفصولة بـ |)">
               <textarea

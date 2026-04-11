@@ -130,6 +130,8 @@ router.get("/settings", async (req, res): Promise<void> => {
     map[s.key] = s.value;
     full.push(s);
   }
+  res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+  res.setHeader("Pragma", "no-cache");
   res.json({ settings: map, full });
 });
 
