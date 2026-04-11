@@ -18,6 +18,13 @@ export default function About() {
   const goalsRaw = settings["about_goals"] || "تطوير الكوادر الوطنية|نشر ثقافة الوعي|إعداد الأبحاث والدراسات|تعزيز الشراكات";
   const strategicRaw = settings["about_strategic_objectives"] || "بناء شبكة وطنية من الخبراء|تطوير إطار وطني لتقييم المخاطر|إطلاق منصة رقمية متكاملة";
   const workAreasRaw = settings["about_work_areas"] || "تقييم المخاطر المؤسسية|إدارة الأزمات والطوارئ|التدريب وبناء القدرات|البحث والدراسات المتخصصة";
+
+  const stats = [
+    { number: settings["about_stat1_number"] || "١٥٬٠٠٠+", label: settings["about_stat1_label"] || "مستفيد" },
+    { number: settings["about_stat2_number"] || "٤٥+",     label: settings["about_stat2_label"] || "مشروع وطني" },
+    { number: settings["about_stat3_number"] || "١٢٠+",    label: settings["about_stat3_label"] || "دورة تدريبية" },
+    { number: settings["about_stat4_number"] || "٢٠+",     label: settings["about_stat4_label"] || "شريك استراتيجي" },
+  ];
   const chairmanName = settings["about_chairman_name"] || "دارين محمد خليل بن ابراهيم بخارى";
   const chairmanTitle = settings["about_chairman_title"] || "رئيس مجلس إدارة جمعية ارتكاز";
   const chairmanMessage = settings["about_chairman_message"] || "بسم الله الرحمن الرحيم، والصلاة والسلام على أشرف الأنبياء والمرسلين،\n\nإن الوقوف على مفترق الطريق بين الخطر والأمان، هو المكان الذي تختار فيه الأمم مصيرها؛ فالمجتمعات التي تُدرك طبيعة المخاطر وتُحسن التعامل معها، هي وحدها القادرة على تحويل الأزمات إلى فرص، والتحديات إلى منطلقات للنهوض.\n\nفي ظل ما تشهده المملكة العربية السعودية من مسيرة تحوّل نوعية في إطار رؤية 2030، التي تستهدف بناء مجتمع آمن واعٍ ومتماسك، وتنويع الاقتصاد الوطني وتعزيز جودة حياة المواطن — جاءت جمعية ارتكاز لإدارة المخاطر والأزمات امتداداً طبيعياً لهذا التوجه الوطني الاستراتيجي، ورافداً أصيلاً للمنظومة الوطنية لتحقيق الأمن المجتمعي والمؤسسي.\n\nإننا في ارتكاز نؤمن أن إدارة المخاطر ليست استجابةً للطوارئ بقدر ما هي منهجية تفكير وثقافة مؤسسية متجذّرة. من هذا الإيمان، نعمل على تأهيل الكوادر الوطنية، ونشر الوعي المعرفي في القطاعين العام والخاص، وبناء شراكات استراتيجية تُعزّز قدرات الوطن في مواجهة المتغيرات.\n\nنحن هنا لأن المستقبل يستحق الاستعداد.";
@@ -66,6 +73,20 @@ export default function About() {
             <p className="text-white/65 text-lg leading-relaxed">
               جمعية سعودية غير ربحية رائدة في مجال إدارة المخاطر والأزمات، تسعى إلى بناء مجتمع آمن واعي.
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Stats Bar */}
+      <section className="bg-white border-b border-[hsl(220_18%_90%)]">
+        <div className="container mx-auto px-6">
+          <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-x-reverse divide-[hsl(220_18%_90%)]">
+            {stats.map((s, i) => (
+              <div key={i} className="py-8 px-6 text-center">
+                <p className="text-3xl font-black text-[hsl(228_57%_22%)] mb-1" dir="ltr">{s.number}</p>
+                <p className="text-sm text-[hsl(220_10%_45%)] font-medium">{s.label}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -243,7 +264,7 @@ export default function About() {
         <div className="container mx-auto px-6 text-center">
           <h2 className="text-3xl font-black text-white mb-4">كن جزءاً من رحلتنا</h2>
           <p className="text-white/65 text-lg mb-8 max-w-xl mx-auto">
-            انضم إلى شبكتنا من المتطوعين والشركاء وساهم في بناء مجتمع أكثر أماناً.
+            انضم إلى شبكتنا من المتطوعين والشركاء وساهم في بناء مجتمع آمن واعٍ.
           </p>
           <div className="flex items-center justify-center gap-4 flex-wrap">
             <Link

@@ -22,7 +22,7 @@ export default function Volunteer() {
   const [humanVerified, setHumanVerified] = useState(false);
 
   const title = settings["volunteer_page_title"] || "تطوّع معنا";
-  const intro = settings["volunteer_page_intro"] || "كن جزءاً من رحلتنا نحو مجتمع أكثر أماناً ومرونة.";
+  const intro = settings["volunteer_page_intro"] || "كن جزءاً من رحلتنا نحو مجتمع آمن واعٍ ومستدام.";
   const benefitsRaw = settings["volunteer_benefits"] || "شهادة تطوع معتمدة|تطوير المهارات المهنية|الانضمام لشبكة خبراء|المشاركة في فعاليات";
   const areasRaw = settings["volunteer_areas"] || "التدريب والتعليم|البحث والدراسات|التوعية المجتمعية|الإدارة والتنظيم|التقنية والرقمنة|الإعلام والتواصل";
 
@@ -72,7 +72,7 @@ export default function Volunteer() {
           qualification: form.qualification,
           specialization: form.specialization,
           experienceYears: form.experienceYears,
-          availableDays: form.agreedArea,
+          availableDays: form.agreedArea || form.availableDays,
           hoursPerWeek: form.hoursPerWeek,
           motivation: form.motivation,
           skills: form.skills,

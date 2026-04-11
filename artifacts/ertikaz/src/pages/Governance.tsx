@@ -10,9 +10,12 @@ const API_BASE = import.meta.env.BASE_URL + "api";
 
 function normalizeFileUrl(url: string): string {
   if (!url) return url;
-  const publicObjectsPattern = /\/storage\/public-objects\/objects\//;
-  if (publicObjectsPattern.test(url)) {
-    return url.replace("/storage/public-objects/objects/", "/storage/objects/");
+  // Fix legacy double-path patterns (e.g. /storage/public-objects/objects/ or /storage/objects/objects/)
+  url = url.replace(/\/storage\/public-objects\/+objects\//, "/storage/objects/");
+  url = url.replace(/\/storage\/objects\/+objects\//, "/storage/objects/");
+  // Ensure URL starts with correct BASE_URL prefix
+  if (url.startsWith("/api/storage/")) {
+    url = import.meta.env.BASE_URL + url.replace(/^\//, "");
   }
   return url;
 }

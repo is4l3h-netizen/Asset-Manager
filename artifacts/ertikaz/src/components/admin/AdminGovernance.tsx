@@ -260,8 +260,9 @@ export default function AdminGovernance() {
       body: blob,
     });
 
-    // Build public-serving URL via /api/storage/objects/...
-    const fileUrl = `${API_BASE}/storage/objects/${objectPath}`;
+    // Build serving URL — strip leading /objects/ so route doesn't double-prefix it
+    const cleanPath = objectPath.replace(/^\/objects\//, "").replace(/^\//, "");
+    const fileUrl = `${API_BASE}/storage/objects/${cleanPath}`;
 
     // Link to governance section
     await fetch(`${API_BASE}/governance/ai-link`, {
