@@ -58,7 +58,7 @@ export default function About() {
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 bg-[hsl(37_66%_47%/0.15)] border border-[hsl(37_66%_47%/0.30)] rounded-full px-4 py-1.5 mb-6">
               <span className="w-2 h-2 rounded-full bg-[hsl(37_66%_60%)]" />
-              <span className="text-[hsl(37_66%_70%)] text-xs font-semibold">نتعرف عليكم</span>
+              <span className="text-[hsl(37_66%_70%)] text-xs font-semibold">من نحن</span>
             </div>
             <h1 className="text-4xl md:text-5xl font-black text-white leading-tight mb-4">
               عن جمعية <span className="text-[hsl(37_66%_60%)]">ارتكاز</span>
