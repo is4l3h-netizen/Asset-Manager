@@ -228,7 +228,7 @@ async function getGeminiConfig(): Promise<{ apiKey: string; model: string }> {
     .where(eq(siteSettingsTable.key, "gemini_model"));
   return {
     apiKey: rows[0]?.value || process.env.GEMINI_API_KEY || "",
-    model: modelRows[0]?.value || process.env.GEMINI_MODEL || "gemini-2.0-flash",
+    model: modelRows[0]?.value || process.env.GEMINI_MODEL || "gemini-2.5-flash",
   };
 }
 

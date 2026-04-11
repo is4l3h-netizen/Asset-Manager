@@ -824,10 +824,10 @@ export default function AdminSettings() {
                   value={settings["gemini_model"] || ""}
                   onChange={e => update("gemini_model", e.target.value)}
                   dir="ltr"
-                  placeholder="gemini-2.0-flash"
+                  placeholder="gemini-2.5-flash"
                   className={stitchInputCls + " font-mono"}
                 />
-                <p className="text-xs text-slate-400 mt-1">اتركه فارغاً للاستخدام الافتراضي (gemini-2.0-flash)</p>
+                <p className="text-xs text-slate-400 mt-1">اتركه فارغاً للاستخدام الافتراضي (gemini-2.5-flash)</p>
               </StitchField>
 
               {settings["gemini_api_key"] && (
