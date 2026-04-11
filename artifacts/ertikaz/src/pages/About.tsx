@@ -18,7 +18,7 @@ export default function About() {
   const goalsRaw = settings["about_goals"] || "تطوير الكوادر الوطنية|نشر ثقافة الوعي|إعداد الأبحاث والدراسات|تعزيز الشراكات";
   const strategicRaw = settings["about_strategic_objectives"] || "بناء شبكة وطنية من الخبراء|تطوير إطار وطني لتقييم المخاطر|إطلاق منصة رقمية متكاملة";
   const workAreasRaw = settings["about_work_areas"] || "تقييم المخاطر المؤسسية|إدارة الأزمات والطوارئ|التدريب وبناء القدرات|البحث والدراسات المتخصصة";
-  const chairmanName = settings["about_chairman_name"] || "د. محمد بن عبدالله الغامدي";
+  const chairmanName = settings["about_chairman_name"] || "دارين محمد خليل بن ابراهيم بخارى";
   const chairmanTitle = settings["about_chairman_title"] || "رئيس مجلس إدارة جمعية ارتكاز";
   const chairmanMessage = settings["about_chairman_message"] || "بسم الله الرحمن الرحيم، يسعدني أن أُرحّب بكم في منصة جمعية ارتكاز لإدارة المخاطر والأزمات.";
   const chairmanImage = settings["about_chairman_image"] || "";
