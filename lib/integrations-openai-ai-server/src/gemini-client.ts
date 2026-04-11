@@ -2,12 +2,14 @@ const GEMINI_API_KEY = process.env.GEMINI_API_KEY || "";
 const GEMINI_MODEL   = process.env.GEMINI_MODEL   || "gemini-2.0-flash";
 const GEMINI_BASE    = "https://generativelanguage.googleapis.com/v1beta/models";
 
-export const isGeminiConfigured = () => !!GEMINI_API_KEY;
+export const isGeminiConfigured = (apiKey?: string) => !!(apiKey || GEMINI_API_KEY);
 
 export interface GeminiStreamOptions {
   systemPrompt?: string;
   temperature?:  number;
   maxTokens?:    number;
+  apiKey?:       string;
+  model?:        string;
 }
 
 /**
@@ -18,13 +20,15 @@ export async function* streamGeminiText(
   userPrompt: string,
   options: GeminiStreamOptions = {}
 ): AsyncGenerator<string> {
-  if (!GEMINI_API_KEY) {
+  const { systemPrompt, temperature = 0.7, maxTokens = 8192, apiKey, model } = options;
+  const resolvedKey = apiKey || GEMINI_API_KEY;
+  const resolvedModel = model || GEMINI_MODEL;
+
+  if (!resolvedKey) {
     throw new Error("GEMINI_API_KEY غير مُعيَّن في متغيرات البيئة");
   }
 
-  const { systemPrompt, temperature = 0.7, maxTokens = 8192 } = options;
-
-  const url = `${GEMINI_BASE}/${GEMINI_MODEL}:streamGenerateContent?key=${GEMINI_API_KEY}&alt=sse`;
+  const url = `${GEMINI_BASE}/${resolvedModel}:streamGenerateContent?key=${resolvedKey}&alt=sse`;
 
   const body: Record<string, unknown> = {
     contents: [{ role: "user", parts: [{ text: userPrompt }] }],
@@ -89,4 +93,11 @@ export async function generateGeminiText(
     chunks.push(chunk);
   }
   return chunks.join("");
+}
+
+/**
+ * Returns the effective Gemini API key (provided > env).
+ */
+export function resolveGeminiApiKey(override?: string): string {
+  return override || GEMINI_API_KEY;
 }

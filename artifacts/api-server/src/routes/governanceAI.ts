@@ -220,11 +220,23 @@ for (const [key, tmpl] of Object.entries(DOC_TEMPLATES)) {
   DOC_GROUPS[tmpl.group].push(key);
 }
 
+// ─── helper: get effective Gemini config from DB → env fallback ───
+async function getGeminiConfig(): Promise<{ apiKey: string; model: string }> {
+  const rows = await db.select().from(siteSettingsTable)
+    .where(eq(siteSettingsTable.key, "gemini_api_key"));
+  const modelRows = await db.select().from(siteSettingsTable)
+    .where(eq(siteSettingsTable.key, "gemini_model"));
+  return {
+    apiKey: rows[0]?.value || process.env.GEMINI_API_KEY || "",
+    model: modelRows[0]?.value || process.env.GEMINI_MODEL || "gemini-2.0-flash",
+  };
+}
+
 // ─── GET AI status ────────────────────────────────────────────────
-router.get("/governance/ai-status", (_req, res) => {
-  const model = process.env.GEMINI_MODEL || "gemini-2.0-flash";
+router.get("/governance/ai-status", async (_req, res) => {
+  const { apiKey, model } = await getGeminiConfig();
   res.json({
-    configured: isGeminiConfigured(),
+    configured: isGeminiConfigured(apiKey),
     provider: "gemini",
     model,
   });
@@ -251,7 +263,10 @@ router.post("/governance/ai-generate", async (req, res) => {
       return;
     }
 
-    const settingRows = await db.select().from(siteSettingsTable).where(eq(siteSettingsTable.key, "org_name"));
+    const [settingRows, geminiConfig] = await Promise.all([
+      db.select().from(siteSettingsTable).where(eq(siteSettingsTable.key, "org_name")),
+      getGeminiConfig(),
+    ]);
     const orgName = settingRows[0]?.value || "جمعية ارتكاز لإدارة المخاطر والأزمات";
     const template = DOC_TEMPLATES[docType];
 
@@ -262,7 +277,7 @@ router.post("/governance/ai-generate", async (req, res) => {
     res.setHeader("Cache-Control", "no-cache");
     res.setHeader("Connection", "keep-alive");
 
-    for await (const chunk of streamGeminiText(userPrompt, { systemPrompt, maxTokens: 8192 })) {
+    for await (const chunk of streamGeminiText(userPrompt, { systemPrompt, maxTokens: 8192, apiKey: geminiConfig.apiKey, model: geminiConfig.model })) {
       res.write(`data: ${JSON.stringify({ content: chunk })}\n\n`);
     }
 

@@ -8,7 +8,7 @@ import {
   Globe2, Phone,
   Twitter, Linkedin, Facebook, Youtube,
   Upload, CheckCircle2, AlertTriangle, Shield, FileText, ExternalLink,
-  Type, Megaphone, Home, Server, Users, Plus, Pencil, Trash2, X
+  Type, Megaphone, Home, Server, Users, Plus, Pencil, Trash2, X, Sparkles
 } from "lucide-react";
 import RichEditor from "./RichEditor";
 import {
@@ -370,6 +370,7 @@ const TABS = [
   { value: "smtp", label: "إعدادات البريد" },
   { value: "seo", label: "محركات البحث" },
   { value: "moyasar", label: "ميسر للدفع" },
+  { value: "ai", label: "الذكاء الاصطناعي" },
   { value: "legal", label: "الصفحات القانونية" },
   { value: "advanced", label: "متقدم" },
 ];
@@ -758,6 +759,49 @@ export default function AdminSettings() {
 
               {settings["moyasar_publishable_key"] && (
                 <InfoBanner type="success">✓ مفتاح API مُعدَّل — بوابة الدفع جاهزة للاستخدام</InfoBanner>
+              )}
+            </div>
+          </AdminCard>
+        </div>
+      )}
+
+      {/* AI */}
+      {activeTab === "ai" && (
+        <div className="space-y-6">
+          <AdminCard icon={<Sparkles className="w-5 h-5" />} title="مفاتيح الذكاء الاصطناعي">
+            <div className="space-y-5">
+              <InfoBanner type="info">
+                أدخل مفتاح Gemini API لتفعيل التوليد التلقائي لوثائق الحوكمة. يمكنك الحصول على مفتاح مجاني من{" "}
+                <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" className="underline font-semibold">
+                  Google AI Studio
+                </a>.
+              </InfoBanner>
+
+              <StitchField label="مفتاح Gemini API">
+                <input
+                  value={settings["gemini_api_key"] || ""}
+                  onChange={e => update("gemini_api_key", e.target.value)}
+                  dir="ltr"
+                  type="password"
+                  placeholder="AIzaSy••••••••••••••••••••••••••••••••••"
+                  className={stitchInputCls + " font-mono tracking-widest"}
+                  autoComplete="new-password"
+                />
+              </StitchField>
+
+              <StitchField label="النموذج المستخدم">
+                <input
+                  value={settings["gemini_model"] || ""}
+                  onChange={e => update("gemini_model", e.target.value)}
+                  dir="ltr"
+                  placeholder="gemini-2.0-flash"
+                  className={stitchInputCls + " font-mono"}
+                />
+                <p className="text-xs text-slate-400 mt-1">اتركه فارغاً للاستخدام الافتراضي (gemini-2.0-flash)</p>
+              </StitchField>
+
+              {settings["gemini_api_key"] && (
+                <InfoBanner type="success">✓ مفتاح Gemini API مُعدَّل — نظام الذكاء الاصطناعي جاهز للاستخدام</InfoBanner>
               )}
             </div>
           </AdminCard>
