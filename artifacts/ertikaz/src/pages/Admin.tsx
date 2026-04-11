@@ -120,7 +120,7 @@ export default function Admin() {
               <p className="text-gray-500 text-sm mt-1">أدخل بيانات الدخول للمتابعة</p>
             </div>
 
-            <form onSubmit={handleLogin} className="space-y-5">
+            <form onSubmit={handleLogin} className="space-y-5" noValidate>
               {loginError && (
                 <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm flex items-center gap-2">
                   <XCircle className="w-4 h-4 shrink-0" />
@@ -511,7 +511,7 @@ function ProjectsAdmin() {
           <DialogHeader>
             <DialogTitle className="text-xl font-bold">{editItem ? "تعديل المشروع" : "إضافة مشروع جديد"}</DialogTitle>
           </DialogHeader>
-          <form onSubmit={handleSubmit} className="space-y-5 mt-2">
+          <form onSubmit={handleSubmit} className="space-y-5 mt-2" noValidate>
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-1.5 col-span-2">
                 <Label className="font-medium">عنوان المشروع *</Label>
@@ -695,7 +695,7 @@ function NewsAdmin() {
           <DialogHeader>
             <DialogTitle className="text-xl font-bold">{editItem ? "تعديل الخبر" : "إضافة خبر جديد"}</DialogTitle>
           </DialogHeader>
-          <form onSubmit={handleSubmit} className="space-y-5 mt-2">
+          <form onSubmit={handleSubmit} className="space-y-5 mt-2" noValidate>
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-1.5 col-span-2">
                 <Label className="font-medium">عنوان الخبر *</Label>
