@@ -20,13 +20,12 @@ function WorkingHoursTable({ scheduleJson }: { scheduleJson: string }) {
   if (!schedule.length) return null;
 
   return (
-    <div className="mt-3 overflow-hidden" style={{ borderRadius: "0.375rem", border: "1px solid rgba(255,255,255,0.07)" }}>
+    <div dir="rtl" className="mt-3 overflow-hidden" style={{ borderRadius: "0.375rem", border: "1px solid rgba(255,255,255,0.07)" }}>
       {/* Header */}
-      <div className="flex items-center justify-between px-3 py-2 border-b border-white/[0.06]"
+      <div className="flex items-center gap-2 px-3 py-2 border-b border-white/[0.06]"
         style={{ background: "rgba(200,151,59,0.10)" }}>
-        <p className="flex items-center gap-1.5 text-[#C8973B] text-[11px] font-black tracking-wide">
-          <Clock className="w-3 h-3" /> أيام وساعات العمل
-        </p>
+        <Clock className="w-3 h-3 text-[#C8973B] shrink-0" />
+        <span className="text-[#C8973B] text-[11px] font-black tracking-wide">أيام وساعات العمل</span>
       </div>
       {/* Rows */}
       <div className="divide-y divide-white/[0.05]">
@@ -34,13 +33,15 @@ function WorkingHoursTable({ scheduleJson }: { scheduleJson: string }) {
           <div
             key={i}
             className="flex items-center justify-between px-3 py-1.5"
-            style={{ background: d.open ? "transparent" : "rgba(0,0,0,0.15)" }}
+            style={{ background: d.open ? "transparent" : "rgba(0,0,0,0.12)" }}
           >
+            {/* Day name — start (right in RTL) */}
             <span className={`text-[11px] font-semibold ${d.open ? "text-white/75" : "text-white/25"}`}>
               {d.day}
             </span>
+            {/* Time / closed — end (left in RTL) */}
             {d.open ? (
-              <span className="text-[11px] font-bold text-[#C8973B] tabular-nums" dir="ltr">
+              <span className="text-[11px] font-bold text-[#C8973B] tabular-nums">
                 {formatTime(d.from)} – {formatTime(d.to)}
               </span>
             ) : (
