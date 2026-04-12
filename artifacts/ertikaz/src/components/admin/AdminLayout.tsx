@@ -120,19 +120,6 @@ export function AdminLayout({
         ))}
       </nav>
 
-      {/* CTA Button — fixed bottom */}
-      <div className="px-4 pt-2 pb-3 shrink-0">
-        <a
-          href="/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="w-full flex items-center justify-center gap-2 py-2.5 px-4 bg-[#ffdeaa] text-[#1B2B6B] rounded-lg font-black text-sm active:scale-95 transition-transform"
-        >
-          <ExternalLink className="w-4 h-4" />
-          <span>عرض الموقع العام</span>
-        </a>
-      </div>
-
       {/* Logout — fixed bottom */}
       <div className="px-4 pb-4 shrink-0 border-t border-white/[0.07] pt-3">
         <button
