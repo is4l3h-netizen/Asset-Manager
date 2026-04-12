@@ -537,12 +537,28 @@ export default function AdminSettings() {
           </AdminCard>
 
           <AdminCard icon={<Clock className="w-5 h-5" />} title="ساعات العمل">
-            <div className="space-y-3">
-              <p className="text-xs text-muted-foreground">حدد أوقات العمل لكل يوم — تظهر للزوار في صفحة التواصل.</p>
+            <div className="space-y-4">
+              <p className="text-xs text-muted-foreground">حدد أوقات العمل لكل يوم — تظهر للزوار في صفحة التواصل وفي أسفل الموقع.</p>
               <WorkingHoursEditor
                 value={settings["working_hours_schedule"] || ""}
                 onChange={v => update("working_hours_schedule", v)}
               />
+              {/* Toggle: show/hide in footer */}
+              <div className="flex items-center justify-between p-3 bg-[#F2F3F6] rounded-xl">
+                <div>
+                  <p className="text-sm font-bold text-[#1B2B6B]">إظهار الجدول في أسفل الموقع (الفوتر)</p>
+                  <p className="text-xs text-slate-400 mt-0.5">عند التعطيل يُخفى جدول ساعات العمل من الفوتر</p>
+                </div>
+                <label className="relative inline-flex items-center cursor-pointer shrink-0 mr-3">
+                  <input
+                    type="checkbox"
+                    className="sr-only peer"
+                    checked={settings["footer_show_working_hours"] !== "false"}
+                    onChange={e => update("footer_show_working_hours", e.target.checked ? "true" : "false")}
+                  />
+                  <div className="w-10 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-0.5 after:right-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#1B2B6B]" />
+                </label>
+              </div>
             </div>
           </AdminCard>
 

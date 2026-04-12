@@ -300,7 +300,9 @@ export function Footer() {
                 )}
               </ul>
 
-              <WorkingHoursTable scheduleJson={settings["working_hours_schedule"] || ""} />
+              {settings["footer_show_working_hours"] !== "false" && (
+                <WorkingHoursTable scheduleJson={settings["working_hours_schedule"] || ""} />
+              )}
             </div>
           </div>
         </div>
