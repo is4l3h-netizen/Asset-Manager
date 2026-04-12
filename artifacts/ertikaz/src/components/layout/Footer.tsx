@@ -35,7 +35,7 @@ function WorkingHoursTable({ scheduleJson }: { scheduleJson: string }) {
             className="flex items-center justify-between px-3 py-2"
           >
             {/* Day name — start (right in RTL) */}
-            <span className={`text-[12px] font-semibold ${d.open ? "text-white/85" : "text-white/55"}`}>
+            <span className={`text-[12px] font-semibold ${d.open ? "text-white/90" : "text-white/70"}`}>
               {d.day}
             </span>
             {/* Time / closed — end (left in RTL) */}
@@ -45,8 +45,8 @@ function WorkingHoursTable({ scheduleJson }: { scheduleJson: string }) {
               </span>
             ) : (
               <span
-                className="text-[11px] font-semibold px-2 py-0.5 rounded"
-                style={{ background: "rgba(255,255,255,0.07)", color: "rgba(255,255,255,0.45)" }}
+                className="text-[11px] font-bold px-2 py-0.5 rounded"
+                style={{ background: "rgba(200,80,80,0.20)", color: "rgba(255,160,160,0.90)", border: "1px solid rgba(200,80,80,0.30)" }}
               >
                 مغلق
               </span>

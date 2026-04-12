@@ -41,9 +41,16 @@ function WorkingHoursTable({ schedule }: { schedule: DaySchedule[] }) {
               {!isToday && <span className="w-1.5 h-1.5 flex-shrink-0" />}
               {d.day}
             </span>
-            <span className={d.open ? "opacity-90" : "opacity-50 text-xs"} dir="ltr">
-              {d.open ? `${formatTime(d.from)} – ${formatTime(d.to)}` : "مغلق"}
-            </span>
+            {d.open ? (
+              <span className="opacity-90 text-sm font-semibold" dir="ltr">
+                {formatTime(d.from)} – {formatTime(d.to)}
+              </span>
+            ) : (
+              <span className="text-xs font-semibold px-2 py-0.5 rounded-full"
+                style={{ background: "rgba(255,255,255,0.15)", color: "rgba(255,255,255,0.65)" }}>
+                مغلق
+              </span>
+            )}
           </div>
         );
       })}
