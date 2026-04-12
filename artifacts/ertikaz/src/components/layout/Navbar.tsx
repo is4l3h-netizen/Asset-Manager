@@ -105,7 +105,7 @@ export function Navbar() {
               </div>
               <div className="flex flex-col leading-none">
                 <span className="font-extrabold text-[17px] text-[#1B2B6B] group-hover:text-[#C8973B] transition-colors tracking-tight">
-                  {siteName.split(" ")[0] || "ارتكاز"}
+                  {siteName || "ارتكاز"}
                 </span>
                 <span className="text-[10px] text-slate-400 mt-0.5 font-medium">{siteTagline}</span>
               </div>
