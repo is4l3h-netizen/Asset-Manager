@@ -3,13 +3,9 @@ import {
   useGetImpactStats,
   useGetProjectsByStatus,
   useListProjects,
-  useListNews,
   useCreateProject,
   useDeleteProject,
   useUpdateProject,
-  useCreateNews,
-  useDeleteNews,
-  useUpdateNews,
   useGetRecentActivity,
   useHealthCheck,
   CreateProjectBodyStatus,
@@ -40,6 +36,7 @@ import AdminDonations from "@/components/admin/AdminDonations";
 import AdminVolunteers from "@/components/admin/AdminVolunteers";
 import AdminPartners from "@/components/admin/AdminPartners";
 import AdminProgramAreas from "@/components/admin/AdminProgramAreas";
+import AdminNews from "@/components/admin/AdminNews";
 import AdminBoardMembers from "@/components/admin/AdminBoardMembers";
 import RichEditor from "@/components/admin/RichEditor";
 import ImageUpload from "@/components/admin/ImageUpload";
@@ -177,7 +174,7 @@ export default function Admin() {
     >
       {activeTab === "dashboard" && <DashboardOverview onNavigate={setActiveTab} />}
       {activeTab === "projects" && <ProjectsAdmin />}
-      {activeTab === "news" && <NewsAdmin />}
+      {activeTab === "news" && <AdminNews />}
       {activeTab === "governance" && <AdminGovernance />}
       {activeTab === "board-members" && <AdminBoardMembers />}
       {activeTab === "partners" && <AdminPartners />}
@@ -659,145 +656,3 @@ function ProjectsAdmin() {
   );
 }
 
-function NewsAdmin() {
-  const { data: news } = useListNews({ limit: 100 });
-  const queryClient = useQueryClient();
-  const { toast } = useToast();
-  const [isOpen, setIsOpen] = useState(false);
-  const [editItem, setEditItem] = useState<any>(null);
-  const [formData, setFormData] = useState({
-    title: "", content: "", summary: "", category: "", imageUrl: "",
-    publishedAt: new Date().toISOString(), featured: false, metaTitle: "", metaDescription: "",
-  });
-
-  const reset = () => setFormData({ title: "", content: "", summary: "", category: "", imageUrl: "", publishedAt: new Date().toISOString(), featured: false, metaTitle: "", metaDescription: "" });
-
-  const deleteMutation = useDeleteNews({ mutation: { onSuccess: () => { queryClient.invalidateQueries({ queryKey: ["/api/news"] }); toast({ title: "تم الحذف بنجاح" }); } } });
-  const createMutation = useCreateNews({ mutation: { onSuccess: () => { queryClient.invalidateQueries({ queryKey: ["/api/news"] }); toast({ title: "تمت الإضافة بنجاح" }); setIsOpen(false); reset(); } } });
-  const updateMutation = useUpdateNews({ mutation: { onSuccess: () => { queryClient.invalidateQueries({ queryKey: ["/api/news"] }); toast({ title: "تم التحديث بنجاح" }); setIsOpen(false); setEditItem(null); reset(); } } });
-
-  const openEdit = (a: any) => { setEditItem(a); setFormData({ title: a.title || "", content: a.content || "", summary: a.summary || "", category: a.category || "", imageUrl: a.imageUrl || "", publishedAt: a.publishedAt || new Date().toISOString(), featured: a.featured || false, metaTitle: a.metaTitle || "", metaDescription: a.metaDescription || "" }); setIsOpen(true); };
-  const openCreate = () => { setEditItem(null); reset(); setIsOpen(true); };
-  const handleSubmit = (e: React.FormEvent) => { e.preventDefault(); editItem ? updateMutation.mutate({ id: editItem.id, data: formData }) : createMutation.mutate({ data: formData }); };
-
-  return (
-    <div>
-      <SectionHeader
-        title="المركز الإعلامي"
-        subtitle={`${news?.items.length ?? 0} خبر ومقالة`}
-        action={
-          <Button onClick={openCreate} className="bg-[#C8973B] hover:bg-[#b8872b] text-white rounded-xl px-5 font-bold shadow-lg shadow-[#C8973B]/20">
-            <Plus className="w-4 h-4 ml-2" /> إضافة خبر
-          </Button>
-        }
-      />
-
-      <Dialog open={isOpen} onOpenChange={v => { setIsOpen(v); if (!v) { setEditItem(null); reset(); } }}>
-        <DialogContent dir="rtl" className="max-w-2xl max-h-[88vh] overflow-y-auto">
-          <DialogHeader>
-            <DialogTitle className="text-xl font-bold">{editItem ? "تعديل الخبر" : "إضافة خبر جديد"}</DialogTitle>
-          </DialogHeader>
-          <form onSubmit={handleSubmit} className="space-y-5 mt-2" noValidate>
-            <div className="grid grid-cols-2 gap-4">
-              <div className="space-y-1.5 col-span-2">
-                <Label className="font-medium">عنوان الخبر *</Label>
-                <Input value={formData.title} onChange={e => setFormData(p => ({ ...p, title: e.target.value }))} required className="h-10" />
-              </div>
-              <div className="space-y-1.5">
-                <Label className="font-medium">التصنيف *</Label>
-                <Input value={formData.category} onChange={e => setFormData(p => ({ ...p, category: e.target.value }))} required className="h-10" />
-              </div>
-              <div className="space-y-1.5">
-                <Label className="font-medium">تاريخ النشر</Label>
-                <Input type="date" value={formData.publishedAt.substring(0, 10)} onChange={e => setFormData(p => ({ ...p, publishedAt: new Date(e.target.value).toISOString() }))} dir="ltr" className="h-10" />
-              </div>
-              <div className="space-y-1.5 col-span-2">
-                <Label className="font-medium">الملخص *</Label>
-                <Textarea value={formData.summary} onChange={e => setFormData(p => ({ ...p, summary: e.target.value }))} rows={2} required />
-              </div>
-            </div>
-            <div className="space-y-1.5">
-              <Label className="font-medium">المحتوى الكامل *</Label>
-              <RichEditor value={formData.content} onChange={v => setFormData(p => ({ ...p, content: v }))} placeholder="أضف محتوى الخبر..." />
-            </div>
-            <div className="space-y-1.5">
-              <Label className="font-medium">صورة الخبر</Label>
-              <ImageUpload value={formData.imageUrl} onChange={url => setFormData(p => ({ ...p, imageUrl: url }))} />
-            </div>
-            <div className="flex items-center gap-2.5">
-              <input type="checkbox" id="featured" checked={formData.featured} onChange={e => setFormData(p => ({ ...p, featured: e.target.checked }))} className="w-4 h-4 accent-[hsl(37_66%_47%)]" />
-              <Label htmlFor="featured" className="cursor-pointer">تمييز الخبر (يظهر في الصفحة الرئيسية)</Label>
-            </div>
-            <div className="border border-gray-200 rounded-xl p-4 space-y-3">
-              <h4 className="font-semibold text-sm text-gray-700 flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[hsl(37_66%_47%)]" />
-                إعدادات SEO
-              </h4>
-              <div className="space-y-1.5">
-                <Label className="text-sm">عنوان الصفحة (اختياري)</Label>
-                <Input value={formData.metaTitle} onChange={e => setFormData(p => ({ ...p, metaTitle: e.target.value }))} className="h-9" />
-              </div>
-              <div className="space-y-1.5">
-                <Label className="text-sm">وصف الصفحة (اختياري)</Label>
-                <Textarea value={formData.metaDescription} onChange={e => setFormData(p => ({ ...p, metaDescription: e.target.value }))} rows={2} />
-              </div>
-            </div>
-            <div className="flex justify-end gap-3 pt-2">
-              <Button type="button" variant="outline" onClick={() => setIsOpen(false)}>إلغاء</Button>
-              <Button type="submit" disabled={createMutation.isPending || updateMutation.isPending} className="bg-[#C8973B] hover:bg-[#b8872b] text-white rounded-xl min-w-24 font-bold">
-                {createMutation.isPending || updateMutation.isPending ? "جاري الحفظ..." : "حفظ"}
-              </Button>
-            </div>
-          </form>
-        </DialogContent>
-      </Dialog>
-
-      <Card className="border-0 shadow-sm overflow-hidden">
-        <Table>
-          <TableHeader>
-            <TableRow className="bg-gray-50/70">
-              <TableHead className="text-right font-semibold text-gray-700">عنوان الخبر</TableHead>
-              <TableHead className="text-right font-semibold text-gray-700">التصنيف</TableHead>
-              <TableHead className="text-right font-semibold text-gray-700">تاريخ النشر</TableHead>
-              <TableHead className="text-right font-semibold text-gray-700">مميز</TableHead>
-              <TableHead className="text-right font-semibold text-gray-700 w-24">الإجراءات</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {news?.items.map(article => (
-              <TableRow key={article.id} className="hover:bg-gray-50/50">
-                <TableCell className="font-medium text-gray-900 max-w-xs">
-                  <span className="line-clamp-1">{article.title}</span>
-                </TableCell>
-                <TableCell className="text-gray-600 text-sm">{article.category}</TableCell>
-                <TableCell className="text-gray-600 text-sm" dir="ltr">{format(new Date(article.publishedAt), "dd/MM/yyyy")}</TableCell>
-                <TableCell>
-                  {article.featured
-                    ? <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800">مميز</span>
-                    : <span className="text-gray-300 text-sm">—</span>
-                  }
-                </TableCell>
-                <TableCell>
-                  <div className="flex gap-1.5">
-                    <Button variant="outline" size="sm" onClick={() => openEdit(article)} className="h-8 w-8 p-0">
-                      <Edit className="w-3.5 h-3.5" />
-                    </Button>
-                    <Button variant="outline" size="sm" className="h-8 w-8 p-0 text-red-500 border-red-200 hover:bg-red-50"
-                      onClick={() => { if (confirm("هل تريد حذف هذا الخبر نهائياً؟")) deleteMutation.mutate({ id: article.id }); }}>
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </Button>
-                  </div>
-                </TableCell>
-              </TableRow>
-            ))}
-            {!news?.items.length && (
-              <TableRow>
-                <TableCell colSpan={5} className="text-center py-12 text-gray-400">لا توجد أخبار بعد</TableCell>
-              </TableRow>
-            )}
-          </TableBody>
-        </Table>
-      </Card>
-    </div>
-  );
-}

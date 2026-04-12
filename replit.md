@@ -43,6 +43,12 @@ Full-stack CMS institutional web platform for "ارتكاز للمخاطر وا�
 - **Users** — CRUD users with roles (admin/editor/viewer), bcrypt passwords
 - **Settings** — 7 groups: General, Appearance/Colors (HSL), Contact/Social, WhatsApp, SEO, Analytics, Advanced
 
+### AI Features (Gemini-powered)
+- **News AI Writer** (`/api/news/ai-generate`, SSE streaming): Generate full Arabic news articles from topic + angle + keywords. Streams progressively with `##TITLE##`, `##SUMMARY##`, `##CATEGORY##`, `##CONTENT##`, `##META_TITLE##`, `##META_DESC##` markers. Frontend: `AdminNews.tsx` with dual mode (يدوي / ذكاء اصطناعي)
+- **News Field Extractor** (`/api/news/ai-extract-fields`): Fill title/summary/category/SEO fields from existing article content
+- **Governance AI Writer** (`/api/governance/ai-generate`, SSE streaming): Generate governance documents
+- All AI routes use `requireAdminAuth` middleware, shared `getGeminiConfig()` (DB key or env fallback), model default: `gemini-2.5-flash`
+
 ### CMS Features (Settings-driven)
 - Dynamic CSS variables (primary/accent colors) from site_settings
 - Custom CSS injection per-site
