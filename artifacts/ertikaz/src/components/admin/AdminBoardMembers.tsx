@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
+import { SETTINGS_QUERY_KEY } from "@/hooks/useSiteSettings";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -10,10 +11,11 @@ import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import {
   Plus, Trash2, Edit, Users, Linkedin, Twitter,
-  Mail, Phone, GripVertical, CheckCircle2, XCircle
+  Mail, Phone, GripVertical, CheckCircle2, XCircle,
+  Save, MessageSquareQuote
 } from "lucide-react";
 import ImageUpload from "./ImageUpload";
-import { AdminPageHeader, AdminCard, stitchInputCls } from "./AdminLayout";
+import { AdminPageHeader, AdminCard, StitchField, stitchInputCls } from "./AdminLayout";
 
 const API_BASE = import.meta.env.BASE_URL + "api";
 const ADMIN_TOKEN = "ertikaz-admin-2024";
@@ -55,12 +57,60 @@ const EMPTY_FORM: MemberForm = {
   category: "board", sortOrder: 0, active: true,
 };
 
+type SettingsMap = Record<string, string>;
+
+async function fetchSettings(): Promise<SettingsMap> {
+  const r = await fetch(`${API_BASE}/settings`);
+  const d = await r.json();
+  return d.settings as SettingsMap;
+}
+
+async function saveSettings(updates: SettingsMap): Promise<void> {
+  await fetch(`${API_BASE}/settings`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${ADMIN_TOKEN}` },
+    body: JSON.stringify(updates),
+  });
+}
+
 export default function AdminBoardMembers() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const [isOpen, setIsOpen] = useState(false);
   const [editItem, setEditItem] = useState<BoardMember | null>(null);
   const [form, setForm] = useState<MemberForm>(EMPTY_FORM);
+
+  const [settings, setSettings] = useState<SettingsMap>({});
+  const [settingsSaving, setSettingsSaving] = useState(false);
+  const settingsDirtyRef = useRef(false);
+  const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    fetchSettings().then(s => setSettings(s));
+  }, []);
+
+  const updateSetting = (k: string, v: string) => {
+    setSettings(p => ({ ...p, [k]: v }));
+    settingsDirtyRef.current = true;
+    if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
+    saveTimerRef.current = setTimeout(() => {
+      saveTimerRef.current = null;
+    }, 300);
+  };
+
+  const handleSaveSettings = async () => {
+    setSettingsSaving(true);
+    try {
+      await saveSettings(settings);
+      queryClient.invalidateQueries({ queryKey: SETTINGS_QUERY_KEY });
+      toast({ title: "تم حفظ إعدادات الرئيس بنجاح" });
+      settingsDirtyRef.current = false;
+    } catch {
+      toast({ title: "فشل حفظ الإعدادات", variant: "destructive" });
+    } finally {
+      setSettingsSaving(false);
+    }
+  };
 
   const QK = ["/api/board-members"];
 
@@ -215,6 +265,59 @@ export default function AdminBoardMembers() {
           </Button>
         }
       />
+
+      {/* ── كلمة رئيس مجلس الإدارة ── */}
+      <AdminCard icon={<MessageSquareQuote className="w-5 h-5" />} title="رئيس مجلس الإدارة وكلمته" className="mb-6">
+        <div className="space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <StitchField label="الاسم">
+              <input
+                value={settings["about_chairman_name"] || ""}
+                onChange={e => updateSetting("about_chairman_name", e.target.value)}
+                placeholder="اسم رئيس مجلس الإدارة"
+                dir="rtl"
+                className={stitchInputCls}
+              />
+            </StitchField>
+            <StitchField label="المنصب / الوصف">
+              <input
+                value={settings["about_chairman_title"] || ""}
+                onChange={e => updateSetting("about_chairman_title", e.target.value)}
+                placeholder="رئيس مجلس الإدارة"
+                dir="rtl"
+                className={stitchInputCls}
+              />
+            </StitchField>
+          </div>
+          <StitchField label="صورة الرئيس">
+            <ImageUpload
+              value={settings["about_chairman_image"] || ""}
+              onChange={url => updateSetting("about_chairman_image", url)}
+              label="رفع صورة رئيس مجلس الإدارة"
+            />
+          </StitchField>
+          <StitchField label="كلمة رئيس مجلس الإدارة">
+            <textarea
+              value={settings["about_chairman_message"] || ""}
+              onChange={e => updateSetting("about_chairman_message", e.target.value)}
+              rows={8}
+              dir="rtl"
+              className={stitchInputCls + " resize-none"}
+              placeholder="بسم الله الرحمن الرحيم..."
+            />
+          </StitchField>
+          <div className="flex justify-end pt-1">
+            <Button
+              onClick={handleSaveSettings}
+              disabled={settingsSaving}
+              className="bg-[#1B2B6B] hover:bg-[#0b1a3e] text-white rounded-xl px-6 font-bold"
+            >
+              <Save className="w-4 h-4 ml-2" />
+              {settingsSaving ? "جاري الحفظ..." : "حفظ كلمة الرئيس"}
+            </Button>
+          </div>
+        </div>
+      </AdminCard>
 
       <Section title="مجلس الإدارة" list={boardList} />
       <Section title="الفريق التنفيذي" list={execList} />

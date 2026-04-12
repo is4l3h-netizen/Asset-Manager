@@ -1,6 +1,47 @@
 import { Link } from "wouter";
-import { Phone, Mail, MapPin, Twitter, Linkedin, Facebook, Youtube, ExternalLink, QrCode } from "lucide-react";
+import { Phone, Mail, MapPin, Twitter, Linkedin, Facebook, Youtube, ExternalLink, QrCode, Clock } from "lucide-react";
 import { useSiteSettings } from "@/hooks/useSiteSettings";
+
+type DaySchedule = { day: string; open: boolean; from: string; to: string };
+
+function formatTime(t: string) {
+  if (!t) return "";
+  const [hStr, mStr] = t.split(":");
+  const h = parseInt(hStr, 10);
+  const m = parseInt(mStr || "0", 10);
+  const suffix = h < 12 ? "ص" : "م";
+  const h12 = h === 0 ? 12 : h > 12 ? h - 12 : h;
+  return m === 0 ? `${h12}${suffix}` : `${h12}:${mStr}${suffix}`;
+}
+
+function buildWorkingHoursLines(scheduleJson: string): string[] {
+  if (!scheduleJson) return [];
+  let schedule: DaySchedule[] = [];
+  try { schedule = JSON.parse(scheduleJson); } catch { return []; }
+
+  const open = schedule.filter(d => d.open);
+  if (!open.length) return [];
+
+  const groups: { days: string[]; from: string; to: string }[] = [];
+  let cur: { days: string[]; from: string; to: string } | null = null;
+
+  for (const day of open) {
+    if (cur && cur.from === day.from && cur.to === day.to) {
+      cur.days.push(day.day);
+    } else {
+      if (cur) groups.push(cur);
+      cur = { days: [day.day], from: day.from, to: day.to };
+    }
+  }
+  if (cur) groups.push(cur);
+
+  return groups.map(g => {
+    const dayRange = g.days.length === 1
+      ? g.days[0]
+      : `${g.days[0]} – ${g.days[g.days.length - 1]}`;
+    return `${dayRange}: ${formatTime(g.from)} – ${formatTime(g.to)}`;
+  });
+}
 
 function TikTokIcon({ className }: { className?: string }) {
   return (
@@ -248,14 +289,22 @@ export function Footer() {
                 )}
               </ul>
 
-              {(settings["working_hours"] || true) && (
-                <div className="mt-2 p-4 bg-white/[0.04]" style={{ borderRadius: "0.25rem" }}>
-                  <p className="text-white/60 text-xs font-semibold mb-1">ساعات العمل</p>
-                  <p className="text-gray-500 text-xs whitespace-pre-line">
-                    {settings["working_hours"] || "الأحد – الخميس: ٨ص – ٥م"}
-                  </p>
-                </div>
-              )}
+              {(() => {
+                const lines = buildWorkingHoursLines(settings["working_hours_schedule"] || "");
+                if (!lines.length) return null;
+                return (
+                  <div className="mt-2 p-4 bg-white/[0.04]" style={{ borderRadius: "0.25rem" }}>
+                    <p className="text-white/60 text-xs font-semibold mb-2 flex items-center gap-1.5">
+                      <Clock className="w-3 h-3 text-[#C8973B]" /> أيام وساعات العمل
+                    </p>
+                    <ul className="space-y-1">
+                      {lines.map((line, i) => (
+                        <li key={i} className="text-gray-400 text-xs">{line}</li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })()}
             </div>
           </div>
         </div>
