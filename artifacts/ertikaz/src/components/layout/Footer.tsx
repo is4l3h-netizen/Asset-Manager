@@ -28,24 +28,28 @@ function WorkingHoursTable({ scheduleJson }: { scheduleJson: string }) {
         <span className="text-[#C8973B] text-[11px] font-black tracking-wide">أيام وساعات العمل</span>
       </div>
       {/* Rows */}
-      <div className="divide-y divide-white/[0.05]">
+      <div className="divide-y divide-white/[0.06]">
         {schedule.map((d, i) => (
           <div
             key={i}
-            className="flex items-center justify-between px-3 py-1.5"
-            style={{ background: d.open ? "transparent" : "rgba(0,0,0,0.12)" }}
+            className="flex items-center justify-between px-3 py-2"
           >
             {/* Day name — start (right in RTL) */}
-            <span className={`text-[11px] font-semibold ${d.open ? "text-white/80" : "text-white/45"}`}>
+            <span className={`text-[12px] font-semibold ${d.open ? "text-white/85" : "text-white/55"}`}>
               {d.day}
             </span>
             {/* Time / closed — end (left in RTL) */}
             {d.open ? (
-              <span className="text-[11px] font-bold text-[#C8973B] tabular-nums">
+              <span className="text-[12px] font-bold text-[#C8973B] tabular-nums">
                 {formatTime(d.from)} – {formatTime(d.to)}
               </span>
             ) : (
-              <span className="text-[11px] text-white/40 font-medium">مغلق</span>
+              <span
+                className="text-[11px] font-semibold px-2 py-0.5 rounded"
+                style={{ background: "rgba(255,255,255,0.07)", color: "rgba(255,255,255,0.45)" }}
+              >
+                مغلق
+              </span>
             )}
           </div>
         ))}
