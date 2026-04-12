@@ -36,7 +36,7 @@ function WorkingHoursTable({ scheduleJson }: { scheduleJson: string }) {
             style={{ background: d.open ? "transparent" : "rgba(0,0,0,0.12)" }}
           >
             {/* Day name — start (right in RTL) */}
-            <span className={`text-[11px] font-semibold ${d.open ? "text-white/75" : "text-white/25"}`}>
+            <span className={`text-[11px] font-semibold ${d.open ? "text-white/80" : "text-white/45"}`}>
               {d.day}
             </span>
             {/* Time / closed — end (left in RTL) */}
@@ -45,7 +45,7 @@ function WorkingHoursTable({ scheduleJson }: { scheduleJson: string }) {
                 {formatTime(d.from)} – {formatTime(d.to)}
               </span>
             ) : (
-              <span className="text-[10px] text-white/20 font-medium">مغلق</span>
+              <span className="text-[11px] text-white/40 font-medium">مغلق</span>
             )}
           </div>
         ))}
