@@ -71,14 +71,15 @@ function parseAIOutput(text: string): Partial<FormData> {
 /* ─────────────── AI Writer Panel ─────────────────────────────────── */
 interface AIWriterProps {
   onGenerated: (fields: Partial<FormData>) => void;
+  category: string;
+  onCategoryChange: (val: string) => void;
 }
 
-function AIWriter({ onGenerated }: AIWriterProps) {
+function AIWriter({ onGenerated, category, onCategoryChange }: AIWriterProps) {
   const { toast } = useToast();
   const [topic, setTopic] = useState("");
   const [angle, setAngle] = useState("");
   const [keywords, setKeywords] = useState("");
-  const [category, setCategory] = useState("");
   const [additionalContext, setAdditionalContext] = useState("");
   const [showContext, setShowContext] = useState(false);
   const [generating, setGenerating] = useState(false);
@@ -149,7 +150,7 @@ function AIWriter({ onGenerated }: AIWriterProps) {
 
   const handleReset = () => {
     setStreamedText(""); setDone(false); setError(null);
-    setTopic(""); setAngle(""); setKeywords(""); setCategory(""); setAdditionalContext("");
+    setTopic(""); setAngle(""); setKeywords(""); onCategoryChange(""); setAdditionalContext("");
   };
 
   return (
@@ -190,7 +191,7 @@ function AIWriter({ onGenerated }: AIWriterProps) {
               <Label className="font-semibold text-sm">التصنيف</Label>
               <select
                 value={category}
-                onChange={e => setCategory(e.target.value)}
+                onChange={e => onCategoryChange(e.target.value)}
                 className="w-full h-10 px-3 text-sm border border-input rounded-md bg-background focus:outline-none focus:ring-2 focus:ring-[#1B2B6B]/20"
               >
                 <option value="">اختر التصنيف...</option>
@@ -416,7 +417,11 @@ export default function AdminNews() {
             {/* AI Writer panel */}
             {mode === "ai" && !editItem && (
               <div className="border border-[#C8973B]/30 rounded-2xl p-4 bg-gradient-to-br from-white to-[#fffbf4]">
-                <AIWriter onGenerated={handleAIGenerated} />
+                  <AIWriter
+                  onGenerated={handleAIGenerated}
+                  category={formData.category}
+                  onCategoryChange={v => setFormData(p => ({ ...p, category: v }))}
+                />
               </div>
             )}
 
@@ -450,7 +455,15 @@ export default function AdminNews() {
 
                   {/* Category */}
                   <div className="space-y-1.5">
-                    <Label className="font-semibold text-sm">التصنيف <span className="text-red-500">*</span></Label>
+                    <div className="flex items-center justify-between">
+                      <Label className="font-semibold text-sm">التصنيف <span className="text-red-500">*</span></Label>
+                      {!editItem && (
+                        <span className="flex items-center gap-1 text-[10px] text-[#C8973B] font-medium">
+                          <Sparkles className="w-3 h-3" />
+                          مرتبط بوضع الذكاء الاصطناعي
+                        </span>
+                      )}
+                    </div>
                     <div className="relative">
                       <Input
                         value={formData.category}
