@@ -8,39 +8,49 @@ function formatTime(t: string) {
   if (!t) return "";
   const [hStr, mStr] = t.split(":");
   const h = parseInt(hStr, 10);
-  const m = parseInt(mStr || "0", 10);
   const suffix = h < 12 ? "ص" : "م";
   const h12 = h === 0 ? 12 : h > 12 ? h - 12 : h;
-  return m === 0 ? `${h12}${suffix}` : `${h12}:${mStr}${suffix}`;
+  return mStr && mStr !== "00" ? `${h12}:${mStr}${suffix}` : `${h12}${suffix}`;
 }
 
-function buildWorkingHoursLines(scheduleJson: string): string[] {
-  if (!scheduleJson) return [];
+function WorkingHoursTable({ scheduleJson }: { scheduleJson: string }) {
+  if (!scheduleJson) return null;
   let schedule: DaySchedule[] = [];
-  try { schedule = JSON.parse(scheduleJson); } catch { return []; }
+  try { schedule = JSON.parse(scheduleJson); } catch { return null; }
+  if (!schedule.length) return null;
 
-  const open = schedule.filter(d => d.open);
-  if (!open.length) return [];
-
-  const groups: { days: string[]; from: string; to: string }[] = [];
-  let cur: { days: string[]; from: string; to: string } | null = null;
-
-  for (const day of open) {
-    if (cur && cur.from === day.from && cur.to === day.to) {
-      cur.days.push(day.day);
-    } else {
-      if (cur) groups.push(cur);
-      cur = { days: [day.day], from: day.from, to: day.to };
-    }
-  }
-  if (cur) groups.push(cur);
-
-  return groups.map(g => {
-    const dayRange = g.days.length === 1
-      ? g.days[0]
-      : `${g.days[0]} – ${g.days[g.days.length - 1]}`;
-    return `${dayRange}: ${formatTime(g.from)} – ${formatTime(g.to)}`;
-  });
+  return (
+    <div className="mt-3 overflow-hidden" style={{ borderRadius: "0.375rem", border: "1px solid rgba(255,255,255,0.07)" }}>
+      {/* Header */}
+      <div className="flex items-center justify-between px-3 py-2 border-b border-white/[0.06]"
+        style={{ background: "rgba(200,151,59,0.10)" }}>
+        <p className="flex items-center gap-1.5 text-[#C8973B] text-[11px] font-black tracking-wide">
+          <Clock className="w-3 h-3" /> أيام وساعات العمل
+        </p>
+      </div>
+      {/* Rows */}
+      <div className="divide-y divide-white/[0.05]">
+        {schedule.map((d, i) => (
+          <div
+            key={i}
+            className="flex items-center justify-between px-3 py-1.5"
+            style={{ background: d.open ? "transparent" : "rgba(0,0,0,0.15)" }}
+          >
+            <span className={`text-[11px] font-semibold ${d.open ? "text-white/75" : "text-white/25"}`}>
+              {d.day}
+            </span>
+            {d.open ? (
+              <span className="text-[11px] font-bold text-[#C8973B] tabular-nums" dir="ltr">
+                {formatTime(d.from)} – {formatTime(d.to)}
+              </span>
+            ) : (
+              <span className="text-[10px] text-white/20 font-medium">مغلق</span>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
 }
 
 function TikTokIcon({ className }: { className?: string }) {
@@ -289,22 +299,7 @@ export function Footer() {
                 )}
               </ul>
 
-              {(() => {
-                const lines = buildWorkingHoursLines(settings["working_hours_schedule"] || "");
-                if (!lines.length) return null;
-                return (
-                  <div className="mt-2 p-4 bg-white/[0.04]" style={{ borderRadius: "0.25rem" }}>
-                    <p className="text-white/60 text-xs font-semibold mb-2 flex items-center gap-1.5">
-                      <Clock className="w-3 h-3 text-[#C8973B]" /> أيام وساعات العمل
-                    </p>
-                    <ul className="space-y-1">
-                      {lines.map((line, i) => (
-                        <li key={i} className="text-gray-400 text-xs">{line}</li>
-                      ))}
-                    </ul>
-                  </div>
-                );
-              })()}
+              <WorkingHoursTable scheduleJson={settings["working_hours_schedule"] || ""} />
             </div>
           </div>
         </div>
