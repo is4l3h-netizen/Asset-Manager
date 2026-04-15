@@ -3,6 +3,7 @@ import { streamGeminiText, isGeminiConfigured } from "@workspace/integrations-op
 import { db } from "@workspace/db";
 import { siteSettingsTable, governanceSectionsTable, governanceFilesTable } from "@workspace/db/schema";
 import { eq, and, asc, desc } from "drizzle-orm";
+import { aiLimiter } from "../middleware/rateLimiter";
 
 const router = Router();
 
@@ -254,7 +255,7 @@ router.get("/governance/ai-doc-types", (_req, res) => {
 });
 
 // ─── POST single doc generate (SSE streaming) ─────────────────────
-router.post("/governance/ai-generate", async (req, res) => {
+router.post("/governance/ai-generate", aiLimiter, async (req, res) => {
   try {
     const { docType, extraContext } = req.body as { docType: string; extraContext?: string };
 
@@ -303,7 +304,7 @@ router.post("/governance/ai-generate", async (req, res) => {
 });
 
 // ─── POST custom free-title doc generate (SSE streaming) ──────────
-router.post("/governance/ai-generate-custom", async (req, res) => {
+router.post("/governance/ai-generate-custom", aiLimiter, async (req, res) => {
   try {
     const { title, description, extraContext } = req.body as {
       title: string;
@@ -360,7 +361,7 @@ router.post("/governance/ai-generate-custom", async (req, res) => {
 });
 
 // ─── POST link uploaded doc to governance section ─────────────────
-router.post("/governance/ai-link", async (req, res) => {
+router.post("/governance/ai-link", aiLimiter, async (req, res) => {
   try {
     const { docType, fileUrl, title, year, sectionName: customSection } = req.body as {
       docType?: string;

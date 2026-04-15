@@ -4,6 +4,7 @@ import { db } from "@workspace/db";
 import { siteSettingsTable } from "@workspace/db/schema";
 import { eq } from "drizzle-orm";
 import { requireAdminAuth } from "../middleware/adminAuth";
+import { aiLimiter } from "../middleware/rateLimiter";
 
 const router = Router();
 
@@ -37,7 +38,7 @@ function buildNewsSystemPrompt(orgName: string): string {
 }
 
 // ─── POST /api/news/ai-generate — streaming article generation ─────
-router.post("/news/ai-generate", requireAdminAuth, async (req, res): Promise<void> => {
+router.post("/news/ai-generate", requireAdminAuth, aiLimiter, async (req, res): Promise<void> => {
   try {
     const { topic, angle, keywords, category, additionalContext } = req.body as {
       topic: string;
@@ -116,7 +117,7 @@ router.post("/news/ai-generate", requireAdminAuth, async (req, res): Promise<voi
 });
 
 // ─── POST /api/news/ai-extract-fields — fill fields from content ───
-router.post("/news/ai-extract-fields", requireAdminAuth, async (req, res): Promise<void> => {
+router.post("/news/ai-extract-fields", requireAdminAuth, aiLimiter, async (req, res): Promise<void> => {
   try {
     const { content, title } = req.body as { content: string; title?: string };
 

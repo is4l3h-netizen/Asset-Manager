@@ -2,20 +2,21 @@ import { Router, type IRouter } from "express";
 import { db, contactMessagesTable, siteSettingsTable } from "@workspace/db";
 import { eq, desc, inArray } from "drizzle-orm";
 import { requireAdminAuth } from "../middleware/adminAuth";
+import { contactLimiter } from "../middleware/rateLimiter";
 import { z } from "zod";
 import nodemailer from "nodemailer";
 
 const router: IRouter = Router();
 
 const SubmitContactSchema = z.object({
-  name: z.string().min(1),
-  email: z.string().email(),
-  phone: z.string().optional(),
-  subject: z.string().min(1),
-  message: z.string().min(1),
+  name: z.string().min(1).max(200),
+  email: z.string().email().max(200),
+  phone: z.string().max(30).optional(),
+  subject: z.string().min(1).max(300),
+  message: z.string().min(1).max(5000),
 });
 
-router.post("/contact/submit", async (req, res): Promise<void> => {
+router.post("/contact/submit", contactLimiter, async (req, res): Promise<void> => {
   const parsed = SubmitContactSchema.safeParse(req.body);
   if (!parsed.success) {
     res.status(400).json({ error: "بيانات غير صحيحة" });

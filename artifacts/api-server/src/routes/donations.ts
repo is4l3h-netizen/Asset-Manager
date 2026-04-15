@@ -3,6 +3,7 @@ import { db, siteSettingsTable, projectsTable, donationRecordsTable } from "@wor
 import { eq, desc, sum, count, sql } from "drizzle-orm";
 import { z } from "zod";
 import { requireAdminAuth } from "../middleware/adminAuth";
+import { donationLimiter } from "../middleware/rateLimiter";
 
 const router: IRouter = Router();
 
@@ -23,7 +24,7 @@ async function getSettings(): Promise<Record<string, string>> {
 }
 
 // Create Moyasar payment + save pending record
-router.post("/donations/create", async (req, res): Promise<void> => {
+router.post("/donations/create", donationLimiter, async (req, res): Promise<void> => {
   const parsed = CreateDonationBody.safeParse(req.body);
   if (!parsed.success) {
     res.status(400).json({ error: parsed.error.message });
