@@ -39,7 +39,7 @@ router.get("/news", async (req, res): Promise<void> => {
     conditions.push(sql`${newsTable.category} = ${category}`);
   }
   if (year) {
-    conditions.push(sql`EXTRACT(YEAR FROM ${newsTable.publishedAt}) = ${year}`);
+    conditions.push(sql`${newsTable.publishedAt} >= ${`${year}-01-01`} AND ${newsTable.publishedAt} < ${`${year + 1}-01-01`}`);
   }
   if (search) {
     conditions.push(sql`(${newsTable.title} ILIKE ${'%' + search + '%'} OR ${newsTable.summary} ILIKE ${'%' + search + '%'})`);
