@@ -1,6 +1,6 @@
 import type { Request, Response, NextFunction } from "express";
 
-const ADMIN_TOKEN = "ertikaz-admin-2024";
+export const ADMIN_TOKEN = process.env.ADMIN_TOKEN || "ertikaz-admin-2024";
 
 export function requireAdminAuth(req: Request, res: Response, next: NextFunction): void {
   const xAdminToken = req.headers["x-admin-token"];

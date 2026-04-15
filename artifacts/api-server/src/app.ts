@@ -60,6 +60,8 @@ const allowedOrigins = rawAllowedOrigins
   .map((o) => o.trim().replace(/\/+$/, ""))
   .filter(Boolean);
 
+const localhostPattern = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
+
 app.use(
   cors({
     origin: (origin, callback) => {
@@ -67,16 +69,16 @@ app.use(
         callback(null, true);
         return;
       }
-      if (!isProd) {
+      const normalizedOrigin = origin.replace(/\/+$/, "");
+      if (!isProd && localhostPattern.test(normalizedOrigin)) {
         callback(null, true);
         return;
       }
-      const normalizedOrigin = origin.replace(/\/+$/, "");
       if (allowedOrigins.includes(normalizedOrigin)) {
         callback(null, true);
-      } else {
-        callback(new Error(`CORS: origin not allowed: ${origin}`));
+        return;
       }
+      callback(new Error(`CORS: origin not allowed: ${origin}`));
     },
     credentials: true,
   }),
