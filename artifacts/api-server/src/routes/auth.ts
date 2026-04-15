@@ -6,7 +6,9 @@ const router = Router();
 
 const isProd = process.env.NODE_ENV === "production";
 
-const ADMIN_USERNAME = process.env.ADMIN_USERNAME ?? "admin";
+const ADMIN_USERNAME = process.env.ADMIN_USERNAME ?? (isProd
+  ? (() => { throw new Error("FATAL: ADMIN_USERNAME must be set in production."); })()
+  : "admin");
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD ?? (isProd
   ? (() => { throw new Error("FATAL: ADMIN_PASSWORD must be set in production."); })()
   : "ertikaz2024");
@@ -40,7 +42,12 @@ router.post("/auth/login", (req, res): void => {
 });
 
 router.post("/auth/logout", (_req, res): void => {
-  res.clearCookie(COOKIE_NAME, { path: "/" });
+  res.clearCookie(COOKIE_NAME, {
+    httpOnly: true,
+    secure: isProd,
+    sameSite: "strict",
+    path: "/",
+  });
   res.status(200).json({ message: "تم تسجيل الخروج بنجاح." });
 });
 
