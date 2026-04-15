@@ -10,7 +10,8 @@
   "scripts": {
     "push": "drizzle-kit push --config ./drizzle.config.ts",
     "push-force": "drizzle-kit push --force --config ./drizzle.config.ts",
-    "seed": "tsx src/seed.ts"
+    "seed": "tsx src/seed.ts",
+    "migrate:001": "psql \"$DATABASE_URL\" -f src/migrations/001_news_published_at_text_to_date.sql"
   },
   "dependencies": {
     "drizzle-orm": "catalog:",
