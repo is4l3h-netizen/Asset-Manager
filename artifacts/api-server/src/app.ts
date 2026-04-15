@@ -30,33 +30,49 @@ app.use(
   }),
 );
 
+const isProd = process.env.NODE_ENV === "production";
+
 app.use(
   helmet({
-    contentSecurityPolicy: false,
+    contentSecurityPolicy: {
+      directives: {
+        defaultSrc: ["'self'"],
+        scriptSrc: ["'self'", "'unsafe-inline'", "'unsafe-eval'"],
+        styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
+        fontSrc: ["'self'", "https://fonts.gstatic.com", "data:"],
+        imgSrc: ["'self'", "data:", "blob:", "https:", "http:"],
+        connectSrc: ["'self'", "https://api.moyasar.com", "https://generativelanguage.googleapis.com"],
+        frameSrc: ["'none'"],
+        objectSrc: ["'none'"],
+        upgradeInsecureRequests: isProd ? [] : null,
+      },
+    },
     crossOriginEmbedderPolicy: false,
-    hsts: process.env.NODE_ENV === "production"
+    hsts: isProd
       ? { maxAge: 31536000, includeSubDomains: true }
       : false,
   }),
 );
 
-const allowedOrigins = (process.env.ALLOWED_ORIGIN || "")
+const rawAllowedOrigins = process.env.ALLOWED_ORIGIN || "";
+const allowedOrigins = rawAllowedOrigins
   .split(",")
-  .map((o) => o.trim())
+  .map((o) => o.trim().replace(/\/+$/, ""))
   .filter(Boolean);
-
-const isDev = process.env.NODE_ENV !== "production";
 
 app.use(
   cors({
     origin: (origin, callback) => {
-      if (!origin || isDev) {
+      if (!origin) {
         callback(null, true);
         return;
       }
-      if (
-        allowedOrigins.some((allowed) => origin === allowed || origin.endsWith(allowed))
-      ) {
+      if (!isProd) {
+        callback(null, true);
+        return;
+      }
+      const normalizedOrigin = origin.replace(/\/+$/, "");
+      if (allowedOrigins.includes(normalizedOrigin)) {
         callback(null, true);
       } else {
         callback(new Error(`CORS: origin not allowed: ${origin}`));
