@@ -87,9 +87,7 @@ app.use(
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-app.use(globalLimiter);
-
-app.use("/api", router);
+app.use("/api", globalLimiter, router);
 
 const staticDirCandidates = [
   path.join(process.cwd(), "artifacts", "ertikaz", "dist", "public"),
