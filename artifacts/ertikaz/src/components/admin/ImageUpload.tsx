@@ -2,7 +2,7 @@ import { useState, useId } from "react";
 import { Upload, X, Image as ImageIcon, Loader2 } from "lucide-react";
 
 const API_BASE = import.meta.env.BASE_URL + "api";
-const ADMIN_TOKEN = "ertikaz-admin-2024";
+const ADMIN_TOKEN = import.meta.env.VITE_ADMIN_TOKEN ?? "ertikaz-admin-dev-only";
 
 interface ImageUploadProps {
   value?: string;

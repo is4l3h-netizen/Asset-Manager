@@ -1,6 +1,13 @@
 import type { Request, Response, NextFunction } from "express";
 
-export const ADMIN_TOKEN = process.env.ADMIN_TOKEN || "ertikaz-admin-2024";
+const DEV_FALLBACK = "ertikaz-admin-dev-only";
+const isProd = process.env.NODE_ENV === "production";
+
+if (isProd && !process.env.ADMIN_TOKEN) {
+  throw new Error("FATAL: ADMIN_TOKEN environment variable must be set in production.");
+}
+
+export const ADMIN_TOKEN: string = process.env.ADMIN_TOKEN ?? DEV_FALLBACK;
 
 export function requireAdminAuth(req: Request, res: Response, next: NextFunction): void {
   const xAdminToken = req.headers["x-admin-token"];

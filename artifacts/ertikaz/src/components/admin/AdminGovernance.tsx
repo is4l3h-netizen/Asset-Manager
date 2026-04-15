@@ -57,7 +57,7 @@ const DOC_TYPES: DocType[] = [
 const DOC_GROUPS = [...new Set(DOC_TYPES.map(d => d.group))];
 
 const API_BASE = import.meta.env.BASE_URL + "api";
-const ADMIN_TOKEN = "ertikaz-admin-2024";
+const ADMIN_TOKEN = import.meta.env.VITE_ADMIN_TOKEN ?? "ertikaz-admin-dev-only";
 
 interface GovernanceFile {
   id: number;

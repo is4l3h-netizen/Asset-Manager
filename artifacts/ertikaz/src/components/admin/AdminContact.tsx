@@ -4,7 +4,7 @@ import { Mail, Trash2, Eye, CheckCheck, Clock, Send, X, CornerUpLeft } from "luc
 import { AdminPageHeader } from "./AdminLayout";
 
 const API_BASE = import.meta.env.BASE_URL + "api";
-const ADMIN_TOKEN = "ertikaz-admin-2024";
+const ADMIN_TOKEN = import.meta.env.VITE_ADMIN_TOKEN ?? "ertikaz-admin-dev-only";
 
 type MessageStatus = "unread" | "read" | "replied";
 

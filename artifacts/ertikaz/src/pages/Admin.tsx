@@ -42,7 +42,7 @@ import RichEditor from "@/components/admin/RichEditor";
 import ImageUpload from "@/components/admin/ImageUpload";
 import { AdminLayout } from "@/components/admin/AdminLayout";
 
-const ADMIN_TOKEN = "ertikaz-admin-2024";
+const ADMIN_TOKEN = import.meta.env.VITE_ADMIN_TOKEN ?? "ertikaz-admin-dev-only";
 
 export default function Admin() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
