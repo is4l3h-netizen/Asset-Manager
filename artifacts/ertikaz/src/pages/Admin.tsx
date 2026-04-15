@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useState, useEffect, useCallback, type ReactNode } from "react";
 import {
   useGetImpactStats,
   useGetProjectsByStatus,
@@ -9,7 +9,6 @@ import {
   useGetRecentActivity,
   useHealthCheck,
   CreateProjectBodyStatus,
-  setAuthTokenGetter
 } from "@workspace/api-client-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -42,32 +41,81 @@ import RichEditor from "@/components/admin/RichEditor";
 import ImageUpload from "@/components/admin/ImageUpload";
 import { AdminLayout } from "@/components/admin/AdminLayout";
 
-const ADMIN_TOKEN = import.meta.env.VITE_ADMIN_TOKEN ?? "ertikaz-admin-dev-only";
+const API_BASE = import.meta.env.BASE_URL + "api";
 
 export default function Admin() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [sessionLoading, setSessionLoading] = useState(true);
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [loginError, setLoginError] = useState("");
+  const [loginLoading, setLoginLoading] = useState(false);
   const [activeTab, setActiveTab] = useState("dashboard");
 
-  const handleLogin = (e: React.FormEvent) => {
+  const checkSession = useCallback(async () => {
+    try {
+      const res = await fetch(`${API_BASE}/auth/me`, { credentials: "include" });
+      if (res.ok) {
+        setIsAuthenticated(true);
+      }
+    } catch {
+      // no active session
+    } finally {
+      setSessionLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    checkSession();
+  }, [checkSession]);
+
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (username === "admin" && password === "ertikaz2024") {
-      setAuthTokenGetter(() => ADMIN_TOKEN);
-      setIsAuthenticated(true);
-      setLoginError("");
-    } else {
-      setLoginError("اسم المستخدم أو كلمة المرور غير صحيحة");
+    setLoginLoading(true);
+    setLoginError("");
+    try {
+      const res = await fetch(`${API_BASE}/auth/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ username, password }),
+      });
+      if (res.ok) {
+        setIsAuthenticated(true);
+        setLoginError("");
+      } else {
+        const data = await res.json().catch(() => ({})) as { error?: string };
+        setLoginError(data.error ?? "بيانات الدخول غير صحيحة.");
+      }
+    } catch {
+      setLoginError("تعذّر الاتصال بالخادم. يرجى المحاولة لاحقاً.");
+    } finally {
+      setLoginLoading(false);
     }
   };
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    try {
+      await fetch(`${API_BASE}/auth/logout`, {
+        method: "POST",
+        credentials: "include",
+      });
+    } catch {
+      // ignore
+    }
     setIsAuthenticated(false);
     setUsername("");
     setPassword("");
     setActiveTab("dashboard");
   };
+
+  if (sessionLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center" style={{ background: "hsl(228 57% 17%)" }}>
+        <div className="w-8 h-8 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+      </div>
+    );
+  }
 
   if (!isAuthenticated) {
     return (
@@ -148,9 +196,15 @@ export default function Admin() {
               </div>
               <Button
                 type="submit"
-                className="w-full h-11 text-base font-semibold bg-[hsl(228_57%_22%)] hover:bg-[hsl(228_57%_18%)]"
+                disabled={loginLoading}
+                className="w-full h-11 text-base font-semibold bg-[hsl(228_57%_22%)] hover:bg-[hsl(228_57%_18%)] disabled:opacity-60"
               >
-                دخول إلى لوحة التحكم
+                {loginLoading ? (
+                  <span className="flex items-center gap-2 justify-center">
+                    <span className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin inline-block" />
+                    جارٍ التحقق...
+                  </span>
+                ) : "دخول إلى لوحة التحكم"}
               </Button>
             </form>
 
