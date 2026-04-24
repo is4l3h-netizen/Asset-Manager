@@ -32,3 +32,6 @@ channel = "stable-25_05"
 
 [userenv.shared]
 GEMINI_MODEL = "gemini-2.0-flash"
+
+[userenv.production]
+SITE_URL = "https://ertikaz.org.sa"
