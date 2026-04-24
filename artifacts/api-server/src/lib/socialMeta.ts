@@ -58,28 +58,28 @@ const STATIC_ROUTES: Record<string, RouteMeta> = {
   "/": {
     title: "الرئيسية",
     description: FALLBACK_DESCRIPTION,
-    image: "/images/hero-main.jpg",
+    image: "/images/og-home.jpg",
     type: "website",
   },
   "/about": {
     title: "عن الجمعية",
     description:
       "تعرف على جمعية ارتكاز: رؤيتنا، رسالتنا، أهدافنا الاستراتيجية، ومجلس الإدارة. نحن مرجع وطني سعودي لإدارة المخاطر والأزمات وتطوير الكوادر الوطنية المتخصصة.",
-    image: "/images/about-hero.jpg",
+    image: "/images/og-about.jpg",
     type: "website",
   },
   "/news": {
     title: "المركز الإعلامي",
     description:
       "آخر الأخبار والإصدارات والمقالات من جمعية ارتكاز حول إدارة المخاطر والأزمات، الفعاليات الوطنية، والشراكات الاستراتيجية.",
-    image: "/images/news-conference.jpg",
+    image: "/images/og-news.jpg",
     type: "website",
   },
   "/projects": {
     title: "البرامج والمبادرات المجتمعية",
     description:
       "تعرف على مشاريع جمعية ارتكاز ومبادراتها الوطنية في تقييم المخاطر، التدريب التخصصي، الجاهزية المجتمعية، ودعم القطاعات الحكومية والخاصة.",
-    image: "/images/project-training.jpg",
+    image: "/images/og-projects.jpg",
     type: "website",
   },
   "/programs": {

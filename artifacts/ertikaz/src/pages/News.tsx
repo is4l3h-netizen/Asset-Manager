@@ -18,7 +18,7 @@ export default function News() {
     title: "المركز الإعلامي",
     description:
       "آخر الأخبار والإصدارات والمقالات من جمعية ارتكاز حول إدارة المخاطر والأزمات، الفعاليات الوطنية، والشراكات الاستراتيجية.",
-    image: "/images/news-conference.jpg",
+    image: "/images/og-news.jpg",
     path: "/news",
   });
 

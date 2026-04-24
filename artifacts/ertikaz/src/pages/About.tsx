@@ -67,7 +67,7 @@ export default function About() {
     title: "عن الجمعية",
     description:
       "تعرف على جمعية ارتكاز: رؤيتنا، رسالتنا، أهدافنا الاستراتيجية، ومجلس الإدارة. نحن مرجع وطني سعودي لإدارة المخاطر والأزمات وتطوير الكوادر الوطنية المتخصصة.",
-    image: "/images/about-hero.jpg",
+    image: "/images/og-about.jpg",
     path: "/about",
   });
 

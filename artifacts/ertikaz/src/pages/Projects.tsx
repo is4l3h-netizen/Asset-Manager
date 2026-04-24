@@ -27,7 +27,7 @@ export default function Projects() {
     title: "البرامج والمبادرات المجتمعية",
     description:
       "تعرف على مشاريع جمعية ارتكاز ومبادراتها الوطنية في تقييم المخاطر، التدريب التخصصي، الجاهزية المجتمعية، ودعم القطاعات الحكومية والخاصة.",
-    image: "/images/project-training.jpg",
+    image: "/images/og-projects.jpg",
     path: "/projects",
   });
 
