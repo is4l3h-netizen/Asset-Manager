@@ -7,6 +7,16 @@ import { format } from "date-fns";
 import { arSA } from "date-fns/locale";
 import { useSiteSettings } from "@/hooks/useSiteSettings";
 import { useDocumentMeta } from "@/hooks/useDocumentMeta";
+import { useJsonLd } from "@/hooks/useJsonLd";
+
+const SITE_URL = (import.meta.env.VITE_SITE_URL as string | undefined) ?? "";
+
+function absolutize(pathOrUrl: string): string {
+  if (/^https?:\/\//i.test(pathOrUrl)) return pathOrUrl;
+  if (!SITE_URL) return pathOrUrl;
+  const path = pathOrUrl.startsWith("/") ? pathOrUrl : `/${pathOrUrl}`;
+  return `${SITE_URL}${path}`;
+}
 
 export default function NewsDetail() {
   const { settings } = useSiteSettings();
@@ -30,6 +40,53 @@ export default function NewsDetail() {
     path: id ? `/news/${id}` : "/news",
     type: "article",
   });
+
+  const articleJsonLd = article
+    ? (() => {
+        const articleUrl = absolutize(`/news/${article.id}`);
+        const imageUrl = absolutize(article.imageUrl || "/images/news-conference.jpg");
+        const logoUrl = absolutize("/logo.png");
+        const publishedAt = new Date(article.publishedAt).toISOString();
+        const updatedAt = article.updatedAt
+          ? new Date(article.updatedAt).toISOString()
+          : publishedAt;
+        const orgRef = SITE_URL ? `${SITE_URL}/#organization` : undefined;
+        const author: Record<string, unknown> = {
+          "@type": "Organization",
+          name: orgName,
+        };
+        if (orgRef) author["@id"] = orgRef;
+        const publisher: Record<string, unknown> = orgRef
+          ? { "@id": orgRef }
+          : {
+              "@type": "Organization",
+              name: orgName,
+              logo: {
+                "@type": "ImageObject",
+                url: logoUrl,
+              },
+            };
+        return {
+          "@context": "https://schema.org",
+          "@type": "NewsArticle",
+          mainEntityOfPage: {
+            "@type": "WebPage",
+            "@id": articleUrl,
+          },
+          headline: article.title,
+          description: article.summary,
+          image: [imageUrl],
+          datePublished: publishedAt,
+          dateModified: updatedAt,
+          articleSection: article.category,
+          inLanguage: "ar",
+          author,
+          publisher,
+        };
+      })()
+    : null;
+
+  useJsonLd("news-article", articleJsonLd);
 
   if (isLoading) {
     return (
