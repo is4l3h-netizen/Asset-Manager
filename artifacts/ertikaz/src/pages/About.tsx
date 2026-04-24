@@ -69,7 +69,7 @@ export default function About() {
       <section className="relative bg-gradient-to-bl from-[hsl(228_57%_14%)] via-[hsl(228_57%_20%)] to-[hsl(228_57%_27%)] py-20 overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-center opacity-30"
-          style={{ backgroundImage: `url(${import.meta.env.BASE_URL}images/about-hero.png)` }}
+          style={{ backgroundImage: `url(${import.meta.env.BASE_URL}images/about-hero.jpg)` }}
           aria-hidden="true"
         />
         <div className="absolute inset-0 bg-gradient-to-bl from-[hsl(228_57%_14%/0.85)] via-[hsl(228_57%_20%/0.75)] to-[hsl(228_57%_27%/0.70)]" aria-hidden="true" />

@@ -95,9 +95,9 @@ const STATIC_PARTNERS = [
 ];
 
 const PROJECT_FALLBACK_IMAGES = [
-  `${BASE}images/project-emergency.png`,
-  `${BASE}images/project-assessment.png`,
-  `${BASE}images/project-training.png`,
+  `${BASE}images/project-emergency.jpg`,
+  `${BASE}images/project-assessment.jpg`,
+  `${BASE}images/project-training.jpg`,
 ];
 
 /* governance trust items */
@@ -149,7 +149,7 @@ export default function Home() {
         {/* Background image */}
         <div className="absolute inset-0 z-0">
           <img
-            src={`${BASE}images/hero-main.png`}
+            src={`${BASE}images/hero-main.jpg`}
             alt="فريق إدارة المخاطر والأزمات"
             className="w-full h-full object-cover object-center"
             onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }}
@@ -543,10 +543,10 @@ export default function Home() {
                     {/* Image */}
                     <div className="absolute inset-0">
                       <img
-                        src={featuredNews.imageUrl || `${BASE}images/news-conference.png`}
+                        src={featuredNews.imageUrl || `${BASE}images/news-conference.jpg`}
                         alt={featuredNews.title}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                        onError={(e) => { (e.currentTarget as HTMLImageElement).src = `${BASE}images/news-conference.png`; }}
+                        onError={(e) => { (e.currentTarget as HTMLImageElement).src = `${BASE}images/news-conference.jpg`; }}
                       />
                       {/* Multi-layer gradient: rich cinematic look */}
                       <div className="absolute inset-0 bg-gradient-to-t from-[#040d1f] via-[#0b1a3e]/70 to-[#0b1a3e]/20" />
@@ -623,10 +623,10 @@ export default function Home() {
                       <div className="w-16 h-14 sm:w-20 sm:h-16 overflow-hidden shrink-0 opacity-70 group-hover:opacity-100 transition-opacity"
                         style={{ borderRadius: "0.2rem" }}>
                         <img
-                          src={article.imageUrl || `${BASE}images/news-conference.png`}
+                          src={article.imageUrl || `${BASE}images/news-conference.jpg`}
                           alt={article.title}
                           className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                          onError={(e) => { (e.currentTarget as HTMLImageElement).src = `${BASE}images/news-conference.png`; }}
+                          onError={(e) => { (e.currentTarget as HTMLImageElement).src = `${BASE}images/news-conference.jpg`; }}
                         />
                       </div>
                     </Link>
