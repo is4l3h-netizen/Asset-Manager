@@ -11,12 +11,29 @@ const port = rawPort && !Number.isNaN(Number(rawPort)) && Number(rawPort) > 0
 
 const basePath = process.env.BASE_PATH ?? "/";
 
+const rawSiteUrl =
+  process.env.SITE_URL ||
+  (process.env.REPLIT_DOMAINS
+    ? `https://${process.env.REPLIT_DOMAINS.split(",")[0].trim()}`
+    : "https://ertikaz.org.sa");
+const siteUrl = rawSiteUrl.replace(/\/$/, "");
+
 export default defineConfig({
   base: basePath,
+  envPrefix: ["VITE_", "SITE_"],
+  define: {
+    "import.meta.env.VITE_SITE_URL": JSON.stringify(siteUrl),
+  },
   plugins: [
     react(),
     tailwindcss(),
     runtimeErrorOverlay(),
+    {
+      name: "ertikaz-html-site-url",
+      transformIndexHtml(html: string) {
+        return html.replace(/%VITE_SITE_URL%/g, siteUrl);
+      },
+    },
     ...(process.env.NODE_ENV !== "production" &&
     process.env.REPL_ID !== undefined
       ? [

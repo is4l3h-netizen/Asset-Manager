@@ -6,6 +6,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { useSiteSettings } from "@/hooks/useSiteSettings";
+import { useDocumentMeta } from "@/hooks/useDocumentMeta";
 import { Mail, Phone, MapPin, Send, CheckCircle2, Clock } from "lucide-react";
 import HumanVerify from "@/components/HumanVerify";
 
@@ -77,6 +78,14 @@ export default function Contact() {
   const [form, setForm] = useState({ name: "", email: "", phone: "", subject: SUBJECTS[0], message: "" });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [humanVerified, setHumanVerified] = useState(false);
+
+  useDocumentMeta({
+    title: "تواصل معنا",
+    description:
+      "تواصل مع جمعية ارتكاز لإدارة المخاطر والأزمات للاستفسارات، الشراكات، والتعاون. نسعد بخدمتكم.",
+    image: "/images/hero-main.jpg",
+    path: "/contact",
+  });
 
   const validate = () => {
     const e: Record<string, string> = {};

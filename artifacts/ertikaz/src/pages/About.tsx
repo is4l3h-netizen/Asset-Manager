@@ -1,6 +1,7 @@
 import { Link } from "wouter";
 import { Target, Eye, Heart, BookOpen, Users, Star, ChevronLeft, CheckCircle2, Building2, Award, Linkedin, Twitter } from "lucide-react";
 import { useSiteSettings } from "@/hooks/useSiteSettings";
+import { useDocumentMeta } from "@/hooks/useDocumentMeta";
 import { useQuery } from "@tanstack/react-query";
 
 const API_BASE = import.meta.env.BASE_URL + "api";
@@ -61,6 +62,14 @@ export default function About() {
 
   const valueIcons = [Heart, Star, Target, Users, BookOpen, Award];
   const workAreaIcons = [Target, Building2, BookOpen, Award, Users, Star];
+
+  useDocumentMeta({
+    title: "عن الجمعية",
+    description:
+      "تعرف على جمعية ارتكاز: رؤيتنا، رسالتنا، أهدافنا الاستراتيجية، ومجلس الإدارة. نحن مرجع وطني سعودي لإدارة المخاطر والأزمات وتطوير الكوادر الوطنية المتخصصة.",
+    image: "/images/about-hero.jpg",
+    path: "/about",
+  });
 
   return (
     <div className="min-h-screen bg-[hsl(220_18%_97%)]" dir="rtl">

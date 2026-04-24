@@ -8,6 +8,7 @@ import {
   Users, Globe, Anchor, Network, ShieldCheck,
   ChevronLeft, ArrowLeft, Target, CheckCircle, Users2, Sparkles,
 } from "lucide-react";
+import { useDocumentMeta } from "@/hooks/useDocumentMeta";
 
 const ICON_MAP: Record<string, React.ElementType> = {
   Shield, Siren, GraduationCap, Brain, ClipboardList,
@@ -57,6 +58,15 @@ export default function ProgramAreaDetail() {
 
   const Icon = area ? (ICON_MAP[area.iconName] ?? Shield) : Shield;
   const related = allAreas?.filter(a => a.slug !== slug).slice(0, 3) ?? [];
+
+  useDocumentMeta({
+    title: area?.title || "مجال عمل",
+    description:
+      area?.description ||
+      "مجالات عمل جمعية ارتكاز في إدارة المخاطر والأزمات وبناء الجاهزية المجتمعية.",
+    image: area?.imageUrl || "/images/hero-main.jpg",
+    path: slug ? `/programs/${slug}` : "/programs",
+  });
 
   if (isLoading) {
     return (

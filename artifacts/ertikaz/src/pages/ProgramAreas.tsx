@@ -3,6 +3,7 @@ import { useListProgramAreas } from "@workspace/api-client-react";
 import type { ProgramArea } from "@workspace/api-client-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ArrowLeft, Shield, Siren, GraduationCap, Brain, ClipboardList, HeartHandshake, FileSearch, Award, BookOpen, BarChart3, Users, Globe, Anchor, Network, ShieldCheck, ChevronLeft } from "lucide-react";
+import { useDocumentMeta } from "@/hooks/useDocumentMeta";
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -67,6 +68,14 @@ function ProgramCard({ area, index }: { area: ProgramArea; index: number }) {
 
 export default function ProgramAreas() {
   const { data: areas, isLoading } = useListProgramAreas({ active: true });
+
+  useDocumentMeta({
+    title: "مجالات العمل والبرامج",
+    description:
+      "مجالات عمل جمعية ارتكاز: تقييم المخاطر، إدارة الأزمات والطوارئ، التدريب وبناء القدرات، البحث والدراسات، والشراكات الاستراتيجية.",
+    image: "/images/hero-main.jpg",
+    path: "/programs",
+  });
 
   return (
     <div dir="rtl" className="min-h-screen bg-[#faf9fe]">

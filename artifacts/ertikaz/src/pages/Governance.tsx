@@ -5,6 +5,7 @@ import {
   FolderOpen, CalendarDays, FileSearch
 } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
+import { useDocumentMeta } from "@/hooks/useDocumentMeta";
 
 const API_BASE = import.meta.env.BASE_URL + "api";
 
@@ -65,6 +66,14 @@ export default function Governance() {
   const { data: sections = [], isLoading } = useSections();
   const [selectedYear, setSelectedYear] = useState<number | null>(null);
   const [expandedSections, setExpandedSections] = useState<Set<number>>(new Set());
+
+  useDocumentMeta({
+    title: "الحوكمة والشفافية",
+    description:
+      "وثائق الحوكمة، التقارير السنوية، اللوائح والسياسات في جمعية ارتكاز — التزام كامل بالشفافية والمساءلة المؤسسية.",
+    image: "/images/hero-main.jpg",
+    path: "/governance",
+  });
 
   const years = [...new Set(sections.map(s => s.year))].sort((a, b) => b - a);
   const activeYear = selectedYear ?? years[0] ?? null;

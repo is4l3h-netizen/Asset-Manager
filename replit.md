@@ -60,6 +60,7 @@ Full-stack CMS institutional web platform for "ارتكاز للمخاطر وا�
 - IBM Plex Sans Arabic + Tajawal fonts
 - Sitemap.xml and robots.txt endpoints
 - Per-project donation button (external link)
+- Social share previews: per-route Open Graph + Twitter Card tags are injected server-side by the api-server SPA fallback (`artifacts/api-server/src/lib/socialMeta.ts`) — required because crawlers (WhatsApp/X/LinkedIn/Facebook) do not run client JS. The renderer rewrites `<title>`, description, canonical, og:* and twitter:* tags in `index.html` per request based on the path, and for `/news/:id`, `/projects/:id`, `/programs/:slug` it loads the actual record from Postgres so each article/project gets its own title, summary, and image. Absolute URLs use `SITE_URL` env if set, otherwise the request's `X-Forwarded-Proto`/`X-Forwarded-Host` (so production domain works automatically). Static base tags also exist in `index.html` (with `%VITE_SITE_URL%` substituted by Vite at build time) as a fallback for any deploy that bypasses the api-server. The browser-side `useDocumentMeta` hook (`src/hooks/useDocumentMeta.ts`) keeps the tags in sync after client-side navigation for UX, but is non-authoritative for crawlers.
 
 ### Design
 - Full Arabic RTL layout

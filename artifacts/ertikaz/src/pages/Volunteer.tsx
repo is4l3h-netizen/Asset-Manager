@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { Heart, Star, Users, BookOpen, Award, CheckCircle2, ChevronLeft, Clock, Send } from "lucide-react";
 import HumanVerify from "@/components/HumanVerify";
 import { useSiteSettings } from "@/hooks/useSiteSettings";
+import { useDocumentMeta } from "@/hooks/useDocumentMeta";
 import { useToast } from "@/hooks/use-toast";
 
 const API_BASE = import.meta.env.BASE_URL + "api";
@@ -23,6 +24,13 @@ export default function Volunteer() {
 
   const title = settings["volunteer_page_title"] || "تطوّع معنا";
   const intro = settings["volunteer_page_intro"] || "كن جزءاً من رحلتنا نحو مجتمع آمن واعٍ ومستدام.";
+
+  useDocumentMeta({
+    title,
+    description: intro,
+    image: "/images/project-training.jpg",
+    path: "/volunteer",
+  });
   const benefitsRaw = settings["volunteer_benefits"] || "شهادة تطوع معتمدة|تطوير المهارات المهنية|الانضمام لشبكة خبراء|المشاركة في فعاليات";
   const areasRaw = settings["volunteer_areas"] || "التدريب والتعليم|البحث والدراسات|التوعية المجتمعية|الإدارة والتنظيم|التقنية والرقمنة|الإعلام والتواصل";
 

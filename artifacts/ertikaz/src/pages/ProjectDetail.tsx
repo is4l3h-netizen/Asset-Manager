@@ -7,6 +7,7 @@ import { ArrowRight, Users, GraduationCap, Calendar, Target, ShieldCheck } from 
 import { format } from "date-fns";
 import { arSA } from "date-fns/locale";
 import DonationModal from "@/components/DonationModal";
+import { useDocumentMeta } from "@/hooks/useDocumentMeta";
 
 const statusLabels: Record<string, string> = {
   active: "جارٍ التنفيذ",
@@ -21,6 +22,16 @@ export default function ProjectDetail() {
   
   const { data: project, isLoading } = useGetProject(id, { 
     query: { enabled: !!id, queryKey: getGetProjectQueryKey(id) } 
+  });
+
+  useDocumentMeta({
+    title: project?.title || "مشروع",
+    description:
+      project?.description ||
+      "تعرف على مشاريع جمعية ارتكاز ومبادراتها الوطنية في إدارة المخاطر والأزمات.",
+    image: project?.imageUrl || "/images/project-training.jpg",
+    path: id ? `/projects/${id}` : "/projects",
+    type: "article",
   });
 
   if (isLoading) {

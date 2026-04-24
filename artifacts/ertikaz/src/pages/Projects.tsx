@@ -4,6 +4,7 @@ import { useListProjects, ListProjectsStatus } from "@workspace/api-client-react
 import { Skeleton } from "@/components/ui/skeleton";
 import { Building2, Users, GraduationCap, ArrowLeft, Search, Filter } from "lucide-react";
 import DonationModal from "@/components/DonationModal";
+import { useDocumentMeta } from "@/hooks/useDocumentMeta";
 
 const statusLabels: Record<ListProjectsStatus, string> = {
   active: "جارٍ التنفيذ",
@@ -21,6 +22,14 @@ export default function Projects() {
   const [statusFilter, setStatusFilter] = useState<ListProjectsStatus | "all">("all");
   const [search, setSearch] = useState("");
   const [donationProject, setDonationProject] = useState<any>(null);
+
+  useDocumentMeta({
+    title: "البرامج والمبادرات المجتمعية",
+    description:
+      "تعرف على مشاريع جمعية ارتكاز ومبادراتها الوطنية في تقييم المخاطر، التدريب التخصصي، الجاهزية المجتمعية، ودعم القطاعات الحكومية والخاصة.",
+    image: "/images/project-training.jpg",
+    path: "/projects",
+  });
 
   const { data: projectsPage, isLoading } = useListProjects({
     status: statusFilter === "all" ? undefined : statusFilter,

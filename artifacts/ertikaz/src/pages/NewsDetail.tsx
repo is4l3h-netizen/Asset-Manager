@@ -6,6 +6,7 @@ import { ArrowRight, Calendar, Tag, Shield, Share2 } from "lucide-react";
 import { format } from "date-fns";
 import { arSA } from "date-fns/locale";
 import { useSiteSettings } from "@/hooks/useSiteSettings";
+import { useDocumentMeta } from "@/hooks/useDocumentMeta";
 
 export default function NewsDetail() {
   const { settings } = useSiteSettings();
@@ -19,6 +20,16 @@ export default function NewsDetail() {
   });
 
   const { data: relatedNews } = useListNews({ limit: 3 });
+
+  useDocumentMeta({
+    title: article?.title || "خبر",
+    description:
+      article?.summary ||
+      "آخر الأخبار والإصدارات من جمعية ارتكاز حول إدارة المخاطر والأزمات.",
+    image: article?.imageUrl || "/images/news-conference.jpg",
+    path: id ? `/news/${id}` : "/news",
+    type: "article",
+  });
 
   if (isLoading) {
     return (

@@ -8,6 +8,7 @@ import { logger } from "./lib/logger";
 import { globalLimiter } from "./middleware/rateLimiter";
 import path from "path";
 import fs from "fs";
+import { renderIndexHtml } from "./lib/socialMeta";
 
 const app: Express = express();
 
@@ -95,13 +96,35 @@ const staticDirCandidates = [
 ];
 const staticDir = staticDirCandidates.find((d) => fs.existsSync(d));
 if (staticDir) {
-  app.use(express.static(staticDir));
+  app.use(express.static(staticDir, { index: false }));
   const indexPath = path.join(staticDir, "index.html");
-  app.get("/{*splat}", (_req, res) => {
-    if (fs.existsSync(indexPath)) {
-      res.sendFile(indexPath);
-    } else {
+
+  let cachedHtml: string | null = null;
+  let cachedMtimeMs = 0;
+  const loadHtml = (): string | null => {
+    if (!fs.existsSync(indexPath)) return null;
+    const stat = fs.statSync(indexPath);
+    if (!cachedHtml || stat.mtimeMs !== cachedMtimeMs) {
+      cachedHtml = fs.readFileSync(indexPath, "utf8");
+      cachedMtimeMs = stat.mtimeMs;
+    }
+    return cachedHtml;
+  };
+
+  app.get("/{*splat}", async (req, res) => {
+    const raw = loadHtml();
+    if (!raw) {
       res.status(404).send("Not Found");
+      return;
+    }
+    try {
+      const html = await renderIndexHtml(req, raw);
+      res.set("Content-Type", "text/html; charset=utf-8");
+      res.send(html);
+    } catch (err) {
+      logger.error({ err, path: req.path }, "Failed to render social meta");
+      res.set("Content-Type", "text/html; charset=utf-8");
+      res.send(raw);
     }
   });
 }

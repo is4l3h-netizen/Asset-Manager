@@ -4,6 +4,7 @@ import { useGetImpactStats, useListNews, useListProjects, useListPartners, useLi
 import DonationModal from "@/components/DonationModal";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useSiteSettings } from "@/hooks/useSiteSettings";
+import { useDocumentMeta } from "@/hooks/useDocumentMeta";
 import {
   Shield, Users, GraduationCap, ArrowLeft, BookOpen,
   HeartHandshake, ClipboardList, Siren, Brain, Award,
@@ -137,6 +138,14 @@ export default function Home() {
 
   const featuredNews = newsPage?.items[0];
   const sideNews = newsPage?.items.slice(1, 4) ?? [];
+
+  useDocumentMeta({
+    title: "الرئيسية",
+    description:
+      "جمعية ارتكاز لإدارة المخاطر والأزمات — مرجع وطني سعودي لتطوير الكوادر، تقييم المخاطر المؤسسية، وبناء جاهزية المجتمع للأزمات والطوارئ، انسجاماً مع رؤية المملكة 2030.",
+    image: "/images/hero-main.jpg",
+    path: "/",
+  });
 
   return (
     <div className="flex flex-col w-full" dir="rtl">

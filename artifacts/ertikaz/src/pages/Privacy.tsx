@@ -1,4 +1,5 @@
 import { useSiteSettings } from "@/hooks/useSiteSettings";
+import { useDocumentMeta } from "@/hooks/useDocumentMeta";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Shield, CalendarDays, ArrowLeft } from "lucide-react";
 import { Link } from "wouter";
@@ -9,6 +10,13 @@ export default function Privacy() {
   const content = settings["privacy_policy_content"] || "";
   const updatedAt = settings["privacy_policy_updated"] || "";
   const siteName = settings["site_name"] || "ارتكاز لإدارة المخاطر والأزمات";
+
+  useDocumentMeta({
+    title: "سياسة الخصوصية",
+    description: `سياسة الخصوصية وحماية البيانات الشخصية في ${siteName}.`,
+    image: "/images/hero-main.jpg",
+    path: "/privacy",
+  });
 
   return (
     <div className="min-h-screen bg-[#F2F3F6]" dir="rtl">

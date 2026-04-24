@@ -6,12 +6,21 @@ import { Search, CalendarDays, BookOpen, Shield, Star, ArrowLeft } from "lucide-
 import { format } from "date-fns";
 import { arSA } from "date-fns/locale";
 import { useSiteSettings } from "@/hooks/useSiteSettings";
+import { useDocumentMeta } from "@/hooks/useDocumentMeta";
 
 const years = ["الكل", "2025", "2024", "2023", "2022"];
 
 export default function News() {
   const { settings } = useSiteSettings();
   const orgName = settings["org_name"] || "جمعية ارتكاز لإدارة المخاطر والأزمات";
+
+  useDocumentMeta({
+    title: "المركز الإعلامي",
+    description:
+      "آخر الأخبار والإصدارات والمقالات من جمعية ارتكاز حول إدارة المخاطر والأزمات، الفعاليات الوطنية، والشراكات الاستراتيجية.",
+    image: "/images/news-conference.jpg",
+    path: "/news",
+  });
 
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("الكل");

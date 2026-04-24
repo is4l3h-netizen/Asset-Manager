@@ -1,4 +1,5 @@
 import { useSiteSettings } from "@/hooks/useSiteSettings";
+import { useDocumentMeta } from "@/hooks/useDocumentMeta";
 import { Skeleton } from "@/components/ui/skeleton";
 import { FileText, CalendarDays, ArrowLeft } from "lucide-react";
 import { Link } from "wouter";
@@ -9,6 +10,13 @@ export default function Terms() {
   const content = settings["terms_of_use_content"] || "";
   const updatedAt = settings["terms_of_use_updated"] || "";
   const siteName = settings["site_name"] || "ارتكاز لإدارة المخاطر والأزمات";
+
+  useDocumentMeta({
+    title: "شروط الاستخدام",
+    description: `شروط استخدام موقع ${siteName}.`,
+    image: "/images/hero-main.jpg",
+    path: "/terms",
+  });
 
   return (
     <div className="min-h-screen bg-[#F2F3F6]" dir="rtl">
