@@ -14,7 +14,7 @@ export default function Terms() {
   useDocumentMeta({
     title: "شروط الاستخدام",
     description: `شروط استخدام موقع ${siteName}.`,
-    image: "/images/hero-main.jpg",
+    image: "/images/og-terms.jpg",
     path: "/terms",
   });
 

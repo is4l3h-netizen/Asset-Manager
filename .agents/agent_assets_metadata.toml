@@ -1,5 +1,4 @@
 uploads = []
-outputs = []
 
 [[generated]]
 id = "-BgMkeZuYnw2SBji1URKS"
@@ -60,3 +59,39 @@ id = "T9bvGE9CGVg6aaYG3GJR3"
 uri = "file://artifacts/ertikaz/public/images/chairman-placeholder.png"
 type = "image"
 title = "generated_image"
+
+[[outputs]]
+id = "-RSttiN34Ga8kt2W0R2-f"
+uri = "file://artifacts/ertikaz/public/images/og-programs.jpg"
+type = "image"
+title = "Programs OG"
+
+[[outputs]]
+id = "BHcmiQRCDVwv3wv6SEAhN"
+uri = "file://artifacts/ertikaz/public/images/og-governance.jpg"
+type = "image"
+title = "Governance OG"
+
+[[outputs]]
+id = "mJ698P-r9eL-aRpBQLLiT"
+uri = "file://artifacts/ertikaz/public/images/og-contact.jpg"
+type = "image"
+title = "Contact OG"
+
+[[outputs]]
+id = "0F7cxgO0UBNpHMv84heaL"
+uri = "file://artifacts/ertikaz/public/images/og-volunteer.jpg"
+type = "image"
+title = "Volunteer OG"
+
+[[outputs]]
+id = "W_rAH8c715GteBPmmaPTH"
+uri = "file://artifacts/ertikaz/public/images/og-privacy.jpg"
+type = "image"
+title = "Privacy OG"
+
+[[outputs]]
+id = "Jh1BV_ulQ81Ki4DpBA6Ev"
+uri = "file://artifacts/ertikaz/public/images/og-terms.jpg"
+type = "image"
+title = "Terms OG"

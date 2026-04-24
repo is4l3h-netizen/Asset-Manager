@@ -14,7 +14,7 @@ export default function Privacy() {
   useDocumentMeta({
     title: "سياسة الخصوصية",
     description: `سياسة الخصوصية وحماية البيانات الشخصية في ${siteName}.`,
-    image: "/images/hero-main.jpg",
+    image: "/images/og-privacy.jpg",
     path: "/privacy",
   });
 

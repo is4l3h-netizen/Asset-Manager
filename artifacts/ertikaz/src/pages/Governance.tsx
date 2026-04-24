@@ -71,7 +71,7 @@ export default function Governance() {
     title: "الحوكمة والشفافية",
     description:
       "وثائق الحوكمة، التقارير السنوية، اللوائح والسياسات في جمعية ارتكاز — التزام كامل بالشفافية والمساءلة المؤسسية.",
-    image: "/images/hero-main.jpg",
+    image: "/images/og-governance.jpg",
     path: "/governance",
   });
 

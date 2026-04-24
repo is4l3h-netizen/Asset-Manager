@@ -28,7 +28,7 @@ export default function Volunteer() {
   useDocumentMeta({
     title,
     description: intro,
-    image: "/images/project-training.jpg",
+    image: "/images/og-volunteer.jpg",
     path: "/volunteer",
   });
   const benefitsRaw = settings["volunteer_benefits"] || "شهادة تطوع معتمدة|تطوير المهارات المهنية|الانضمام لشبكة خبراء|المشاركة في فعاليات";

@@ -86,40 +86,40 @@ const STATIC_ROUTES: Record<string, RouteMeta> = {
     title: "مجالات العمل والبرامج",
     description:
       "مجالات عمل جمعية ارتكاز: تقييم المخاطر، إدارة الأزمات والطوارئ، التدريب وبناء القدرات، البحث والدراسات، والشراكات الاستراتيجية.",
-    image: "/images/hero-main.jpg",
+    image: "/images/og-programs.jpg",
     type: "website",
   },
   "/governance": {
     title: "الحوكمة والشفافية",
     description:
       "وثائق الحوكمة، التقارير السنوية، اللوائح والسياسات في جمعية ارتكاز — التزام كامل بالشفافية والمساءلة المؤسسية.",
-    image: "/images/hero-main.jpg",
+    image: "/images/og-governance.jpg",
     type: "website",
   },
   "/contact": {
     title: "تواصل معنا",
     description:
       "تواصل مع جمعية ارتكاز لإدارة المخاطر والأزمات للاستفسارات، الشراكات، والتعاون. نسعد بخدمتكم.",
-    image: "/images/hero-main.jpg",
+    image: "/images/og-contact.jpg",
     type: "website",
   },
   "/volunteer": {
     title: "تطوّع معنا",
     description:
       "كن جزءاً من رحلتنا نحو مجتمع آمن واعٍ ومستدام — انضم لفريق متطوعي جمعية ارتكاز.",
-    image: "/images/project-training.jpg",
+    image: "/images/og-volunteer.jpg",
     type: "website",
   },
   "/privacy": {
     title: "سياسة الخصوصية",
     description: `سياسة الخصوصية وحماية البيانات الشخصية في ${FALLBACK_TITLE}.`,
-    image: "/images/hero-main.jpg",
+    image: "/images/og-privacy.jpg",
     type: "website",
   },
   "/terms": {
     title: "شروط الاستخدام",
     description: `شروط استخدام موقع ${FALLBACK_TITLE}.`,
-    image: "/images/hero-main.jpg",
+    image: "/images/og-terms.jpg",
     type: "website",
   },
 };

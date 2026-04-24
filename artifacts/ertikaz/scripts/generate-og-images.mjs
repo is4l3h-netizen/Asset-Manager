@@ -1,6 +1,7 @@
-// Generates dedicated 1200x630 Open Graph share images for the four main
-// pages (home, about, news, projects). Composes the page hero photo with a
-// dark gradient overlay, the Ertikaz logo (top-right), an Arabic title and
+// Generates dedicated 1200x630 Open Graph share images for the main static
+// pages (home, about, news, projects, programs, governance, contact,
+// volunteer, privacy, terms). Composes the page hero photo with a dark
+// gradient overlay, the Ertikaz logo (top-right), an Arabic title and
 // subtitle, and a brand strip footer.
 //
 // Run from the repo root (or anywhere) with:
@@ -51,6 +52,48 @@ const variants = [
     src: path.join(OUT_DIR, "project-training.jpg"),
     title: "البرامج والمبادرات",
     subtitle: "مشاريعنا الوطنية في المخاطر والجاهزية",
+    tagline: "جمعية ارتكاز لإدارة المخاطر والأزمات",
+  },
+  {
+    out: "og-programs.jpg",
+    src: path.join(OUT_DIR, "project-assessment.jpg"),
+    title: "مجالات العمل والبرامج",
+    subtitle: "تقييم المخاطر، التدريب، الجاهزية، والشراكات",
+    tagline: "جمعية ارتكاز لإدارة المخاطر والأزمات",
+  },
+  {
+    out: "og-governance.jpg",
+    src: path.join(OUT_DIR, "about-hero.jpg"),
+    title: "الحوكمة والشفافية",
+    subtitle: "اللوائح والسياسات والتقارير السنوية",
+    tagline: "جمعية ارتكاز لإدارة المخاطر والأزمات",
+  },
+  {
+    out: "og-contact.jpg",
+    src: path.join(OUT_DIR, "hero-main.jpg"),
+    title: "تواصل معنا",
+    subtitle: "للاستفسارات والشراكات والتعاون",
+    tagline: "جمعية ارتكاز لإدارة المخاطر والأزمات",
+  },
+  {
+    out: "og-volunteer.jpg",
+    src: path.join(OUT_DIR, "project-training.jpg"),
+    title: "تطوّع معنا",
+    subtitle: "كن جزءاً من رحلتنا نحو مجتمع آمن ومستدام",
+    tagline: "جمعية ارتكاز لإدارة المخاطر والأزمات",
+  },
+  {
+    out: "og-privacy.jpg",
+    src: path.join(OUT_DIR, "hero-main.jpg"),
+    title: "سياسة الخصوصية",
+    subtitle: "حماية البيانات الشخصية لزوار الموقع",
+    tagline: "جمعية ارتكاز لإدارة المخاطر والأزمات",
+  },
+  {
+    out: "og-terms.jpg",
+    src: path.join(OUT_DIR, "hero-main.jpg"),
+    title: "شروط الاستخدام",
+    subtitle: "الأحكام والشروط الخاصة باستخدام الموقع",
     tagline: "جمعية ارتكاز لإدارة المخاطر والأزمات",
   },
 ];

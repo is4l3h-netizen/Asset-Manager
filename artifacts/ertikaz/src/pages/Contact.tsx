@@ -83,7 +83,7 @@ export default function Contact() {
     title: "تواصل معنا",
     description:
       "تواصل مع جمعية ارتكاز لإدارة المخاطر والأزمات للاستفسارات، الشراكات، والتعاون. نسعد بخدمتكم.",
-    image: "/images/hero-main.jpg",
+    image: "/images/og-contact.jpg",
     path: "/contact",
   });
 

@@ -73,7 +73,7 @@ export default function ProgramAreas() {
     title: "مجالات العمل والبرامج",
     description:
       "مجالات عمل جمعية ارتكاز: تقييم المخاطر، إدارة الأزمات والطوارئ، التدريب وبناء القدرات، البحث والدراسات، والشراكات الاستراتيجية.",
-    image: "/images/hero-main.jpg",
+    image: "/images/og-programs.jpg",
     path: "/programs",
   });
 
