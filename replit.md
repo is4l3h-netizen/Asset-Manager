@@ -93,3 +93,10 @@ Full-stack CMS institutional web platform for "ارتكاز للمخاطر وا�
 - Provider: Google Cloud Storage
 - Upload flow: POST /api/storage/uploads/request-url → PUT presigned URL → serve via GET /api/storage/public-objects/{path}
 - Env vars: DEFAULT_OBJECT_STORAGE_BUCKET_ID, PUBLIC_OBJECT_SEARCH_PATHS, PRIVATE_OBJECT_DIR
+
+## Deployment Notes
+- **Critical:** `.replit` has `deploymentTarget = "autoscale"` and lists two artifacts: `artifacts/api-server` and `artifacts/mockup-sandbox`.
+- **mockup-sandbox is a development-only canvas tool** and is NOT meant to be deployed. Per the artifacts skill, its production columns are all dashes — it has no production run/build/serve.
+- Including `mockup-sandbox` in the `[[artifacts]]` block of `.replit` causes deployment to silently fail after "Created Repl layer" because autoscale cannot create a service for a non-deployable artifact.
+- **Fix:** Remove the `[[artifacts]] id = "artifacts/mockup-sandbox"` block from `.replit`. Only `artifacts/api-server` should remain there for production.
+- The api-server's build chain already builds the ertikaz frontend and serves it statically from `/`, so a single api-server artifact covers the entire public site.
