@@ -67,6 +67,12 @@ export default function About() {
 
       {/* Hero Banner */}
       <section className="relative bg-gradient-to-bl from-[hsl(228_57%_14%)] via-[hsl(228_57%_20%)] to-[hsl(228_57%_27%)] py-20 overflow-hidden">
+        <div
+          className="absolute inset-0 bg-cover bg-center opacity-30"
+          style={{ backgroundImage: `url(${import.meta.env.BASE_URL}images/about-hero.png)` }}
+          aria-hidden="true"
+        />
+        <div className="absolute inset-0 bg-gradient-to-bl from-[hsl(228_57%_14%/0.85)] via-[hsl(228_57%_20%/0.75)] to-[hsl(228_57%_27%/0.70)]" aria-hidden="true" />
         <div className="absolute inset-0 opacity-5">
           <div className="absolute top-10 right-10 w-64 h-64 rounded-full bg-white" />
           <div className="absolute bottom-10 left-10 w-40 h-40 rounded-full bg-[hsl(37_66%_47%)]" />
@@ -220,13 +226,18 @@ export default function About() {
             <div className="bg-[hsl(220_18%_97%)] rounded-2xl p-8 md:p-12 border border-[hsl(220_18%_90%)] flex flex-col md:flex-row gap-10 items-start">
               <div className="shrink-0 text-center md:text-right">
                 <div className="w-28 h-28 rounded-full overflow-hidden bg-[hsl(220_18%_88%)] mx-auto md:mx-0 mb-4 border-4 border-[hsl(37_66%_47%)]">
-                  {chairmanImage ? (
-                    <img src={chairmanImage} alt={chairmanName} className="w-full h-full object-cover" />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center bg-[hsl(228_57%_22%)] text-white">
-                      <Users className="w-10 h-10 opacity-60" />
-                    </div>
-                  )}
+                  <img
+                    src={chairmanImage || `${import.meta.env.BASE_URL}images/chairman-placeholder.png`}
+                    alt={chairmanName}
+                    className="w-full h-full object-cover"
+                    onError={(e) => {
+                      const img = e.currentTarget as HTMLImageElement;
+                      const fallback = `${import.meta.env.BASE_URL}images/chairman-placeholder.png`;
+                      if (img.src !== window.location.origin + fallback && !img.src.endsWith(fallback)) {
+                        img.src = fallback;
+                      }
+                    }}
+                  />
                 </div>
                 <p className="font-black text-[hsl(228_57%_22%)] text-sm">{chairmanName}</p>
                 <p className="text-[hsl(220_10%_45%)] text-xs mt-1">{chairmanTitle}</p>

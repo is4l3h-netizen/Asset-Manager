@@ -48,3 +48,15 @@ id = "zXNcx5W1e-WbuFu9GicKj"
 uri = "file://artifacts/ertikaz/public/images/hero-pattern.png"
 type = "image"
 title = "saudi vision 2030 institutional"
+
+[[generated]]
+id = "B2tT6cbRdf2Jbe4UrQVkK"
+uri = "file://artifacts/ertikaz/public/images/about-hero.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "T9bvGE9CGVg6aaYG3GJR3"
+uri = "file://artifacts/ertikaz/public/images/chairman-placeholder.png"
+type = "image"
+title = "generated_image"
