@@ -18,6 +18,7 @@ import programAreasRouter from "./programAreas";
 import governanceAIRouter from "./governanceAI";
 import boardMembersRouter from "./boardMembers";
 import newsAIRouter from "./newsAI";
+import socialCardsRouter from "./socialCards";
 
 const router: IRouter = Router();
 
@@ -40,5 +41,6 @@ router.use(programAreasRouter);
 router.use(governanceAIRouter);
 router.use(boardMembersRouter);
 router.use(newsAIRouter);
+router.use(socialCardsRouter);
 
 export default router;

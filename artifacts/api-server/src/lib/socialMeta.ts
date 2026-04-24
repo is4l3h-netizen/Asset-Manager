@@ -143,10 +143,13 @@ export async function resolveRouteMeta(pathname: string): Promise<RouteMeta> {
         .where(eq(newsTable.id, id))
         .limit(1);
       if (row) {
+        const image = row.imageUrl
+          ? `/api/social-cards/news/${id}.jpg`
+          : "/images/og-news.jpg";
         return {
           title: row.title,
           description: truncate(row.summary || FALLBACK_DESCRIPTION),
-          image: row.imageUrl || "/images/news-conference.jpg",
+          image,
           type: "article",
         };
       }
@@ -170,10 +173,13 @@ export async function resolveRouteMeta(pathname: string): Promise<RouteMeta> {
         .where(eq(projectsTable.id, id))
         .limit(1);
       if (row) {
+        const image = row.imageUrl
+          ? `/api/social-cards/projects/${id}.jpg`
+          : "/images/og-projects.jpg";
         return {
           title: row.title,
           description: truncate(stripHtml(row.description || "") || FALLBACK_DESCRIPTION),
-          image: row.imageUrl || "/images/project-training.jpg",
+          image,
           type: "article",
         };
       }
@@ -197,10 +203,13 @@ export async function resolveRouteMeta(pathname: string): Promise<RouteMeta> {
         .where(eq(programAreasTable.slug, slug))
         .limit(1);
       if (row) {
+        const image = row.imageUrl
+          ? `/api/social-cards/programs/${encodeURIComponent(slug)}.jpg`
+          : "/images/og-programs.jpg";
         return {
           title: row.title,
           description: truncate(stripHtml(row.description || "") || FALLBACK_DESCRIPTION),
-          image: row.imageUrl || "/images/hero-main.jpg",
+          image,
           type: "website",
         };
       }
