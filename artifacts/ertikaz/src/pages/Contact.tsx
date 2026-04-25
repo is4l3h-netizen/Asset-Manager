@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { useSiteSettings } from "@/hooks/useSiteSettings";
 import { useDocumentMeta } from "@/hooks/useDocumentMeta";
+import { useBreadcrumbs } from "@/hooks/useBreadcrumbs";
 import { Mail, Phone, MapPin, Send, CheckCircle2, Clock } from "lucide-react";
 import HumanVerify from "@/components/HumanVerify";
 
@@ -86,6 +87,11 @@ export default function Contact() {
     image: "/images/og-contact.jpg",
     path: "/contact",
   });
+
+  useBreadcrumbs([
+    { name: "الرئيسية", path: "/" },
+    { name: "تواصل معنا", path: "/contact" },
+  ]);
 
   const validate = () => {
     const e: Record<string, string> = {};

@@ -4,6 +4,7 @@ import { Heart, Star, Users, BookOpen, Award, CheckCircle2, ChevronLeft, Clock, 
 import HumanVerify from "@/components/HumanVerify";
 import { useSiteSettings } from "@/hooks/useSiteSettings";
 import { useDocumentMeta } from "@/hooks/useDocumentMeta";
+import { useBreadcrumbs } from "@/hooks/useBreadcrumbs";
 import { useToast } from "@/hooks/use-toast";
 
 const API_BASE = import.meta.env.BASE_URL + "api";
@@ -31,6 +32,11 @@ export default function Volunteer() {
     image: "/images/og-volunteer.jpg",
     path: "/volunteer",
   });
+
+  useBreadcrumbs([
+    { name: "الرئيسية", path: "/" },
+    { name: title, path: "/volunteer" },
+  ]);
   const benefitsRaw = settings["volunteer_benefits"] || "شهادة تطوع معتمدة|تطوير المهارات المهنية|الانضمام لشبكة خبراء|المشاركة في فعاليات";
   const areasRaw = settings["volunteer_areas"] || "التدريب والتعليم|البحث والدراسات|التوعية المجتمعية|الإدارة والتنظيم|التقنية والرقمنة|الإعلام والتواصل";
 

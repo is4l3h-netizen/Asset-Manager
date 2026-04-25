@@ -8,6 +8,7 @@ import { format } from "date-fns";
 import { arSA } from "date-fns/locale";
 import DonationModal from "@/components/DonationModal";
 import { useDocumentMeta } from "@/hooks/useDocumentMeta";
+import { useBreadcrumbs } from "@/hooks/useBreadcrumbs";
 
 const statusLabels: Record<string, string> = {
   active: "جارٍ التنفيذ",
@@ -33,6 +34,16 @@ export default function ProjectDetail() {
     path: id ? `/projects/${id}` : "/projects",
     type: "article",
   });
+
+  useBreadcrumbs(
+    project
+      ? [
+          { name: "الرئيسية", path: "/" },
+          { name: "البرامج والمبادرات المجتمعية", path: "/projects" },
+          { name: project.title, path: `/projects/${project.id}` },
+        ]
+      : null,
+  );
 
   if (isLoading) {
     return (

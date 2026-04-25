@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { useDocumentMeta } from "@/hooks/useDocumentMeta";
+import { useBreadcrumbs } from "@/hooks/useBreadcrumbs";
 
 const API_BASE = import.meta.env.BASE_URL + "api";
 
@@ -74,6 +75,11 @@ export default function Governance() {
     image: "/images/og-governance.jpg",
     path: "/governance",
   });
+
+  useBreadcrumbs([
+    { name: "الرئيسية", path: "/" },
+    { name: "الحوكمة والشفافية", path: "/governance" },
+  ]);
 
   const years = [...new Set(sections.map(s => s.year))].sort((a, b) => b - a);
   const activeYear = selectedYear ?? years[0] ?? null;

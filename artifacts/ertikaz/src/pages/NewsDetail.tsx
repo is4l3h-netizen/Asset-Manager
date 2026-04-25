@@ -8,6 +8,7 @@ import { arSA } from "date-fns/locale";
 import { useSiteSettings } from "@/hooks/useSiteSettings";
 import { useDocumentMeta } from "@/hooks/useDocumentMeta";
 import { useJsonLd } from "@/hooks/useJsonLd";
+import { useBreadcrumbs } from "@/hooks/useBreadcrumbs";
 
 const SITE_URL = (import.meta.env.VITE_SITE_URL as string | undefined) ?? "";
 
@@ -87,6 +88,16 @@ export default function NewsDetail() {
     : null;
 
   useJsonLd("news-article", articleJsonLd);
+
+  useBreadcrumbs(
+    article
+      ? [
+          { name: "الرئيسية", path: "/" },
+          { name: "المركز الإعلامي", path: "/news" },
+          { name: article.title, path: `/news/${article.id}` },
+        ]
+      : null,
+  );
 
   if (isLoading) {
     return (

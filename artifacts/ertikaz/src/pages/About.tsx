@@ -2,6 +2,7 @@ import { Link } from "wouter";
 import { Target, Eye, Heart, BookOpen, Users, Star, ChevronLeft, CheckCircle2, Building2, Award, Linkedin, Twitter } from "lucide-react";
 import { useSiteSettings } from "@/hooks/useSiteSettings";
 import { useDocumentMeta } from "@/hooks/useDocumentMeta";
+import { useBreadcrumbs } from "@/hooks/useBreadcrumbs";
 import { useQuery } from "@tanstack/react-query";
 
 const API_BASE = import.meta.env.BASE_URL + "api";
@@ -70,6 +71,11 @@ export default function About() {
     image: "/images/og-about.jpg",
     path: "/about",
   });
+
+  useBreadcrumbs([
+    { name: "الرئيسية", path: "/" },
+    { name: "عن الجمعية", path: "/about" },
+  ]);
 
   return (
     <div className="min-h-screen bg-[hsl(220_18%_97%)]" dir="rtl">

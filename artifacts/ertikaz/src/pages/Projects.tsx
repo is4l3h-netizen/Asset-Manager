@@ -5,6 +5,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Building2, Users, GraduationCap, ArrowLeft, Search, Filter } from "lucide-react";
 import DonationModal from "@/components/DonationModal";
 import { useDocumentMeta } from "@/hooks/useDocumentMeta";
+import { useBreadcrumbs } from "@/hooks/useBreadcrumbs";
 
 const statusLabels: Record<ListProjectsStatus, string> = {
   active: "جارٍ التنفيذ",
@@ -30,6 +31,11 @@ export default function Projects() {
     image: "/images/og-projects.jpg",
     path: "/projects",
   });
+
+  useBreadcrumbs([
+    { name: "الرئيسية", path: "/" },
+    { name: "البرامج والمبادرات المجتمعية", path: "/projects" },
+  ]);
 
   const { data: projectsPage, isLoading } = useListProjects({
     status: statusFilter === "all" ? undefined : statusFilter,

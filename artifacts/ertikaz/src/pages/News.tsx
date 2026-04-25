@@ -7,6 +7,7 @@ import { format } from "date-fns";
 import { arSA } from "date-fns/locale";
 import { useSiteSettings } from "@/hooks/useSiteSettings";
 import { useDocumentMeta } from "@/hooks/useDocumentMeta";
+import { useBreadcrumbs } from "@/hooks/useBreadcrumbs";
 
 const years = ["الكل", "2025", "2024", "2023", "2022"];
 
@@ -21,6 +22,11 @@ export default function News() {
     image: "/images/og-news.jpg",
     path: "/news",
   });
+
+  useBreadcrumbs([
+    { name: "الرئيسية", path: "/" },
+    { name: "المركز الإعلامي", path: "/news" },
+  ]);
 
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("الكل");
