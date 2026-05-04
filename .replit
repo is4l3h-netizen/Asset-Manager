@@ -35,3 +35,6 @@ GEMINI_MODEL = "gemini-2.0-flash"
 
 [userenv.production]
 SITE_URL = "https://ertikaz.org.sa"
+
+[objectStorage]
+defaultBucketID = "replit-objstore-20445c96-c559-481d-941b-193ca399ca76"
